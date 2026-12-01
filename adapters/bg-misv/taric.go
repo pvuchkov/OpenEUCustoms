@@ -21,6 +21,7 @@ var (
 	code2      = regexp.MustCompile(`^[A-Z]{2}$`)
 	code3      = regexp.MustCompile(`^[A-Z0-9]{3}$`)
 	code4      = regexp.MustCompile(`^[A-Z0-9]{4}$`)
+	currency   = regexp.MustCompile(`^[A-Z]{3}$`)
 	tenDigits  = regexp.MustCompile(`^[0-9]{10}$`)
 	procedure  = regexp.MustCompile(`^[0-9]{4}$`)
 	preference = regexp.MustCompile(`^[0-9]{3}$`)
@@ -32,13 +33,19 @@ func query(i core.TariffInput) (url.Values, error) {
 	if e != nil {
 		return nil, fmt.Errorf("invalid tariff date")
 	}
-	if !tenDigits.MatchString(i.Commodity) || !code2.MatchString(i.Origin) || !procedure.MatchString(i.Procedure) || !preference.MatchString(i.Preference) || !in(i.Currency, "EUR BGN") {
+	f15 := slices.Contains(i.Additional, "F15")
+	originOK := (i.Origin == "" && i.PreferentialOrigin != "") || code2.MatchString(i.Origin)
+	prefOK := (i.Preference == "" && f15) || preference.MatchString(i.Preference)
+	if !tenDigits.MatchString(i.Commodity) || !originOK || !procedure.MatchString(i.Procedure) || !prefOK || !currency.MatchString(i.Currency) {
 		return nil, fmt.Errorf("invalid commodity, origin, procedure, preference or currency")
 	}
-	for _, v := range []string{i.Value, i.Gross, i.Net} {
+	for _, v := range []string{i.Value, i.Gross} {
 		if !decimal.MatchString(v) {
 			return nil, fmt.Errorf("invalid tariff amount or mass")
 		}
+	}
+	if !(i.Net == "" && f15) && !decimal.MatchString(i.Net) {
+		return nil, fmt.Errorf("invalid tariff amount or mass")
 	}
 	if i.Quantity != "" && !decimal.MatchString(i.Quantity) {
 		return nil, fmt.Errorf("invalid supplementary quantity")
@@ -199,6 +206,7 @@ func parseTariff(body string) (core.TariffResult, error) {
 		return out, e
 	}
 	var summary *html.Node
+	var summaryRows int
 	var summaryErr error
 	var visit func(*html.Node)
 	visit = func(n *html.Node) {
@@ -235,6 +243,7 @@ func parseTariff(body string) (core.TariffResult, error) {
 				}
 			}
 			if len(cells) > 0 && isSummaryRow(n, summary) && summaryErr == nil {
+				summaryRows++
 				var levy core.Levy
 				var monetary bool
 				levy, monetary, summaryErr = parseLevy(cells)
@@ -252,10 +261,21 @@ func parseTariff(body string) (core.TariffResult, error) {
 		out.Levies = nil
 		return out, summaryErr
 	}
-	if len(out.Levies) == 0 && len(out.Errors) == 0 {
+	if len(out.Levies) == 0 && len(out.Errors) == 0 && summaryRows == 0 {
 		return out, fmt.Errorf("TARIC returned no recognised assessment")
 	}
 	return out, nil
+}
+
+func trimAll(values []string) []string {
+	if len(values) == 0 {
+		return values
+	}
+	out := make([]string, len(values))
+	for n, v := range values {
+		out[n] = strings.TrimSpace(v)
+	}
+	return out
 }
 
 // ItemParameters projects the XML so shipment-level codes also apply to imported items.
@@ -277,31 +297,38 @@ func ItemParameters(raw, date string, index int) (core.TariffInput, error) {
 	i := model.Items[index]
 	var codes []string
 	for _, path := range []string{"SupportingDocument/type", "AdditionalReference/type"} {
-		codes = append(codes, list(ship, path)...)
-		codes = append(codes, list(item, path)...)
+		codes = append(codes, trimAll(list(ship, path))...)
+		codes = append(codes, trimAll(list(item, path))...)
+	}
+	var adjustments []core.Adjustment
+	for _, a := range i.Adjustments {
+		adjustments = append(adjustments, core.Adjustment{Code: strings.TrimSpace(a.Code), Amount: strings.TrimSpace(a.Amount)})
 	}
 	var supplements []core.Supplement
 	for _, v := range item.SelectElements("EXTRASUPPLEMENTARYCODES") {
-		supplements = append(supplements, core.Supplement{Unit: val(v, "SupplementaryCodeType"), Quantity: val(v, "SupplementaryQuantity")})
+		supplements = append(supplements, core.Supplement{
+			Unit:     strings.TrimSpace(val(v, "SupplementaryCodeType")),
+			Quantity: strings.TrimSpace(val(v, "SupplementaryQuantity")),
+		})
 	}
 	return core.TariffInput{
-		Date:               date,
-		Commodity:          i.Commodity,
-		Origin:             i.Origin,
-		Procedure:          i.Requested + i.Previous,
-		Preference:         i.Preference,
-		Value:              i.Value,
-		Currency:           model.Currency,
-		Gross:              i.Gross,
-		Net:                i.Net,
-		Quantity:           i.Quantity,
-		InvoiceDestination: i.InvoiceDestination,
-		PreferentialOrigin: i.PreferentialOrigin,
-		Quota:              i.Quota,
-		Adjustments:        i.Adjustments,
-		Additional:         i.Additional,
-		EUCodes:            i.EUCodes,
-		NationalCodes:      i.NationalCodes,
+		Date:               strings.TrimSpace(date),
+		Commodity:          strings.TrimSpace(i.Commodity),
+		Origin:             strings.TrimSpace(i.Origin),
+		Procedure:          strings.TrimSpace(i.Requested) + strings.TrimSpace(i.Previous),
+		Preference:         strings.TrimSpace(i.Preference),
+		Value:              strings.TrimSpace(i.Value),
+		Currency:           strings.TrimSpace(model.Currency),
+		Gross:              strings.TrimSpace(i.Gross),
+		Net:                strings.TrimSpace(i.Net),
+		Quantity:           strings.TrimSpace(i.Quantity),
+		InvoiceDestination: strings.TrimSpace(i.InvoiceDestination),
+		PreferentialOrigin: strings.TrimSpace(i.PreferentialOrigin),
+		Quota:              strings.TrimSpace(i.Quota),
+		Adjustments:        adjustments,
+		Additional:         trimAll(i.Additional),
+		EUCodes:            trimAll(i.EUCodes),
+		NationalCodes:      trimAll(i.NationalCodes),
 		Certificates:       codes,
 		Supplements:        supplements,
 	}, nil

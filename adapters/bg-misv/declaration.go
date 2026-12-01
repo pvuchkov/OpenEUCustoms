@@ -90,7 +90,11 @@ func (*Adapter) Generate(d core.Declaration, t time.Time) (string, error) {
 	var prices, masses, packages []string
 	firstOnly := usesFirstItemTotals(d.Items)
 	for index, i := range d.Items {
-		packages = append(packages, i.Packages)
+		if i.Packages == "" {
+			packages = append(packages, "1")
+		} else {
+			packages = append(packages, i.Packages)
+		}
 		if firstOnly && index > 0 {
 			continue
 		}
@@ -148,12 +152,12 @@ func (*Adapter) Generate(d core.Declaration, t time.Time) (string, error) {
 		c := n.CreateElement("Commodity")
 		put(c, "descriptionOfGoods", i.Description)
 		cc := c.CreateElement("CommodityCode")
-		code := i.Commodity
+		code := []rune(i.Commodity)
 		hs := min(6, len(code))
 		cn := min(8, len(code))
-		put(cc, "harmonizedSystemSubheadingCode", code[:hs])
-		put(cc, "combinedNomenclatureCode", code[hs:cn])
-		put(cc, "taricCode", code[cn:])
+		put(cc, "harmonizedSystemSubheadingCode", string(code[:hs]))
+		put(cc, "combinedNomenclatureCode", string(code[hs:cn]))
+		put(cc, "taricCode", string(code[cn:]))
 		for _, v := range i.EUCodes {
 			nested(cc, "ADDTARICCODE", "TaricAddCode", v)
 		}

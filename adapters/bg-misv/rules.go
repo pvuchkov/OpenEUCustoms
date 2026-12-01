@@ -25,6 +25,37 @@ func number(s string) *big.Rat {
 	return n
 }
 
+func mapCoreField(field string) string {
+	switch field {
+	case "Office":
+		return "LODGINGOFFICE/CustOfficeCode"
+	case "Currency":
+		return "DECHEA/InvoiceCurrency"
+	case "Declarant.EORI":
+		return "DECLARANT/TIN"
+	case "Importer.Name":
+		return "GOODSSHIPMENT/IMPORTER/Name"
+	case "Items":
+		return "GOODSSHIPMENT"
+	}
+	if rest, ok := strings.CutPrefix(field, "Items["); ok {
+		if idxStr, tail, ok := strings.Cut(rest, "]."); ok {
+			if idx, err := strconv.Atoi(idxStr); err == nil {
+				p := fmt.Sprintf("GOODSSHIPMENT/GOODITEM[%d]/", idx+1)
+				switch tail {
+				case "Description":
+					return p + "Commodity/descriptionOfGoods"
+				case "Gross":
+					return p + "Commodity/GOODSMEASURE/GrossMassKg"
+				case "Commodity":
+					return p + "Commodity/CommodityCode"
+				}
+			}
+		}
+	}
+	return field
+}
+
 func (a *Adapter) Validate(raw string) []core.Issue {
 	issues := []core.Issue{}
 	add := func(code, field string) { issues = append(issues, core.Issue{Code: code, Field: field}) }
@@ -50,7 +81,10 @@ func (a *Adapter) Validate(raw string) []core.Issue {
 	if e != nil {
 		return []core.Issue{{Code: "dataset", Field: "DECHEA/DeclarationCode", Detail: e.Error()}}
 	}
-	issues = append(issues, core.Validate(d)...)
+	for _, issue := range core.Validate(d) {
+		issue.Field = mapCoreField(issue.Field)
+		issues = append(issues, issue)
+	}
 	r, _ := tree(raw)
 	h := r.SelectElement("DECHEA")
 	s := r.SelectElement("GOODSSHIPMENT")
@@ -74,11 +108,12 @@ func (a *Adapter) Validate(raw string) []core.Issue {
 	if val(r, "RecipientCode") != d.Office {
 		add("RBG095", "RecipientCode")
 	}
-	if sender := val(r, "SenderCode"); sender != d.Declarant.EORI && sender != val(r, "REPRESENTATIVE/TIN") {
-		add("sender", "SenderCode")
+	expectedSender := d.Declarant.EORI
+	if rep := val(r, "REPRESENTATIVE/TIN"); rep != "" {
+		expectedSender = rep
 	}
-	if h.SelectElement("TotalPackages") == nil {
-		add("C0620", "DECHEA/TotalPackages")
+	if val(r, "SenderCode") != expectedSender {
+		add("sender", "SenderCode")
 	}
 	location := s.FindElement("CONSIGNMENT/LocationOfGoods")
 	if (d.AdditionalType == "D") == (location != nil) {
@@ -87,6 +122,31 @@ func (a *Adapter) Validate(raw string) []core.Issue {
 	mass, invoice := new(big.Rat), new(big.Rat)
 	special := usesFirstItemTotals(d.Items)
 	items := s.SelectElements("GOODITEM")
+	if h.SelectElement("TotalPackages") == nil {
+		add("C0620", "DECHEA/TotalPackages")
+	} else {
+		packs := new(big.Rat)
+		packItems := items
+		if special && val(h, "CompensatingProduct") == "1" && len(items) > 0 {
+			packItems = items[:1]
+		}
+		for _, item := range packItems {
+			for _, pk := range item.SelectElements("PACKAGING") {
+				if v := val(pk, "NumberOfPackages"); v != "" {
+					packs.Add(packs, number(v))
+				} else {
+					packs.Add(packs, big.NewRat(1, 1))
+				}
+			}
+		}
+		if packs.Cmp(number(val(h, "TotalPackages"))) != 0 {
+			code := "RBG064"
+			if h.SelectElement("CompensatingProduct") != nil {
+				code = "RBG036"
+			}
+			add(code, "DECHEA/TotalPackages")
+		}
+	}
 	for index, i := range d.Items {
 		n := items[index]
 		p := fmt.Sprintf("GOODSSHIPMENT/GOODITEM[%d]/", index+1)
@@ -120,6 +180,23 @@ func (a *Adapter) Validate(raw string) []core.Issue {
 		if i.Valuation == "1" && n.FindElement("SupportingDocument[type='N380']") == nil && s.FindElement("SupportingDocument[type='N380']") == nil {
 			add("RBG009", p+"SupportingDocument")
 		}
+		if i.InvoiceDestination == "1" {
+			ba, ff := new(big.Rat), new(big.Rat)
+			var hasBA, hasFF bool
+			for _, cost := range i.Adjustments {
+				switch cost.Code {
+				case "BA":
+					hasBA = true
+					ba.Add(ba, number(cost.Amount))
+				case "FF":
+					hasFF = true
+					ff.Add(ff, number(cost.Amount))
+				}
+			}
+			if !hasBA || !hasFF || ff.Cmp(ba) > 0 {
+				add("RBG111", p+"CUSTOMSVALUATION/AdditionsAndDeductions")
+			}
+		}
 		dest := n.SelectElement("DESTINATION") != nil
 		global := s.SelectElement("DESTINATION") != nil
 		if !dest && !global {
@@ -139,7 +216,7 @@ func (a *Adapter) Validate(raw string) []core.Issue {
 		add("RBG022", "DECHEA/TotalGrossMassKg")
 	}
 	if v := val(h, "TotalAmountInvoiced"); v != "" {
-		if number(v).Sign() == 0 {
+		if number(v).Sign() <= 0 {
 			add("RBG057", "DECHEA/TotalAmountInvoiced")
 		}
 		if invoice.Cmp(number(v)) != 0 {

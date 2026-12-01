@@ -19,6 +19,18 @@ import (
 
 const usage = "openeucustoms validate FILE.xml | generate H1.json [OPERATOR_ID] | taric-check PARAMS.json | decode RESPONSE.xml [LANG] | template commercial|relocation|blank"
 
+func decodeJSON(b []byte, dst any) error {
+	dec := json.NewDecoder(strings.NewReader(string(b)))
+	dec.DisallowUnknownFields()
+	if e := dec.Decode(dst); e != nil {
+		return e
+	}
+	if err := dec.Decode(new(json.RawMessage)); err != io.EOF {
+		return errors.New("expected exactly one JSON object")
+	}
+	return nil
+}
+
 func run(args []string, out io.Writer) error {
 	if len(args) == 1 && (args[0] == "--help" || args[0] == "-h") {
 		fmt.Fprintln(out, usage)
@@ -89,9 +101,20 @@ func run(args []string, out io.Writer) error {
 			}
 			return key
 		}
+		explain := func(detail string) string {
+			if v := label(detail); v != detail {
+				return v
+			}
+			if head, rest, ok := strings.Cut(detail, " "); ok {
+				if v := label(head); v != head {
+					return strings.TrimSpace(v + " " + rest)
+				}
+			}
+			return detail
+		}
 		messages := []string{}
 		for _, issue := range r.Errors {
-			messages = append(messages, strings.TrimSpace(label("CL049."+issue.Code)+" "+label(issue.Detail)))
+			messages = append(messages, strings.TrimSpace(label("CL049."+issue.Code)+" "+explain(issue.Detail)))
 		}
 		return enc.Encode(struct {
 			core.Response
@@ -100,7 +123,7 @@ func run(args []string, out io.Writer) error {
 		}{r, label(r.Type), messages})
 	case "generate":
 		var d core.Declaration
-		if e := json.Unmarshal(b, &d); e != nil {
+		if e := decodeJSON(b, &d); e != nil {
 			return e
 		}
 		if len(args) == 3 {
@@ -126,13 +149,8 @@ func run(args []string, out io.Writer) error {
 		return e
 	case "taric-check":
 		var i core.TariffInput
-		dec := json.NewDecoder(strings.NewReader(string(b)))
-		dec.DisallowUnknownFields()
-		if e := dec.Decode(&i); e != nil {
+		if e := decodeJSON(b, &i); e != nil {
 			return e
-		}
-		if err := dec.Decode(new(json.RawMessage)); err != io.EOF {
-			return errors.New("expected exactly one JSON object")
 		}
 		s, e := app.New()
 		if e != nil {

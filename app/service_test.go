@@ -114,3 +114,20 @@ func TestExpertNumberUsesEditedReference(t *testing.T) {
 		t.Errorf("reissue: %s %v", next.Declaration.LRN, e)
 	}
 }
+
+func TestNumberDoesNotBurnSequenceOnIncompleteExpertXML(t *testing.T) {
+	s := Service{Store: core.Store{Path: filepath.Join(t.TempDir(), "workspace.db")}, Adapter: misv.New()}
+	broken := core.Draft{
+		Expert:     true,
+		OperatorID: "999999999",
+		XML:        "<BG415A><DECHEA><DeclarationCode>H1</DeclarationCode></DECHEA><GOODSSHIPMENT/></BG415A>",
+	}
+	if _, err := s.Number(broken); err == nil {
+		t.Fatal("expected error when envelope fields are missing")
+	}
+	m, _ := core.Scenario("commercial")
+	numbered, err := s.Number(core.Draft{OperatorID: "999999999", Declaration: m})
+	if err != nil || !strings.HasSuffix(numbered.Declaration.LRN, "00001") {
+		t.Fatalf("expected first sequence 00001 after failed reissue, got %q, err=%v", numbered.Declaration.LRN, err)
+	}
+}

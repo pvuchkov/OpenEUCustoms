@@ -1,8 +1,11 @@
 package misv
 
 import (
+	"encoding/json"
 	"strings"
 	"testing"
+
+	"openeucustoms/core"
 )
 
 func TestIncompleteTariffSummary(t *testing.T) {
@@ -28,5 +31,55 @@ func TestNestedTariffDetails(t *testing.T) {
 	r, err := parseTariff(body)
 	if err != nil || len(r.Levies) != 1 || r.Levies[0].Amount != "12.00" || len(r.Warnings) != 1 || r.Warnings[0] != "215-CR15" {
 		t.Fatalf("%+v, %v", r, err)
+	}
+}
+
+func TestTariffNonMonetarySummary(t *testing.T) {
+	body := "<h2>Сума на налозите</h2><table><tr><td>1</td><td>-</td><td>103</td><td>-</td><td>-</td><td>-</td><td>-</td></tr></table>"
+	r, err := parseTariff(body)
+	if err != nil || len(r.Levies) != 0 || len(r.Errors) != 0 {
+		t.Fatalf("expected valid zero-levy assessment, got %+v, %v", r, err)
+	}
+}
+
+func TestTariffCurrenciesOptionalFieldsAndWhitespace(t *testing.T) {
+	var in core.TariffInput
+	if err := json.Unmarshal([]byte(example(t, "tariff.json")), &in); err != nil {
+		t.Fatal(err)
+	}
+	// ISO 4217 non-EUR/BGN currency.
+	usd := in
+	usd.Currency = "USD"
+	q, err := query(usd)
+	if err != nil || q.Get("currency") != "USD" {
+		t.Fatalf("expected USD currency accepted, got %v, %v", q, err)
+	}
+
+	// F15 allows omitted Net and Preference.
+	f15 := in
+	f15.Additional = []string{"F15"}
+	f15.Net = ""
+	f15.Preference = ""
+	if _, err := query(f15); err != nil {
+		t.Fatalf("expected F15 without Net/Preference accepted, got %v", err)
+	}
+
+	// Preference 200 with PreferentialOrigin and omitted Origin.
+	pref := in
+	pref.Preference = "200"
+	pref.Origin = ""
+	pref.PreferentialOrigin = "DE"
+	if _, err := query(pref); err != nil {
+		t.Fatalf("expected preferential origin without CountryOfOrigin accepted, got %v", err)
+	}
+
+	// XML whitespace around numeric fields is trimmed by ItemParameters.
+	raw := strings.Replace(sampleXML(t), "<GrossMassKg>2</GrossMassKg>", "<GrossMassKg> 2 </GrossMassKg>", 1)
+	params, err := ItemParameters(raw, "2026-12-01", 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := query(params); err != nil {
+		t.Fatalf("expected trimmed XML params accepted, got %v", err)
 	}
 }

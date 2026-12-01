@@ -55,9 +55,13 @@ function Editor({
     xml: string;
     declaration: core.Declaration;
   }>();
-  const generated = useRef<string | null>(null);
+  // A read-only preview belongs to the exact draft it was generated from.
+  const [preview, setPreview] = useState<{ draft: Draft; xml: string }>();
   const area = useRef<HTMLTextAreaElement>(null),
     [pointer, setPointer] = useState(focusPath);
+  const rawExpert = d.Expert || !!d.XML;
+  const stalePreview = !rawExpert && preview?.draft !== d;
+  const activeXML = rawExpert ? d.XML : (preview?.xml ?? "");
   const model = d.Declaration,
     items = model.Items ?? [],
     item = items[index];
@@ -65,22 +69,31 @@ function Editor({
     edit((x) => f(x.Declaration.Items[index]));
   useEffect(() => {
     if (!pointer || !area.current) return;
-    const range = xmlRange(d.XML, pointer);
+    const range = xmlRange(activeXML, pointer);
     if (range) {
       area.current.focus();
       area.current.setSelectionRange(...range);
       area.current.scrollTop =
-        Math.max(0, d.XML.slice(0, range[0]).split("\n").length - 4) * 20;
+        Math.max(0, activeXML.slice(0, range[0]).split("\n").length - 4) * 20;
     }
-  }, [pointer, d.XML, view]);
+  }, [pointer, activeXML, view]);
+  useEffect(() => {
+    if (view !== "expert" || !stalePreview) return;
+    let current = true;
+    api
+      .Preview(d)
+      .then((xml) => {
+        if (current) setPreview({ draft: d, xml });
+      })
+      // Keep the stale preview read-only; expert() reports preview failures.
+      .catch(() => undefined);
+    return () => {
+      current = false;
+    };
+  }, [d, view, stalePreview]);
   async function expert(path = "") {
-    if (!d.Expert && !d.XML) {
-      const raw = await api.Preview(d);
-      generated.current = raw;
-      edit((x) => {
-        x.Expert = true;
-        x.XML = raw;
-      });
+    if (!rawExpert && stalePreview) {
+      setPreview({ draft: d, xml: await api.Preview(d) });
     }
     setView("expert");
     setPointer(path);
@@ -139,7 +152,7 @@ function Editor({
     </div>
   );
   async function review() {
-    if (d.Expert || d.XML) {
+    if (rawExpert) {
       try {
         setProjection({ xml: d.XML, declaration: await api.Project(d.XML) });
       } catch {
@@ -149,9 +162,11 @@ function Editor({
           declaration: new core.Declaration({ LRN: "", Items: [] }),
         });
       }
+      setView("review");
+    } else {
+      setView("wizard");
     }
     stepTo(3);
-    setView("review");
   }
   return (
     <>
@@ -169,16 +184,10 @@ function Editor({
         <div className="switch">
           <button
             className={view === "wizard" ? "selected" : ""}
-            disabled={(d.Expert || !!d.XML) && generated.current !== d.XML}
-            title={
-              d.XML && generated.current !== d.XML ? t("rawWarning") : undefined
-            }
+            disabled={rawExpert}
+            title={rawExpert ? t("rawWarning") : undefined}
             onClick={() => {
-              if (d.Expert || d.XML)
-                edit((x) => {
-                  x.Expert = false;
-                  x.XML = "";
-                });
+              setPreview(undefined);
               setView("wizard");
               if (step === 3) stepTo(0);
             }}
@@ -207,7 +216,7 @@ function Editor({
             {pointer && (
               <p>
                 <code>{pointer}</code>{" "}
-                {xmlRange(d.XML, pointer) ? null : t("fieldMissing")}
+                {xmlRange(activeXML, pointer) ? null : t("fieldMissing")}
               </p>
             )}
             <textarea
@@ -215,10 +224,12 @@ function Editor({
               className="xml"
               ref={area}
               spellCheck={false}
-              value={d.XML}
+              value={activeXML}
+              readOnly={stalePreview}
               onChange={(e) => {
                 const raw = e.target.value;
                 setPointer("");
+                setPreview(undefined);
                 edit((x) => {
                   x.Expert = true;
                   x.XML = raw;
@@ -403,6 +414,7 @@ function Editor({
                             template.Previous = item?.Previous ?? "";
                             template.Additional = item?.Additional ?? [];
                             edit((x) => {
+                              x.Declaration.Items ??= [];
                               x.Declaration.Items.push(template);
                             });
                             setIndex(items.length);
@@ -619,7 +631,9 @@ function Editor({
                   [t("dataset"), "H1"],
                   [
                     t("procedure"),
-                    items[0]?.Requested + " " + (items[0]?.Previous ?? ""),
+                    [items[0]?.Requested, items[0]?.Previous]
+                      .filter(Boolean)
+                      .join(" ") || "—",
                   ],
                   [t("items"), items.length],
                   [t("Office"), model.Office || "—"],

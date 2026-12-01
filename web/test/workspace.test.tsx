@@ -6,6 +6,8 @@ import * as api from "../wailsjs/go/app/Service";
 vi.mock("../wailsjs/go/app/Service", () => ({
   Workspace: vi.fn(),
   Decode: vi.fn(),
+  Import: vi.fn(),
+  Clone: vi.fn(),
   Preview: vi.fn(),
   NewDraft: vi.fn(),
 }));
@@ -26,7 +28,10 @@ it("retains the saved draft after discard and stays on the current page while op
     },
   });
   const w = new app.Workspace({
-    Locales: { bg: {}, en: {} },
+    Locales: {
+      bg: { RBG196: "Net mass exceeds gross mass." },
+      en: { RBG196: "Net mass exceeds gross mass." },
+    },
     Drafts: [draft],
     Profiles: [],
     Themes: { light: "" },
@@ -41,11 +46,20 @@ it("retains the saved draft after discard and stays on the current page while op
       Type: "BG906A",
       LRN: draft.Declaration.LRN,
       MRN: "",
-      Errors: [{ Code: "example", Field: "DECHEA/Lrn", Detail: "" }],
+      Errors: [
+        {
+          Code: "example",
+          Field: "DECHEA/Lrn",
+          Detail: "RBG196 Extra note",
+        },
+      ],
     }),
   );
   vi.mocked(api.Preview).mockResolvedValue("<BG415A/>");
-  vi.spyOn(window, "confirm").mockReturnValue(true);
+  vi.mocked(api.Import).mockResolvedValue(
+    new core.Draft({ ...draft, ID: "imported", Expert: true, XML: "<BG415A/>" }),
+  );
+  const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
   document.body.innerHTML = '<div id="root"></div>';
   await import("../src/main");
   fireEvent.click(await screen.findByRole("button", { name: "open" }));
@@ -56,11 +70,22 @@ it("retains the saved draft after discard and stays on the current page while op
   fireEvent.drop(window, {
     dataTransfer: { files: [{ size: 10, text: async () => "<BG906A/>" }] },
   });
+  expect(
+    await screen.findByText("Net mass exceeds gross mass. Extra note"),
+  ).toBeTruthy();
   fireEvent.click(await screen.findByRole("button", { name: "editField" }));
   expect(
     await screen.findByRole("heading", { name: "Saved example" }),
   ).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "declarations" }));
+  // Imported drafts are unsaved and must prompt before discarding.
+  confirm.mockClear();
+  fireEvent.drop(window, {
+    dataTransfer: { files: [{ size: 10, text: async () => "<BG415A/>" }] },
+  });
+  await screen.findByLabelText("BG415A XML");
+  fireEvent.click(screen.getByRole("button", { name: "declarations" }));
+  expect(confirm).toHaveBeenCalledTimes(1);
   let finish!: (value: typeof draft) => void;
   vi.mocked(api.NewDraft).mockImplementation(
     () =>

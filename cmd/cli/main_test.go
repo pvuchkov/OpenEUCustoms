@@ -63,3 +63,36 @@ func TestTariffRejectsTrailingJSON(t *testing.T) {
 		}
 	}
 }
+
+func TestGenerateRejectsUnknownAndTrailingJSON(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "bad.json")
+	for _, body := range []string{`{"Dataset":"H1","UnknownField":1}`, `{"Dataset":"H1"} {}`} {
+		if err := os.WriteFile(path, []byte(body), 0600); err != nil {
+			t.Fatal(err)
+		}
+		var out bytes.Buffer
+		if err := run([]string{"generate", path}, &out); err == nil {
+			t.Fatalf("expected error for %s", body)
+		}
+	}
+}
+
+func TestDecodeExplainsReasonWithDescription(t *testing.T) {
+	b, err := os.ReadFile("../../examples/BG906A.xml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	xml := strings.Replace(string(b), "</ErrorReason>", "</ErrorReason><ErrorDescription>Extra detail</ErrorDescription>", 1)
+	path := filepath.Join(t.TempDir(), "BG906A.xml")
+	if err := os.WriteFile(path, []byte(xml), 0600); err != nil {
+		t.Fatal(err)
+	}
+	var out bytes.Buffer
+	if err := run([]string{"decode", path, "en"}, &out); err != nil {
+		t.Fatal(err)
+	}
+	got := out.String()
+	if !strings.Contains(got, "Net mass exceeds gross mass.") || !strings.Contains(got, "Extra detail") {
+		t.Fatalf("expected translated rule and description, got %s", got)
+	}
+}

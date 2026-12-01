@@ -88,7 +88,7 @@
   },
   {
     "id": "RBG047",
-    "invalid": "//GOODITEM[(Procedure/requestedProcedure='61' or Procedure/requestedProcedure='63' or Procedure/requestedProcedure='68') != boolean(StatisticalValuePrev)]",
+    "invalid": "//GOODITEM[((Procedure/requestedProcedure='61' or Procedure/requestedProcedure='63' or Procedure/requestedProcedure='68') and not(StatisticalValuePrev)) or (not(Procedure/requestedProcedure='61' or Procedure/requestedProcedure='63' or Procedure/requestedProcedure='68') and StatisticalValuePrev)]",
     "field": "StatisticalValuePrev"
   },
   {
@@ -111,7 +111,7 @@
   },
   {
     "id": "C0699",
-    "invalid": "//GOODITEM[(starts-with(Commodity/DUTYTAXFEE/Preference,'2') or starts-with(Commodity/DUTYTAXFEE/Preference,'3')) != boolean(ORIGIN/CountryOfPrefOrigin)]",
+    "invalid": "//GOODITEM[((starts-with(Commodity/DUTYTAXFEE/Preference,'2') or starts-with(Commodity/DUTYTAXFEE/Preference,'3')) and not(ORIGIN/CountryOfPrefOrigin)) or (not(starts-with(Commodity/DUTYTAXFEE/Preference,'2') or starts-with(Commodity/DUTYTAXFEE/Preference,'3')) and ORIGIN/CountryOfPrefOrigin)]",
     "field": "ORIGIN/CountryOfPrefOrigin"
   },
   {
@@ -127,11 +127,6 @@
   {
     "id": "RBG104",
     "invalid": "//AdditionsAndDeductions/amount[number(.) <= 0]"
-  },
-  {
-    "id": "RBG111",
-    "invalid": "//GOODITEM[Commodity/INVOICELINE/InvDest='1' and (not(CUSTOMSVALUATION/AdditionsAndDeductions[code='BA']) or not(CUSTOMSVALUATION/AdditionsAndDeductions[code='FF']) or CUSTOMSVALUATION/AdditionsAndDeductions[code='FF']/amount > CUSTOMSVALUATION/AdditionsAndDeductions[code='BA']/amount)]",
-    "field": "CUSTOMSVALUATION/AdditionsAndDeductions"
   },
   {
     "id": "RBG054",
@@ -164,7 +159,7 @@
   },
   {
     "id": "C0298",
-    "invalid": "//SupportingDocument[boolean(quantity) != boolean(measurementUnitAndQualifier)]",
+    "invalid": "//SupportingDocument[(quantity and not(measurementUnitAndQualifier)) or (not(quantity) and measurementUnitAndQualifier)]",
     "field": "measurementUnitAndQualifier"
   },
   {

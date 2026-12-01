@@ -65,15 +65,26 @@ function Main() {
   }, []);
   const t = (key: string): string =>
     w?.Locales[lang]?.[key] ?? w?.Locales.en?.[key] ?? key;
+  const explain = (detail: string): string => {
+    const full = t(detail);
+    if (full !== detail) return full;
+    const space = detail.indexOf(" ");
+    if (space > 0) {
+      const head = detail.slice(0, space);
+      const translated = t(head);
+      if (translated !== head) return `${translated} ${detail.slice(space + 1)}`;
+    }
+    return detail;
+  };
   useEffect(() => {
     document.documentElement.lang = lang;
     localStorage.setItem("language", lang);
     localStorage.setItem("theme", theme);
   }, [lang, theme]);
   const proceed = () => !dirty || window.confirm(t("discard"));
-  function start(d: Draft, path = "") {
+  function start(d: Draft, path = "", unsaved = false) {
     setDraft(d);
-    mark(false);
+    mark(unsaved);
     point(path);
     reset((v) => v + 1);
     go("editor");
@@ -133,7 +144,7 @@ function Main() {
       .documentElement.localName;
     if (kind === "import" || (kind === "auto" && root === "BG415A")) {
       if (!proceed()) return;
-      start(await api.Import(raw));
+      start(await api.Import(raw), "", true);
     } else {
       if (!proceed()) return;
       decoded(await api.Decode(raw));
@@ -185,8 +196,7 @@ function Main() {
     }
     if (!next.XML) next.XML = await api.Preview(next);
     next.Expert = true;
-    start(next, path);
-    mark(newNumber);
+    start(next, path, newNumber);
   }
   if (!w) return <main className="startup">{error || "OpenEUCustoms …"}</main>;
   const current = page === "editor" ? "declarations" : page;
@@ -378,7 +388,7 @@ function Main() {
                             title={t("clone")}
                             aria-label={t("clone")}
                             onClick={() =>
-                              run(async () => start(await api.Clone(v)))
+                              run(async () => start(await api.Clone(v), "", true))
                             }
                           >
                             <Copy />
@@ -454,7 +464,7 @@ function Main() {
                           <strong>
                             {issue.Code} · {t("CL049." + issue.Code)}
                           </strong>
-                          <p>{t(issue.Detail)}</p>
+                          <p>{explain(issue.Detail)}</p>
                           <p>{issue.Field}</p>
                           <button
                             onClick={() =>

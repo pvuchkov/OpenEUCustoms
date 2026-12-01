@@ -5,16 +5,19 @@ import {
   screen,
   waitFor,
 } from "@testing-library/react";
+import { useState } from "react";
 import { afterEach, expect, it, vi } from "vitest";
 import Editor from "../src/Editor";
 import { Review } from "../src/Review";
-import { Tags, type Draft } from "../src/shared";
+import { Tags, type Draft, type Edit } from "../src/shared";
 import { app, core } from "../wailsjs/go/models";
 import * as api from "../wailsjs/go/app/Service";
 
 vi.mock("../wailsjs/go/app/Service", () => ({
   Check: vi.fn(),
   Import: vi.fn(),
+  NewDraft: vi.fn(),
+  Preview: vi.fn(),
   Project: vi.fn(),
   Number: vi.fn(),
 }));
@@ -51,6 +54,23 @@ function fixture() {
     save: vi.fn(),
     focusPath: "",
   };
+}
+
+// Mirrors the workspace: every edit or replacement produces a new draft object.
+function Harness({
+  onEdit,
+  ...p
+}: ReturnType<typeof fixture> & { onEdit?: () => void }) {
+  const [draft, setDraft] = useState(p.draft);
+  const edit: Edit = (change) => {
+    onEdit?.();
+    setDraft((previous) => {
+      const next = structuredClone(previous);
+      change(next);
+      return next;
+    });
+  };
+  return <Editor {...p} draft={draft} edit={edit} replace={setDraft} />;
 }
 
 it("keeps local validation available for an imported H1 with no goods", async () => {
@@ -128,4 +148,82 @@ it("updates visible codes when a different item occupies the same position", () 
   fireEvent.change(input, { target: { value: "Y123, " } });
   expect(change).toHaveBeenLastCalledWith(["Y123"]);
   expect(input.value).toBe("Y123, ");
+});
+
+it("keeps wizard mode available after read-only expert preview and LRN numbering", async () => {
+  const p = fixture();
+  vi.mocked(api.Preview)
+    .mockResolvedValueOnce("<BG415A><DECHEA><Lrn>old</Lrn></DECHEA></BG415A>")
+    .mockResolvedValueOnce("<BG415A><DECHEA><Lrn>new</Lrn></DECHEA></BG415A>");
+  vi.mocked(api.Number).mockResolvedValue(
+    new core.Draft({
+      ...p.draft,
+      Declaration: { ...p.draft.Declaration, LRN: "260000000000999H000002" },
+    }),
+  );
+  const onEdit = vi.fn();
+  render(<Harness {...p} onEdit={onEdit} />);
+  fireEvent.click(screen.getByRole("button", { name: "expert" }));
+  const xmlArea = (await screen.findByLabelText(
+    "BG415A XML",
+  )) as HTMLTextAreaElement;
+  expect(xmlArea.value).toContain("<Lrn>old</Lrn>");
+  expect(onEdit).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole("button", { name: "lrnNew" }));
+  await waitFor(() => expect(xmlArea.value).toContain("<Lrn>new</Lrn>"));
+  const wizardBtn = screen.getByRole("button", {
+    name: "wizard",
+  }) as HTMLButtonElement;
+  expect(wizardBtn.disabled).toBe(false);
+  fireEvent.click(wizardBtn);
+  expect(screen.getByRole("button", { name: "parties" })).toBeTruthy();
+});
+
+it("keeps wizard steps visible on toolbar review and handles null items safely", async () => {
+  const p = fixture();
+  p.draft.Declaration.Items = null as unknown as core.Item[];
+  vi.mocked(api.NewDraft).mockResolvedValue(
+    new core.Draft({
+      Declaration: { Items: [{ Requested: "40", Previous: "00" }] },
+    }),
+  );
+  render(<Editor {...p} />);
+  expect(screen.queryByText(/undefined/)).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "goods" }));
+  fireEvent.click(screen.getByRole("button", { name: "addItem" }));
+  await waitFor(() => expect(p.draft.Declaration.Items).toHaveLength(1));
+  fireEvent.click(screen.getAllByRole("button", { name: "review" })[0]);
+  expect(screen.getByRole("button", { name: "general" })).toBeTruthy();
+});
+
+it("regenerates the read-only preview after an operator change and blocks edits to the stale XML", async () => {
+  const p = fixture();
+  let resolve: (xml: string) => void = () => undefined;
+  vi.mocked(api.Preview)
+    .mockResolvedValueOnce("<BG415A><DECHEA><Lrn>old</Lrn></DECHEA></BG415A>")
+    .mockReturnValueOnce(
+      new Promise<string>((r) => {
+        resolve = r;
+      }),
+    );
+  render(<Harness {...p} />);
+  fireEvent.click(screen.getByRole("button", { name: "expert" }));
+  const xmlArea = (await screen.findByLabelText(
+    "BG415A XML",
+  )) as HTMLTextAreaElement;
+  expect(xmlArea.value).toContain("<Lrn>old</Lrn>");
+  expect(xmlArea.readOnly).toBe(false);
+
+  fireEvent.change(screen.getByLabelText(/^operator/), {
+    target: { value: "777" },
+  });
+  expect(xmlArea.readOnly).toBe(true);
+  await waitFor(() => expect(api.Preview).toHaveBeenCalledTimes(2));
+  const regenerated = vi.mocked(api.Preview).mock.calls[1][0];
+  expect(regenerated.OperatorID).toBe("777");
+  expect(regenerated.Declaration.LRN).toBe("");
+
+  resolve("<BG415A><DECHEA><Lrn></Lrn></DECHEA></BG415A>");
+  await waitFor(() => expect(xmlArea.value).not.toContain("old"));
+  expect(xmlArea.readOnly).toBe(false);
 });

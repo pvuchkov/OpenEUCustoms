@@ -123,9 +123,13 @@ func (s *Service) Import(raw string) (core.Draft, error) {
 	}, nil
 }
 func (s *Service) Number(d core.Draft) (core.Draft, error) {
+	now := time.Now()
 	if d.Expert || d.XML != "" {
 		projection, err := s.Adapter.Import(d.XML)
 		if err != nil {
+			return d, err
+		}
+		if _, err = misv.Reissue(d.XML, "", now); err != nil {
 			return d, err
 		}
 		d.Declaration = projection
@@ -133,7 +137,6 @@ func (s *Service) Number(d core.Draft) (core.Draft, error) {
 	if e := misv.ObserveLRN(s.Store, d.Declaration.LRN); e != nil {
 		return d, e
 	}
-	now := time.Now()
 	lrn, e := misv.ReserveLRN(s.Store, d.OperatorID, now)
 	if e != nil {
 		return d, e
