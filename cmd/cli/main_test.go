@@ -50,3 +50,16 @@ func TestGenerateReservesFreshReference(t *testing.T) {
 		t.Fatalf("expected a fresh reference, err=%v", e)
 	}
 }
+
+func TestTariffRejectsTrailingJSON(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "tariff.json")
+	for _, body := range []string{"{} {}", "{} trailing"} {
+		if err := os.WriteFile(path, []byte(body), 0600); err != nil {
+			t.Fatal(err)
+		}
+		var out bytes.Buffer
+		if e := run([]string{"taric-check", path}, &out); e == nil || !strings.Contains(e.Error(), "JSON") {
+			t.Fatalf("expected JSON input error, got %v", e)
+		}
+	}
+}

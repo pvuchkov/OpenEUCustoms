@@ -162,6 +162,36 @@ func content(n *html.Node) string {
 	walk(n)
 	return strings.Join(strings.Fields(b.String()), " ")
 }
+
+// A summary can contain nested tables with measure details or warnings.
+func isSummaryRow(row, table *html.Node) bool {
+	parent := row.Parent
+	if parent == nil || table == nil {
+		return false
+	}
+	switch parent.Data {
+	case "thead", "tbody", "tfoot":
+		parent = parent.Parent
+	}
+	return parent == table
+}
+
+func parseLevy(cells []*html.Node) (core.Levy, bool, error) {
+	if len(cells) != 7 {
+		return core.Levy{}, false, fmt.Errorf("unexpected TARIC summary row with %d columns", len(cells))
+	}
+	kind := content(cells[1])
+	amount := content(cells[5])
+	if kind == "-" && amount == "-" {
+		return core.Levy{}, false, nil
+	}
+	parts := strings.Fields(amount)
+	if !code3.MatchString(kind) || len(parts) != 2 || !decimal.MatchString(parts[0]) || !in(parts[1], "EUR BGN") {
+		return core.Levy{}, false, fmt.Errorf("unrecognised TARIC levy or amount")
+	}
+	return core.Levy{Type: kind, Basis: content(cells[3]), Rate: content(cells[4]), Amount: parts[0], Currency: parts[1]}, true, nil
+}
+
 func parseTariff(body string) (core.TariffResult, error) {
 	doc, e := html.Parse(strings.NewReader(body))
 	out := core.TariffResult{Levies: []core.Levy{}, Errors: []string{}, Warnings: []string{}}
@@ -169,9 +199,9 @@ func parseTariff(body string) (core.TariffResult, error) {
 		return out, e
 	}
 	var summary *html.Node
-	var broken bool
-	var visit func(*html.Node, bool)
-	visit = func(n *html.Node, inside bool) {
+	var summaryErr error
+	var visit func(*html.Node)
+	visit = func(n *html.Node) {
 		if n.Type == html.ElementNode && n.Data == "h2" && content(n) == "Сума на налозите" {
 			for next := n.NextSibling; next != nil; next = next.NextSibling {
 				if next.Type == html.ElementNode {
@@ -181,9 +211,6 @@ func parseTariff(body string) (core.TariffResult, error) {
 					break
 				}
 			}
-		}
-		if n == summary {
-			inside = true
 		}
 		if n.Data == "tr" {
 			var cells []*html.Node
@@ -207,24 +234,25 @@ func parseTariff(body string) (core.TariffResult, error) {
 					}
 				}
 			}
-			if inside && len(cells) == 7 {
-				kind := content(cells[1])
-				if kind != "-" {
-					parts := strings.Fields(content(cells[5]))
-					if len(parts) != 2 || !decimal.MatchString(parts[0]) || !in(parts[1], "EUR BGN") {
-						broken = true
-					} else {
-						out.Levies = append(out.Levies, core.Levy{Type: kind, Basis: content(cells[3]), Rate: content(cells[4]), Amount: parts[0], Currency: parts[1]})
-					}
+			if len(cells) > 0 && isSummaryRow(n, summary) && summaryErr == nil {
+				var levy core.Levy
+				var monetary bool
+				levy, monetary, summaryErr = parseLevy(cells)
+				if monetary {
+					out.Levies = append(out.Levies, levy)
 				}
 			}
 		}
 		for c := n.FirstChild; c != nil; c = c.NextSibling {
-			visit(c, inside)
+			visit(c)
 		}
 	}
-	visit(doc, false)
-	if broken || len(out.Levies) == 0 && len(out.Errors) == 0 {
+	visit(doc)
+	if summaryErr != nil {
+		out.Levies = nil
+		return out, summaryErr
+	}
+	if len(out.Levies) == 0 && len(out.Errors) == 0 {
 		return out, fmt.Errorf("TARIC returned no recognised assessment")
 	}
 	return out, nil

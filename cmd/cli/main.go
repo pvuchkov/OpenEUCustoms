@@ -131,6 +131,9 @@ func run(args []string, out io.Writer) error {
 		if e := dec.Decode(&i); e != nil {
 			return e
 		}
+		if err := dec.Decode(new(json.RawMessage)); err != io.EOF {
+			return errors.New("expected exactly one JSON object")
+		}
 		s, e := app.New()
 		if e != nil {
 			return e
