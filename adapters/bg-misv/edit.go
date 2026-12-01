@@ -5,17 +5,16 @@ import (
 	"strings"
 	"time"
 
-	"github.com/beevik/etree"
-
 	"openeucustoms/core"
 )
 
 // Reissue preserves all national sections. A signature on the old message cannot be reused.
 func Reissue(raw, lrn string, t time.Time) (string, error) {
-	r, e := tree(raw)
+	doc, e := parseDocument(raw)
 	if e != nil {
 		return "", e
 	}
+	r := doc.Root()
 	if r.Tag != "BG415A" {
 		return "", fmt.Errorf("expected BG415A")
 	}
@@ -37,8 +36,6 @@ func Reissue(raw, lrn string, t time.Time) (string, error) {
 			r.RemoveChild(el)
 		}
 	}
-	doc := etree.NewDocument()
-	doc.SetRoot(r)
 	return doc.WriteToString()
 }
 func Checklist(raw string) ([]core.Document, error) {

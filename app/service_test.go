@@ -83,3 +83,34 @@ func TestEmptyExpertXMLStaysInvalid(t *testing.T) {
 		t.Fatal(r, e)
 	}
 }
+
+func TestExpertNumberUsesEditedReference(t *testing.T) {
+	s := Service{Store: core.Store{Path: filepath.Join(t.TempDir(), "workspace.db")}, Adapter: misv.New()}
+	m, _ := core.Scenario("commercial")
+	prefix := time.Now().Format("06") + "0000999999999H0"
+	m.LRN = prefix + "00001"
+	raw, e := s.Adapter.Generate(m, time.Now())
+	if e != nil {
+		t.Fatal(e)
+	}
+	d, e := s.Import(raw)
+	if e != nil {
+		t.Fatal(e)
+	}
+	d.OperatorID = "999999999"
+	d.XML = strings.Replace(d.XML, m.LRN, prefix+"00002", 1)
+	if e = s.SaveDraft(d); e != nil {
+		t.Fatal(e)
+	}
+	saved, e := s.Store.Drafts()
+	if e != nil {
+		t.Fatal(e)
+	}
+	if saved[0].Declaration.LRN != prefix+"00002" {
+		t.Error("saved summary contains stale LRN")
+	}
+	next, e := s.Number(d)
+	if e != nil || next.Declaration.LRN != prefix+"00003" {
+		t.Errorf("reissue: %s %v", next.Declaration.LRN, e)
+	}
+}

@@ -97,7 +97,7 @@ func schema(name string) (*xsd.Engine, error) {
 	}))
 	return compile.(func() (*xsd.Engine, error))()
 }
-func tree(raw string) (*etree.Element, error) {
+func parseDocument(raw string) (*etree.Document, error) {
 	if len(raw) > 16<<20 || strings.Contains(raw, "<!DOCTYPE") {
 		return nil, fmt.Errorf("unsupported XML size or DTD")
 	}
@@ -107,6 +107,13 @@ func tree(raw string) (*etree.Element, error) {
 	}
 	if len(doc.ChildElements()) != 1 {
 		return nil, fmt.Errorf("expected one XML document element")
+	}
+	return doc, nil
+}
+func tree(raw string) (*etree.Element, error) {
+	doc, err := parseDocument(raw)
+	if err != nil {
+		return nil, err
 	}
 	return doc.Root(), nil
 }
@@ -166,6 +173,9 @@ func (*Adapter) Decode(raw string) (core.Response, error) {
 	}
 	if e = engine.Validate(strings.NewReader(raw)); e != nil {
 		return core.Response{}, e
+	}
+	if val(r, "MessageType") != r.Tag {
+		return core.Response{}, fmt.Errorf("MessageType does not match %s", r.Tag)
 	}
 	h := r.SelectElement("HEADER")
 	if r.Tag == "BG906A" {

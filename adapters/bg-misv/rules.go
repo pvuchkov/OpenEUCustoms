@@ -18,7 +18,7 @@ var portalLRN = regexp.MustCompile(`^[0-9]{15}H[09][0-9]{5}$`)
 
 func in(s, choices string) bool { return slices.Contains(strings.Fields(choices), s) }
 func number(s string) *big.Rat {
-	n, _ := new(big.Rat).SetString(s)
+	n, _ := new(big.Rat).SetString(strings.Trim(s, " \t\n\r"))
 	if n == nil {
 		return new(big.Rat)
 	}
@@ -85,7 +85,7 @@ func (a *Adapter) Validate(raw string) []core.Issue {
 		add("RBG037", "GOODSSHIPMENT/CONSIGNMENT/LocationOfGoods")
 	}
 	mass, invoice := new(big.Rat), new(big.Rat)
-	special := false
+	special := usesFirstItemTotals(d.Items)
 	items := s.SelectElements("GOODITEM")
 	for index, i := range d.Items {
 		n := items[index]
@@ -128,9 +128,6 @@ func (a *Adapter) Validate(raw string) []core.Issue {
 		if dest && global {
 			add("CBG017", p+"DESTINATION")
 		}
-		if slices.Contains(i.Additional, "F44") || slices.Contains(i.Additional, "F07") {
-			special = true
-		}
 		mass.Add(mass, number(i.Gross))
 		invoice.Add(invoice, number(i.Value))
 	}
@@ -149,7 +146,11 @@ func (a *Adapter) Validate(raw string) []core.Issue {
 			add("RBG021", "DECHEA/TotalAmountInvoiced")
 		}
 	}
-	if !(special && val(h, "CompensatingProduct") == "1") && val(h, "TotalNumberOfItems") != strconv.Itoa(len(items)) {
+	if special && val(h, "CompensatingProduct") == "1" {
+		if len(items) < 2 {
+			add("RBG024", "GOODSSHIPMENT/GOODITEM")
+		}
+	} else if val(h, "TotalNumberOfItems") != strconv.Itoa(len(items)) {
 		add("RBG024", "DECHEA/TotalNumberOfItems")
 	}
 	more, err := evaluate(raw)

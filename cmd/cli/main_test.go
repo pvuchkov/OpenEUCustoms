@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestOfflineCommands(t *testing.T) {
@@ -30,5 +31,22 @@ func TestOfflineCommands(t *testing.T) {
 	}
 	if e := run([]string{"template", "relocation"}, &out); e != nil {
 		t.Fatal(e)
+	}
+}
+
+func TestGenerateReservesFreshReference(t *testing.T) {
+	t.Setenv("OPENEU_CUSTOMS_DATA", t.TempDir())
+	b, e := os.ReadFile("../../examples/commercial.json")
+	if e != nil {
+		t.Fatal(e)
+	}
+	prefix := time.Now().Format("06") + "0000999999999H0"
+	path := filepath.Join(t.TempDir(), "existing.json")
+	if e = os.WriteFile(path, bytes.Replace(b, []byte("260000999999999H000001"), []byte(prefix+"00001"), 1), 0600); e != nil {
+		t.Fatal(e)
+	}
+	var out bytes.Buffer
+	if e = run([]string{"generate", path, "999999999"}, &out); e != nil || !strings.Contains(out.String(), "<Lrn>"+prefix+"00002</Lrn>") {
+		t.Fatalf("expected a fresh reference, err=%v", e)
 	}
 }

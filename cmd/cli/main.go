@@ -108,10 +108,11 @@ func run(args []string, out io.Writer) error {
 			if e != nil {
 				return e
 			}
-			d.LRN, e = misv.ReserveLRN(s.Store, args[2], time.Now())
+			numbered, e := s.Number(core.Draft{Declaration: d, OperatorID: args[2]})
 			if e != nil {
 				return e
 			}
+			d = numbered.Declaration
 		}
 		raw, e := a.Generate(d, time.Now())
 		if e != nil {

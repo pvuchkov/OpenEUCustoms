@@ -119,7 +119,9 @@ function Main() {
   async function save() {
     if (!d) return;
     await api.SaveDraft(d);
-    setW(await api.Workspace());
+    const workspace = await api.Workspace();
+    setW(workspace);
+    setDraft(workspace.Drafts.find((entry) => entry.ID === d.ID) ?? d);
     mark(false);
     notify(t("saved"));
   }

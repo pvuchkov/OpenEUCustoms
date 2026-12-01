@@ -83,7 +83,16 @@ func (s *Service) NewDraft(scenario string) (core.Draft, error) {
 	d, e := core.Scenario(scenario)
 	return core.Draft{ID: core.NewID(), Adapter: s.Adapter.ID(), Date: time.Now().Format(time.DateOnly), Declaration: d}, e
 }
-func (s *Service) SaveDraft(d core.Draft) error { return s.Store.SaveDraft(d) }
+func (s *Service) SaveDraft(d core.Draft) error {
+	if d.Expert || d.XML != "" {
+		// Keep incomplete XML editable. A failed projection has no reliable LRN.
+		d.Declaration, _ = s.Adapter.Import(d.XML)
+	}
+	if e := misv.ObserveLRN(s.Store, d.Declaration.LRN); e != nil {
+		return e
+	}
+	return s.Store.SaveDraft(d)
+}
 func (s *Service) SaveProfile(p core.Profile) (core.Profile, error) {
 	if p.ID == "" {
 		p.ID = core.NewID()
@@ -109,6 +118,13 @@ func (s *Service) Import(raw string) (core.Draft, error) {
 	}, nil
 }
 func (s *Service) Number(d core.Draft) (core.Draft, error) {
+	if d.Expert || d.XML != "" {
+		projection, err := s.Adapter.Import(d.XML)
+		if err != nil {
+			return d, err
+		}
+		d.Declaration = projection
+	}
 	if e := misv.ObserveLRN(s.Store, d.Declaration.LRN); e != nil {
 		return d, e
 	}
@@ -127,6 +143,13 @@ func (s *Service) Number(d core.Draft) (core.Draft, error) {
 	return d, nil
 }
 func (s *Service) Clone(d core.Draft) (core.Draft, error) {
+	if d.Expert || d.XML != "" {
+		projection, err := s.Adapter.Import(d.XML)
+		if err != nil {
+			return d, err
+		}
+		d.Declaration = projection
+	}
 	if e := misv.ObserveLRN(s.Store, d.Declaration.LRN); e != nil {
 		return d, e
 	}

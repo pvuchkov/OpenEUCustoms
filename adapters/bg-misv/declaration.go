@@ -3,6 +3,8 @@ package misv
 import (
 	"fmt"
 	"math/big"
+	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -37,16 +39,29 @@ func readParty(r *etree.Element, k string) core.Party {
 		},
 	}
 }
+
+var xmlDecimal = regexp.MustCompile(`^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)$`)
+
+func usesFirstItemTotals(items []core.Item) bool {
+	for _, item := range items {
+		if slices.Contains(item.Additional, "F44") || slices.Contains(item.Additional, "F07") {
+			return true
+		}
+	}
+	return false
+}
+
 func total(values []string, scale int) (string, error) {
 	sum := new(big.Rat)
 	for _, v := range values {
 		if v == "" {
 			continue
 		}
-		n, ok := new(big.Rat).SetString(v)
-		if !ok {
+		v = strings.Trim(v, " \t\n\r")
+		if !xmlDecimal.MatchString(v) {
 			return "", fmt.Errorf("invalid decimal %q", v)
 		}
+		n, _ := new(big.Rat).SetString(v)
 		sum.Add(sum, n)
 	}
 	return sum.FloatString(scale), nil
@@ -73,12 +88,16 @@ func (*Adapter) Generate(d core.Declaration, t time.Time) (string, error) {
 	put(h, "DeclarationType", d.Type)
 	put(h, "AddDeclarationType", d.AdditionalType)
 	var prices, masses, packages []string
-	for _, i := range d.Items {
+	firstOnly := usesFirstItemTotals(d.Items)
+	for index, i := range d.Items {
+		packages = append(packages, i.Packages)
+		if firstOnly && index > 0 {
+			continue
+		}
 		if i.Value != "" {
 			prices = append(prices, i.Value)
 		}
 		masses = append(masses, i.Gross)
-		packages = append(packages, i.Packages)
 	}
 	price, e := total(prices, 2)
 	if e != nil {
