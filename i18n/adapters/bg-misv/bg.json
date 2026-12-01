@@ -10,10 +10,8 @@
   "RBG033": "Видът на декларацията трябва да е IM или CO.",
   "RBG101": "Този допълнителен вид не се използва в BG415A.",
   "RBG095": "Получателят трябва да съвпада с МУ на подаване.",
-  "RBG117": "Изпращачът трябва да е деклараторът или представителят.",
   "C0620": "Проверете общия брой опаковки.",
   "RBG037": "Проверете местонахождението на стоките за този вид декларация.",
-  "CBG001": "Изберете UN/LOCODE или попълнете държава и място на доставка.",
   "RBG042": "Всички позиции трябва да имат еднакъв искан режим.",
   "R0007": "Номерирайте стоковите позиции последователно от 1.",
   "RBG198": "Попълнената маса трябва да е по-голяма от нула.",
@@ -33,7 +31,7 @@
   "CBG006": "IF <Additional declaration type> IN ['B', 'C', 'Е', 'F']\nTHEN this DG/DI = 'N'\nIF  <Additional declaration type> IN ['A', 'D', 'X', 'Y', 'Z', 'U', 'V'] AND <Requested procedure> = '71'\nTHEN this DG/DI = 'O'\nELSE this DG/DI = 'R'",
   "CBG011": "IF 'Additional declaration type' = 'A', 'D', 'X', 'Y', 'Z', 'U', 'V' AND 'Declaration code' = 'H5'\nTHEN this DG/DI = 'N'\nELSE IF 'Additional declaration type' = 'B', 'C', 'E', 'F'\nTHEN this DG/DI = 'N'\nELSE this data group / data element is = 'R'",
   "CBG013": "IF 'Additional declaration type' = 'B', 'C', 'E', 'F'\nTHEN this DG/DI = 'N'\nELSE IF 'Additional declaration type' = 'A', 'D', 'Y', 'X', 'Z', 'U', 'V' AND 'Requested procedure code' =  ‘53’, ‘71’ \nTHEN this data group / data element is = 'О'\nELSE this data group / data element is = 'R'",
-  "C0596": "IF /*/GoodsShipment/DeliveryTerms/incotermCode is EQUAL to 'XXX'\nTHEN\n/*/GoodsShipment/DeliveryTerms/text = \"R\" AND\n/*/GoodsShipment/DeliveryTerms/UNLocode = \"O\" AND\n/*/GoodsShipment/DeliveryTerms/location = \"O\" AND\n/*/GoodsShipment/DeliveryTerms/country = \"O\"\nELSE\n(/*/GoodsShipment/DeliveryTerms/UNLocode = \"R\" AND\n/*/GoodsShipment/DeliveryTerms/location = \"O\" AND\n/*/GoodsShipment/DeliveryTerms/country = \"O\" AND\n/*/GoodsShipment/DeliveryTerms/text = \"N\")\nOR\n(/*/GoodsShipment/DeliveryTerms/UNLocode = \"O\" AND\n/*/GoodsShipment/DeliveryTerms/location = \"R\" AND\n/*/GoodsShipment/DeliveryTerms/country = \"R\" AND\n/*/GoodsShipment/DeliveryTerms/text = \"N\")",
+  "C0596": "При XXX попълнете свободен текст. За останалите условия посочете UN/LOCODE или държава и място без свободен текст.",
   "C0931": "IF <Additional declaration type> IN ['B', 'C', 'E', 'F'] OR <Requested procedure> = '71' OR <Mode Of Transport At The Border> is in SET {2, 5, 7} \nTHEN this DG/DI = 'N' \nELSE this DG/DI = 'R'",
   "CBG009": "IF <Additional declaration type> IN ['B', 'C', 'E', 'F'] OR <Requested procedure> = '71' OR  <Mode Of Transport At The Border> IN [‘5’, ‘7’]\nTHEN this DG/DI = 'N'\nELSE this DG/DI = 'O'",
   "RBG045": "МУ на представяне трябва да е различно от МУ на подаване.",
@@ -82,5 +80,7 @@
   "NL0005.100": "Ставки на митата по отношение на трети страни erga omnes",
   "NL0013.1": "а) стоките са фактурирани (договорени) до място преди или до мястото на въвеждане на стоките в митническата територия на Общността; б) стоките са фактурирани (договорени) до място след(отвъд) мястото на въвеждане на стоките в митническата територия на Общността и сумите, посочени в чл. 33 от МК са разграничени от действително платената или подлежаща на плащане цена;",
   "NL0013.2": "Стоките са фактурирани (договорени) по единна цена до място след (отвъд) мястото на въвеждане на стоките в митническата територия на Общността, което е на границата на страната на вноса",
-  "NL0013.3": "Стоките са фактурирани (договорени) по единна цена до местоназначението в страната-членка на вноса"
+  "NL0013.3": "Стоките са фактурирани (договорени) по единна цена до местоназначението в страната-членка на вноса",
+  "sender": "Проверете EORI на изпращача.",
+  "envelope": "Очаквана стойност в заглавната част"
 }

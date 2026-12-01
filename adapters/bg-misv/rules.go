@@ -66,11 +66,16 @@ func (a *Adapter) Validate(raw string) []core.Issue {
 	if in(d.AdditionalType, "X Y Z U V") {
 		add("RBG101", "DECHEA/AddDeclarationType")
 	}
+	for _, pair := range []struct{ field, expected string }{{"MessageType", "BG415A"}, {"Sender", "TRA.APP"}, {"Recipient", "MISV.BG"}, {"IntConRef", val(r, "MessageId")}} {
+		if val(r, pair.field) != pair.expected {
+			issues = append(issues, core.Issue{Code: "envelope", Field: pair.field, Detail: pair.expected})
+		}
+	}
 	if val(r, "RecipientCode") != d.Office {
 		add("RBG095", "RecipientCode")
 	}
 	if sender := val(r, "SenderCode"); sender != d.Declarant.EORI && sender != val(r, "REPRESENTATIVE/TIN") {
-		add("RBG117", "SenderCode")
+		add("sender", "SenderCode")
 	}
 	if h.SelectElement("TotalPackages") == nil {
 		add("C0620", "DECHEA/TotalPackages")
@@ -78,14 +83,6 @@ func (a *Adapter) Validate(raw string) []core.Issue {
 	location := s.FindElement("CONSIGNMENT/LocationOfGoods")
 	if (d.AdditionalType == "D") == (location != nil) {
 		add("RBG037", "GOODSSHIPMENT/CONSIGNMENT/LocationOfGoods")
-	}
-	if dt := s.SelectElement("DeliveryTerms"); dt != nil {
-		hasCode := val(dt, "UNLOCODE") != ""
-		country := val(dt, "country") != ""
-		place := val(dt, "location") != ""
-		if hasCode && (country || place) || !hasCode && (!country || !place) {
-			add("CBG001", "GOODSSHIPMENT/DeliveryTerms")
-		}
 	}
 	mass, invoice := new(big.Rat), new(big.Rat)
 	special := false

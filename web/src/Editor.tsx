@@ -238,7 +238,18 @@ function Editor({
                   <span>
                     {f.label} {f.de}
                   </span>
-                  <small>{f.rules}</small>
+                  {f.rules && (
+                    <details>
+                      <summary>{f.rules}</summary>
+                      {String(f.rules)
+                        .match(/[A-Z]+[A-Z0-9]*[0-9]+/g)
+                        ?.map((id, n) => (
+                          <p key={n}>
+                            <b>{id}</b> {t(id) !== id ? t(id) : w.Rules[id]}
+                          </p>
+                        ))}
+                    </details>
+                  )}
                 </div>
               ))}
             </div>
@@ -303,13 +314,20 @@ function Editor({
                           label={t(k)}
                           value={model[k]}
                           list={
-                            k.includes("Office")
-                              ? "offices"
-                              : k === "PreviousType"
-                                ? "NL9214"
-                                : ["Dispatch", "Destination"].includes(k)
-                                  ? "CL008"
-                                  : undefined
+                            (
+                              {
+                                Office: "offices",
+                                LocationOffice: "offices",
+                                PreviousType: "NL9214",
+                                Dispatch: "CL008",
+                                Destination: "CL008",
+                                TransportMode: "CL018",
+                                TransportCountry: "CL008",
+                                DeliveryCountry: "CL008",
+                                Incoterm: "NL0090",
+                                AdditionalType: "NL0087",
+                              } as Record<string, string>
+                            )[k]
                           }
                           onChange={(v) =>
                             edit((x) => {
@@ -433,7 +451,9 @@ function Editor({
                               list={
                                 (
                                   {
+                                    Commodity: "commodities",
                                     Origin: "CL008",
+                                    PreferentialOrigin: "CL008",
                                     PackageType: "CL017",
                                     Preference: "NL0005",
                                     Requested: "NL0093",

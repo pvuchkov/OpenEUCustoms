@@ -176,5 +176,10 @@
     "id": "SWV011",
     "invalid": "/BG415A[count(//SupportingDocument[type='Y128']) + count(//AdditionalReference[type='Y128']) > 1]",
     "field": "GOODSSHIPMENT"
+  },
+  {
+    "id": "C0596",
+    "invalid": "//DeliveryTerms[incotermCode!='XXX' and not(UNLOCODE) and (not(country) or not(location))]",
+    "field": "location"
   }
 ]

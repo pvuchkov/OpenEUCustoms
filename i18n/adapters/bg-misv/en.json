@@ -10,10 +10,8 @@
   "RBG033": "Declaration type must be IM or CO.",
   "RBG101": "This additional type cannot be used in BG415A.",
   "RBG095": "Recipient code must match the office of lodging.",
-  "RBG117": "Sender must match declarant or representative.",
   "C0620": "Check the total number of packages.",
   "RBG037": "Check goods location for the additional declaration type.",
-  "CBG001": "Enter either UN/LOCODE or both country and place of delivery.",
   "RBG042": "Requested procedure must match across items.",
   "R0007": "Number items sequentially from 1.",
   "RBG198": "Declared mass must be positive.",
@@ -33,7 +31,7 @@
   "CBG006": "Enter the mode of transport at the border. Enter the statistical value.",
   "CBG011": "Enter the container indicator.",
   "CBG013": "Enter the delivery terms.",
-  "C0596": "Delivery terms text is required only for XXX.",
+  "C0596": "For XXX enter free text. For other terms, enter a UN/LOCODE or country and place, without free text.",
   "C0931": "Check transport nationality for the selected mode.",
   "CBG009": "Arrival transport means cannot be used with this border mode.",
   "RBG045": "Presentation and lodging offices must differ.",
@@ -82,5 +80,7 @@
   "NL0005.100": "Third-country duty",
   "NL0013.1": "Invoiced to the point of entry or subsequent costs itemised",
   "NL0013.2": "Single price to the border of the importing country",
-  "NL0013.3": "Single price to destination in the importing member state"
+  "NL0013.3": "Single price to destination in the importing member state",
+  "sender": "Check the sender EORI.",
+  "envelope": "Expected message header value"
 }

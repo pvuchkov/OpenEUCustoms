@@ -124,6 +124,23 @@ export function Lists({ w, lang }: { w: app.Workspace; lang: string }) {
   }
   return (
     <>
+      <datalist id="commodities">
+        {Array.from(
+          new Map(
+            w.Drafts.flatMap((d) =>
+              (d.Declaration.Items ?? []).map(
+                (i) => [i.Commodity, i.Description] as const,
+              ),
+            ),
+          ),
+        )
+          .filter(([code]) => code)
+          .map(([v, n]) => (
+            <option key={v} value={v}>
+              {n}
+            </option>
+          ))}
+      </datalist>
       <datalist id="offices">
         {Object.entries(w.Offices).map(([v, n]) => (
           <option key={v} value={v}>
@@ -131,21 +148,19 @@ export function Lists({ w, lang }: { w: app.Workspace; lang: string }) {
           </option>
         ))}
       </datalist>
-      {["CL008", "CL017", "NL0005", "NL0093", "NL6013", "NL9214", "NL0013"].map(
-        (k) => (
-          <datalist key={k} id={k}>
-            {Object.entries(w.Codes[k] ?? {}).map(([v, n]) => (
-              <option key={v} value={v}>
-                {k === "CL008" && /^[A-Z]{2}$/.test(v) && region
-                  ? region.of(v)
-                  : t(k + "." + v) !== k + "." + v
-                    ? t(k + "." + v)
-                    : String(n)}
-              </option>
-            ))}
-          </datalist>
-        ),
-      )}
+      {Object.keys(w.Codes).map((k) => (
+        <datalist key={k} id={k}>
+          {Object.entries(w.Codes[k] ?? {}).map(([v, n]) => (
+            <option key={v} value={v}>
+              {k === "CL008" && /^[A-Z]{2}$/.test(v) && region
+                ? region.of(v)
+                : t(k + "." + v) !== k + "." + v
+                  ? t(k + "." + v)
+                  : String(n)}
+            </option>
+          ))}
+        </datalist>
+      ))}
     </>
   );
 }

@@ -6,22 +6,25 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path/filepath"
 	"strings"
 	"time"
+
+	"openeucustoms/i18n"
 
 	misv "openeucustoms/adapters/bg-misv"
 	"openeucustoms/app"
 	"openeucustoms/core"
 )
 
-const usage = "openeucustoms validate FILE.xml | generate H1.json [OPERATOR_ID] | taric-check PARAMS.json | decode RESPONSE.xml | template commercial|relocation|blank"
+const usage = "openeucustoms validate FILE.xml | generate H1.json [OPERATOR_ID] | taric-check PARAMS.json | decode RESPONSE.xml [LANG] | template commercial|relocation|blank"
 
 func run(args []string, out io.Writer) error {
 	if len(args) == 1 && (args[0] == "--help" || args[0] == "-h") {
 		fmt.Fprintln(out, usage)
 		return nil
 	}
-	if len(args) < 2 || len(args) > 3 || len(args) == 3 && args[0] != "generate" {
+	if len(args) < 2 || len(args) > 3 || len(args) == 3 && args[0] != "generate" && args[0] != "decode" {
 		return errors.New(usage)
 	}
 	enc := json.NewEncoder(out)
@@ -61,7 +64,40 @@ func run(args []string, out io.Writer) error {
 		if e != nil {
 			return e
 		}
-		return enc.Encode(r)
+		lang := "bg"
+		if len(args) == 3 {
+			lang = args[2]
+		}
+		bin, e := os.Executable()
+		if e != nil {
+			return e
+		}
+		catalogs, e := i18n.Load(filepath.Dir(bin))
+		if e != nil {
+			return e
+		}
+		labels, ok := catalogs[lang]
+		if !ok {
+			return fmt.Errorf("unknown language %q", lang)
+		}
+		label := func(key string) string {
+			if v := labels[key]; v != "" {
+				return v
+			}
+			if v := catalogs["en"][key]; v != "" {
+				return v
+			}
+			return key
+		}
+		messages := []string{}
+		for _, issue := range r.Errors {
+			messages = append(messages, strings.TrimSpace(label("CL049."+issue.Code)+" "+label(issue.Detail)))
+		}
+		return enc.Encode(struct {
+			core.Response
+			Status   string
+			Messages []string
+		}{r, label(r.Type), messages})
 	case "generate":
 		var d core.Declaration
 		if e := json.Unmarshal(b, &d); e != nil {

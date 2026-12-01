@@ -23,3 +23,7 @@ Observed keys include Year, Month, Day, declaration_date (DD/MM/YYYY), commodity
 On 2026-12-01 a synthetic 100 EUR input for 6109100010 from US, 4000/000, preference 100 and supplementary quantity 3 returned 12.00 EUR A00 and 22.40 EUR B00. Omitting that quantity produced blocking 219-CR19. A request for 4901990000 returned warning 215-CR15. The public response does not establish backend identity with asynchronous MISV TrkChk, guaranteed timing, or the outcome of an actual submission.
 
 [Official MISV nomenclatures](https://ep.customs.bg/eportal/public/codelist) · [EU COL reference download](https://ec.europa.eu/taxation_customs/dds2/col/download_data.jsp?Lang=en)
+
+Further live probes with synthetic inputs confirmed that procedure 9999 returns 109-VR9. Indexed valuation adjustments use additional_costs.N.ac_amount and additional_costs.N.ac_code. Additional units use the spelling suplementary_units.N.amount and suplementary_units.N.measurement_unit. Each list has a .size field. The desktop builds each request from the selected item, including shared document codes from the shipment, and displays the original authority messages.
+
+The Rules&Conditions sheet has 248 rows, including seven empty separators, and 241 identified rules. A field-to-rule link is a reference in the workbook. The executable checks are maintained in h1-rules.json and rules.go. Online REX/EORI status, every registry-backed condition, and acceptance by the signed production portal remain outside the verified slice.
