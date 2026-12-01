@@ -81,4 +81,4 @@ go test ./...
 
 For a new version, use the currently published URLs and filenames. Review changed rules and field links before updating their executable predicates. The generator keeps the workbook's illustrative lists separate from the published nomenclatures. Raw manuals and archives stay outside version control.
 
-[Architecture and extension guide](docs/architecture.md) · [Official sources and attachment workflow](docs/sources.md) · [Apache License 2.0](LICENSE)
+[Architecture and extension guide](docs/architecture.md) · [Official sources and attachment workflow](docs/sources.md) · [GNU AGPLv3](LICENSE)
