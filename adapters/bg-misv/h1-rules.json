@@ -1,0 +1,180 @@
+[
+  {
+    "id": "TR9085",
+    "invalid": "/BG415A/TestIndicator[. != '0']"
+  },
+  {
+    "id": "CBG006",
+    "invalid": "/BG415A[not(BORTRANSMEANS/ModeOfTransAtBorder)]",
+    "field": "BORTRANSMEANS/ModeOfTransAtBorder"
+  },
+  {
+    "id": "CBG006",
+    "invalid": "//GOODITEM[not(StatisticalValue)]",
+    "field": "StatisticalValue"
+  },
+  {
+    "id": "CBG011",
+    "invalid": "//GOODSSHIPMENT[not(CONSIGNMENT/ContainerInd)]",
+    "field": "CONSIGNMENT/ContainerInd"
+  },
+  {
+    "id": "CBG013",
+    "invalid": "//GOODSSHIPMENT[not(DeliveryTerms)]",
+    "field": "DeliveryTerms"
+  },
+  {
+    "id": "C0596",
+    "invalid": "//DeliveryTerms[(incotermCode='XXX' and not(text)) or (incotermCode!='XXX' and text)]",
+    "field": "text"
+  },
+  {
+    "id": "C0931",
+    "invalid": "//BORTRANSMEANS[((ModeOfTransAtBorder='2' or ModeOfTransAtBorder='5' or ModeOfTransAtBorder='7') and NatOfMeansOfTransCrosBorder) or (not(ModeOfTransAtBorder='2' or ModeOfTransAtBorder='5' or ModeOfTransAtBorder='7') and not(NatOfMeansOfTransCrosBorder))]",
+    "field": "NatOfMeansOfTransCrosBorder"
+  },
+  {
+    "id": "CBG009",
+    "invalid": "//ARRIVALTRANSPORTMEANS[/BG415A/BORTRANSMEANS/ModeOfTransAtBorder='5' or /BG415A/BORTRANSMEANS/ModeOfTransAtBorder='7']"
+  },
+  {
+    "id": "RBG045",
+    "invalid": "//PRESENTATIONOFFICE[CustOfficeCode=/BG415A/LODGINGOFFICE/CustOfficeCode]",
+    "field": "CustOfficeCode"
+  },
+  {
+    "id": "RBG049",
+    "invalid": "/BG415A[(not(REPRESENTATIVE) or REPRESENTATIVE/StatusCode='2') and not(GOODSSHIPMENT/IMPORTER/TIN=DECLARANT/TIN)]",
+    "field": "GOODSSHIPMENT/IMPORTER/TIN"
+  },
+  {
+    "id": "RBG049",
+    "invalid": "/BG415A[REPRESENTATIVE/StatusCode='3' and not(REPRESENTATIVE/TIN=DECLARANT/TIN)]",
+    "field": "REPRESENTATIVE/TIN"
+  },
+  {
+    "id": "C0617",
+    "invalid": "//*[self::IMPORTER or self::EXPORTER or self::BUYER or self::SELLER][(TIN and (Name or ADDRESS)) or (not(TIN) and (not(Name) or not(ADDRESS)))]"
+  },
+  {
+    "id": "C0654",
+    "invalid": "//GOODITEM[not(EXPORTCOUNTRY) and not(../EXPORTCOUNTRY)]",
+    "field": "EXPORTCOUNTRY"
+  },
+  {
+    "id": "C0002",
+    "invalid": "//GOODITEM[EXPORTCOUNTRY and ../EXPORTCOUNTRY]",
+    "field": "EXPORTCOUNTRY"
+  },
+  {
+    "id": "C0002",
+    "invalid": "//GOODITEM[(EXPORTER and /BG415A/EXPORTER) or (not(EXPORTER) and not(/BG415A/EXPORTER))]",
+    "field": "EXPORTER"
+  },
+  {
+    "id": "C0614",
+    "invalid": "//GOODITEM[not(PreviousDocument) and not(../PreviousDocument)]",
+    "field": "PreviousDocument"
+  },
+  {
+    "id": "R0012",
+    "invalid": "//GOODITEM[BUYER and ../BUYER]",
+    "field": "BUYER"
+  },
+  {
+    "id": "R0012",
+    "invalid": "//GOODITEM[SELLER and ../SELLER]",
+    "field": "SELLER"
+  },
+  {
+    "id": "RBG047",
+    "invalid": "//GOODITEM[(Procedure/requestedProcedure='61' or Procedure/requestedProcedure='63' or Procedure/requestedProcedure='68') != boolean(StatisticalValuePrev)]",
+    "field": "StatisticalValuePrev"
+  },
+  {
+    "id": "RBG093",
+    "invalid": "//StatisticalValue[number(.) <= 0]"
+  },
+  {
+    "id": "RBG093",
+    "invalid": "//StatisticalValuePrev[number(.) <= 0]"
+  },
+  {
+    "id": "C0935",
+    "invalid": "//GOODITEM[not(Procedure/AdditionalProcedure/additionalProcedure='F15') and not(Commodity/GOODSMEASURE/NetMassKg)]",
+    "field": "Commodity/GOODSMEASURE/NetMassKg"
+  },
+  {
+    "id": "C0691",
+    "invalid": "//GOODITEM[not(Procedure/AdditionalProcedure/additionalProcedure='F15') and not(Commodity/DUTYTAXFEE/Preference)]",
+    "field": "Commodity/DUTYTAXFEE/Preference"
+  },
+  {
+    "id": "C0699",
+    "invalid": "//GOODITEM[(starts-with(Commodity/DUTYTAXFEE/Preference,'2') or starts-with(Commodity/DUTYTAXFEE/Preference,'3')) != boolean(ORIGIN/CountryOfPrefOrigin)]",
+    "field": "ORIGIN/CountryOfPrefOrigin"
+  },
+  {
+    "id": "C0919",
+    "invalid": "//GOODITEM[(starts-with(Commodity/DUTYTAXFEE/Preference,'1') or starts-with(Commodity/DUTYTAXFEE/Preference,'4')) and not(ORIGIN/CountryOfOrigin)]",
+    "field": "ORIGIN/CountryOfOrigin"
+  },
+  {
+    "id": "C0926",
+    "invalid": "//LocationOfGoods[additionalIdentifier and not(qualifierOfIdentification='X' or qualifierOfIdentification='Y')]",
+    "field": "additionalIdentifier"
+  },
+  {
+    "id": "RBG104",
+    "invalid": "//AdditionsAndDeductions/amount[number(.) <= 0]"
+  },
+  {
+    "id": "RBG111",
+    "invalid": "//GOODITEM[Commodity/INVOICELINE/InvDest='1' and (not(CUSTOMSVALUATION/AdditionsAndDeductions[code='BA']) or not(CUSTOMSVALUATION/AdditionsAndDeductions[code='FF']) or CUSTOMSVALUATION/AdditionsAndDeductions[code='FF']/amount > CUSTOMSVALUATION/AdditionsAndDeductions[code='BA']/amount)]",
+    "field": "CUSTOMSVALUATION/AdditionsAndDeductions"
+  },
+  {
+    "id": "RBG054",
+    "invalid": "//GOODITEM[Procedure/AdditionalProcedure/additionalProcedure='9TR' and not(SupportingDocument/type='N018' or ../SupportingDocument/type='N018')]",
+    "field": "SupportingDocument"
+  },
+  {
+    "id": "RBG203",
+    "invalid": "//GOODITEM[Procedure/AdditionalProcedure/additionalProcedure='9TR' and (ORIGIN/CountryOfOrigin='TR' or ORIGIN/CountryOfOrigin='EU')]",
+    "field": "ORIGIN/CountryOfOrigin"
+  },
+  {
+    "id": "RBG191",
+    "invalid": "//GOODITEM[Procedure/requestedProcedure='40']/SupportingDocument[type='N990' or type='C990' or type='D019']/type"
+  },
+  {
+    "id": "RBG189",
+    "invalid": "//GOODITEM[(Procedure/requestedProcedure='42' or Procedure/requestedProcedure='63') and (DESTINATION/DestinationCountryCode='BG' or ../DESTINATION/DestinationCountryCode='BG')]",
+    "field": "DESTINATION"
+  },
+  {
+    "id": "RBG183",
+    "invalid": "//GOODITEM[Procedure/AdditionalProcedure/additionalProcedure='F48' and not(../DOMESTICDUTYTAXPARTY/AddFiscalReferencesRoleCode='FR5')]",
+    "field": "Procedure/AdditionalProcedure"
+  },
+  {
+    "id": "RBG202",
+    "invalid": "//GOODITEM[(Commodity/DUTYTAXFEE/Preference='500' and not(Procedure/AdditionalProcedure/additionalProcedure='F48' or Procedure/AdditionalProcedure/additionalProcedure='F49' or Procedure/AdditionalProcedure/additionalProcedure='F53')) or (Procedure/AdditionalProcedure/additionalProcedure='F48' and not(Commodity/DUTYTAXFEE/Preference='500')) or ((Procedure/AdditionalProcedure/additionalProcedure='F49' or Procedure/AdditionalProcedure/additionalProcedure='F53') and Commodity/DUTYTAXFEE/Preference='100')]",
+    "field": "Commodity/DUTYTAXFEE/Preference"
+  },
+  {
+    "id": "C0298",
+    "invalid": "//SupportingDocument[boolean(quantity) != boolean(measurementUnitAndQualifier)]",
+    "field": "measurementUnitAndQualifier"
+  },
+  {
+    "id": "SWV003",
+    "invalid": "//GOODITEM[SupportingDocument/type='L100' and (not(AdditionalReference/type='Y797') or not(AdditionalReference/type='Y799'))]",
+    "field": "AdditionalReference"
+  },
+  {
+    "id": "SWV011",
+    "invalid": "/BG415A[count(//SupportingDocument[type='Y128']) + count(//AdditionalReference[type='Y128']) > 1]",
+    "field": "GOODSSHIPMENT"
+  }
+]

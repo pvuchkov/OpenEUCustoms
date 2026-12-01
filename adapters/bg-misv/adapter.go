@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"path"
 	"regexp"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -23,6 +24,7 @@ var data embed.FS
 type Catalog struct {
 	Version      string
 	Offices      map[string]map[string]string
+	Codes        map[string]map[string]string
 	ExampleCodes map[string]map[string]string
 	Rules        map[string]string
 	Fields       map[string][]map[string]any
@@ -54,7 +56,7 @@ func (*Adapter) Codes(list, language string) map[string]string {
 		return nil
 	}
 	if list != "COL" {
-		return c.ExampleCodes[list]
+		return c.Codes[list]
 	}
 	out := map[string]string{}
 	for k, m := range c.Offices {
@@ -167,4 +169,15 @@ func (*Adapter) Decode(raw string) (core.Response, error) {
 		res.Errors = append(res.Errors, core.Issue{Code: val(f, "ErrorType"), Field: val(f, "ErrorPointer"), Detail: strings.TrimSpace(val(f, "ErrorReason") + " " + val(f, "ErrorDescription"))})
 	}
 	return res, nil
+}
+
+func ObserveLRN(s core.Store, lrn string) error {
+	if !portalLRN.MatchString(lrn) || lrn[16] != '0' {
+		return nil
+	}
+	n, e := strconv.ParseUint(lrn[17:], 10, 64)
+	if e != nil {
+		return e
+	}
+	return s.Observe("bg-misv/"+lrn[:17], n)
 }

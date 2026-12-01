@@ -46,6 +46,36 @@ func query(i core.TariffInput) (url.Values, error) {
 		return nil, fmt.Errorf("invalid invoice destination")
 	}
 	q := url.Values{"Year": {date.Format("2006")}, "Month": {date.Format("01")}, "Day": {date.Format("02")}, "declaration_date": {date.Format("02/01/2006")}, "commodity_code": {i.Commodity}, "country_region": {i.Origin}, "eu_proc_code": {i.Procedure}, "preference": {i.Preference}, "itmp_value": {i.Value}, "currency": {i.Currency}, "gross_mass": {i.Gross}, "net_mass": {i.Net}, "supplementary_unit_quantity": {i.Quantity}, "dstb_value": {i.InvoiceDestination}, "suplementary_units.size": {"0"}, "additional_costs.size": {"0"}}
+	if i.PreferentialOrigin != "" && !(code2.MatchString(i.PreferentialOrigin) || procedure.MatchString(i.PreferentialOrigin)) {
+		return nil, fmt.Errorf("invalid preferential origin")
+	}
+	if i.Quota != "" && !regexp.MustCompile(`^[0-9]{6}$`).MatchString(i.Quota) {
+		return nil, fmt.Errorf("invalid quota order")
+	}
+	q.Set("country_preference", i.PreferentialOrigin)
+	q.Set("quota", i.Quota)
+	if len(i.Adjustments) > 99 {
+		return nil, fmt.Errorf("too many adjustments")
+	}
+	q.Set("additional_costs.size", strconv.Itoa(len(i.Adjustments)))
+	for n, cost := range i.Adjustments {
+		if !code2.MatchString(cost.Code) || !decimal.MatchString(cost.Amount) {
+			return nil, fmt.Errorf("invalid tariff adjustment")
+		}
+		q.Set(fmt.Sprintf("additional_costs.%d.ac_amount", n), cost.Amount)
+		q.Set(fmt.Sprintf("additional_costs.%d.ac_code", n), cost.Code)
+	}
+	if len(i.Supplements) > 99 {
+		return nil, fmt.Errorf("too many supplementary units")
+	}
+	q.Set("suplementary_units.size", strconv.Itoa(len(i.Supplements)))
+	for n, s := range i.Supplements {
+		if !regexp.MustCompile(`^[A-Z0-9]{1,4}$`).MatchString(s.Unit) || !decimal.MatchString(s.Quantity) {
+			return nil, fmt.Errorf("invalid supplementary unit")
+		}
+		q.Set(fmt.Sprintf("suplementary_units.%d.amount", n), s.Quantity)
+		q.Set(fmt.Sprintf("suplementary_units.%d.measurement_unit", n), s.Unit)
+	}
 	for _, g := range []struct {
 		name, key string
 		codes     []string
@@ -140,9 +170,7 @@ func parseTariff(body string) (core.TariffResult, error) {
 				}
 			}
 			for j := 0; j+1 < len(cells); j++ {
-				if len(cells[j].Data) == 0 {
-					continue
-				}
+
 				label := content(cells[j])
 				switch label {
 				case "Грешка:", "Предупреждение:":
@@ -177,4 +205,33 @@ func parseTariff(body string) (core.TariffResult, error) {
 		return out, fmt.Errorf("TARIC returned no recognised assessment")
 	}
 	return out, nil
+}
+
+// ItemParameters projects the XML so shipment-level codes also apply to imported items.
+// The DTO has no fields for party data, document references, attachment IDs or free text.
+func ItemParameters(raw, date string, index int) (core.TariffInput, error) {
+	model, e := New().Import(raw)
+	if e != nil {
+		return core.TariffInput{}, e
+	}
+	if index < 0 || index >= len(model.Items) {
+		return core.TariffInput{}, fmt.Errorf("unknown item")
+	}
+	root, e := tree(raw)
+	if e != nil {
+		return core.TariffInput{}, e
+	}
+	ship := root.SelectElement("GOODSSHIPMENT")
+	item := ship.SelectElements("GOODITEM")[index]
+	i := model.Items[index]
+	var codes []string
+	for _, path := range []string{"SupportingDocument/type", "AdditionalReference/type"} {
+		codes = append(codes, list(ship, path)...)
+		codes = append(codes, list(item, path)...)
+	}
+	var supplements []core.Supplement
+	for _, v := range item.SelectElements("EXTRASUPPLEMENTARYCODES") {
+		supplements = append(supplements, core.Supplement{Unit: val(v, "SupplementaryCodeType"), Quantity: val(v, "SupplementaryQuantity")})
+	}
+	return core.TariffInput{Date: date, Commodity: i.Commodity, Origin: i.Origin, Procedure: i.Requested + i.Previous, Preference: i.Preference, Value: i.Value, Currency: model.Currency, Gross: i.Gross, Net: i.Net, Quantity: i.Quantity, InvoiceDestination: i.InvoiceDestination, PreferentialOrigin: i.PreferentialOrigin, Quota: i.Quota, Adjustments: i.Adjustments, Additional: i.Additional, EUCodes: i.EUCodes, NationalCodes: i.NationalCodes, Certificates: codes, Supplements: supplements}, nil
 }

@@ -141,5 +141,18 @@
   "commodity": "Enter a 10-digit commodity code.",
   "offline": "Local mode",
   "incomplete": "Incomplete",
-  "loading": "Loading…"
+  "loading": "Loading…",
+  "adjustments": "Additions and deductions",
+  "adjustmentCode": "Adjustment code",
+  "addAdjustment": "Add adjustment",
+  "Nature": "Nature of transaction",
+  "TransportMode": "Border transport mode",
+  "TransportCountry": "Transport nationality",
+  "Container": "Container indicator (0/1)",
+  "Incoterm": "Delivery term (Incoterm)",
+  "DeliveryCountry": "Delivery country",
+  "DeliveryLocation": "Delivery location",
+  "StatisticalValue": "Statistical value",
+  "PreferentialOrigin": "Preferential origin",
+  "Quota": "Quota order number"
 }

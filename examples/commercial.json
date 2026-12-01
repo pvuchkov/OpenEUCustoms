@@ -1,16 +1,64 @@
 {
-  "Dataset": "H1", "Type": "IM", "AdditionalType": "A", "LRN": "260000999999999H000001",
-  "Office": "BG999999", "Currency": "EUR",
-  "Declarant": {"EORI":"BG999999999"},
-  "Importer": {"EORI":"BG999999999","Name":"Example Trader Ltd."},
-  "Exporter": {"Name":"Example Exporter Ltd.","Address":{"Street":"1 Example Street","City":"Example City","Country":"US","Postcode":"00000"}},
-  "Dispatch":"US","Destination":"BG","LocationOffice":"BG999999",
-  "PreviousType":"N337","PreviousReference":"EXAMPLE-PREV",
-  "Items": [{
-    "Description":"Example cotton T-shirts", "Commodity":"6109100010", "Origin":"US",
-    "Requested":"40","Previous":"00","Additional":["000"],"Preference":"100",
-    "Gross":"2","Net":"1","Value":"100","Quantity":"3","InvoiceDestination":"1","Valuation":"1",
-    "PackageType":"CT","Packages":"1","Marks":"EXAMPLE",
-    "Documents":[{"Type":"N380","Reference":"EXAMPLE-INV-1"}]
-  }]
+  "Dataset": "H1",
+  "Type": "IM",
+  "AdditionalType": "A",
+  "LRN": "260000999999999H000001",
+  "Office": "BG999999",
+  "Currency": "EUR",
+  "Declarant": {
+    "EORI": "BG999999999"
+  },
+  "Importer": {
+    "EORI": "BG999999999"
+  },
+  "Exporter": {
+    "Name": "Example Exporter Ltd.",
+    "Address": {
+      "Street": "1 Example Street",
+      "City": "Example City",
+      "Country": "US",
+      "Postcode": "00000"
+    }
+  },
+  "Dispatch": "US",
+  "Destination": "BG",
+  "LocationOffice": "BG999999",
+  "PreviousType": "N337",
+  "PreviousReference": "EXAMPLE-PREV",
+  "Items": [
+    {
+      "Description": "Example cotton T-shirts",
+      "Commodity": "6109100010",
+      "Origin": "US",
+      "Requested": "40",
+      "Previous": "00",
+      "Additional": [
+        "000"
+      ],
+      "Preference": "100",
+      "Gross": "2",
+      "Net": "1",
+      "Value": "100",
+      "Quantity": "3",
+      "InvoiceDestination": "2",
+      "Valuation": "1",
+      "PackageType": "CT",
+      "Packages": "1",
+      "Marks": "EXAMPLE",
+      "Documents": [
+        {
+          "Type": "N380",
+          "Reference": "EXAMPLE-INV-1"
+        }
+      ],
+      "StatisticalValue": "100"
+    }
+  ],
+  "TransportMode": "3",
+  "TransportCountry": "BG",
+  "Container": "0",
+  "Nature": "11",
+  "Incoterm": "DAP",
+  "DeliveryCountry": "BG",
+  "DeliveryLocation": "Example City"
 }

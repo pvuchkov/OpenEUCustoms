@@ -14,7 +14,10 @@ type Party struct {
 	Address    Address
 }
 type Document struct{ Type, Reference, AttachmentID string }
+type Adjustment struct{ Code, Amount string }
 type Item struct {
+	Adjustments                                                             []Adjustment
+	StatisticalValue, PreferentialOrigin, Quota                             string
 	InvoiceDestination, Valuation                                           string
 	References                                                              []string
 	Description, Commodity, Origin, Gross, Net, Value, Quantity, Preference string
@@ -23,10 +26,11 @@ type Item struct {
 	Documents                                                               []Document
 }
 type Declaration struct {
-	Dataset, Type, AdditionalType, LRN, Office, Currency                   string
-	Dispatch, Destination, LocationOffice, PreviousType, PreviousReference string
-	Declarant, Importer, Exporter                                          Party
-	Items                                                                  []Item
+	TransportMode, TransportCountry, Container, Incoterm, DeliveryCountry, DeliveryLocation, Nature string
+	Dataset, Type, AdditionalType, LRN, Office, Currency                                            string
+	Dispatch, Destination, LocationOffice, PreviousType, PreviousReference                          string
+	Declarant, Importer, Exporter                                                                   Party
+	Items                                                                                           []Item
 }
 type Draft struct {
 	ID, Name, Adapter, OperatorID, Date string
@@ -43,7 +47,11 @@ type Response struct {
 	Type, LRN, MRN string
 	Errors         []Issue
 }
+type Supplement struct{ Unit, Quantity string }
 type TariffInput struct {
+	Supplements                                                                           []Supplement
+	Adjustments                                                                           []Adjustment
+	PreferentialOrigin, Quota                                                             string
 	InvoiceDestination                                                                    string
 	Date, Commodity, Origin, Procedure, Preference, Gross, Net, Value, Currency, Quantity string
 	Additional, EUCodes, NationalCodes, Certificates                                      []string

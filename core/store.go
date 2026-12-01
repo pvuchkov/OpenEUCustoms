@@ -85,3 +85,21 @@ func (s Store) Next(scope string, limit uint64) (uint64, error) {
 	})
 	return n, err
 }
+
+// Observe advances a local counter when an existing reference is imported.
+func (s Store) Observe(scope string, value uint64) error {
+	return s.transaction(func(tx *bolt.Tx) error {
+		root, e := tx.CreateBucketIfNotExists([]byte("sequences"))
+		if e != nil {
+			return e
+		}
+		b, e := root.CreateBucketIfNotExists([]byte(scope))
+		if e != nil {
+			return e
+		}
+		if value > b.Sequence() {
+			return b.SetSequence(value)
+		}
+		return nil
+	})
+}

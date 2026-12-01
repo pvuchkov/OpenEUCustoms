@@ -153,5 +153,9 @@ func (a *Adapter) Validate(raw string) []core.Issue {
 	if !(special && val(h, "CompensatingProduct") == "1") && val(h, "TotalNumberOfItems") != strconv.Itoa(len(items)) {
 		add("RBG024", "DECHEA/TotalNumberOfItems")
 	}
-	return issues
+	more, err := evaluate(raw)
+	if err != nil {
+		return append(issues, core.Issue{Code: "rules", Field: "XML", Detail: err.Error()})
+	}
+	return append(issues, more...)
 }

@@ -3,7 +3,7 @@ package app
 
 import (
 	"context"
-	"fmt"
+
 	"os"
 	"path/filepath"
 	"time"
@@ -69,7 +69,7 @@ func (s *Service) Workspace() (Workspace, error) {
 		return w, e
 	}
 	w.Offices = c.Offices
-	w.Codes = c.ExampleCodes
+	w.Codes = c.Codes
 	w.Rules = c.Rules
 	w.Version = c.Version
 	w.Fields = c.Fields["BG415A"]
@@ -91,9 +91,15 @@ func (s *Service) Import(raw string) (core.Draft, error) {
 	if e != nil {
 		return core.Draft{}, e
 	}
+	if e = misv.ObserveLRN(s.Store, d.LRN); e != nil {
+		return core.Draft{}, e
+	}
 	return core.Draft{ID: core.NewID(), Adapter: s.Adapter.ID(), Name: d.LRN, Date: time.Now().Format(time.DateOnly), Declaration: d, XML: raw}, nil
 }
 func (s *Service) Number(d core.Draft) (core.Draft, error) {
+	if e := misv.ObserveLRN(s.Store, d.Declaration.LRN); e != nil {
+		return d, e
+	}
 	now := time.Now()
 	lrn, e := misv.ReserveLRN(s.Store, d.OperatorID, now)
 	if e != nil {
@@ -109,6 +115,9 @@ func (s *Service) Number(d core.Draft) (core.Draft, error) {
 	return d, nil
 }
 func (s *Service) Clone(d core.Draft) (core.Draft, error) {
+	if e := misv.ObserveLRN(s.Store, d.Declaration.LRN); e != nil {
+		return d, e
+	}
 	d.ID = core.NewID()
 	d.Name = ""
 	d.Declaration.LRN = ""
@@ -150,21 +159,13 @@ func (s *Service) Tariff(i core.TariffInput) (core.TariffResult, error) {
 	return s.Adapter.Preflight(context.Background(), i)
 }
 func (s *Service) TariffItem(d core.Draft, index int) (core.TariffResult, error) {
-	model := d.Declaration
-	if d.XML != "" {
-		var e error
-		model, e = s.Adapter.Import(d.XML)
-		if e != nil {
-			return core.TariffResult{}, e
-		}
+	raw, e := s.Preview(d)
+	if e != nil {
+		return core.TariffResult{}, e
 	}
-	if index < 0 || index >= len(model.Items) {
-		return core.TariffResult{}, fmt.Errorf("unknown item")
+	params, e := misv.ItemParameters(raw, d.Date, index)
+	if e != nil {
+		return core.TariffResult{}, e
 	}
-	i := model.Items[index]
-	codes := append([]string{}, i.References...)
-	for _, doc := range i.Documents {
-		codes = append(codes, doc.Type)
-	}
-	return s.Tariff(core.TariffInput{Date: d.Date, Commodity: i.Commodity, Origin: i.Origin, Procedure: i.Requested + i.Previous, Preference: i.Preference, Value: i.Value, Currency: model.Currency, Gross: i.Gross, Net: i.Net, Quantity: i.Quantity, InvoiceDestination: i.InvoiceDestination, Additional: i.Additional, EUCodes: i.EUCodes, NationalCodes: i.NationalCodes, Certificates: codes})
+	return s.Tariff(params)
 }

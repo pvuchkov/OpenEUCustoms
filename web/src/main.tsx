@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from "react";
 import {createRoot} from "react-dom/client";
-import {ArrowDownToLine,ArrowRight,ArrowUpRight,Box,Boxes,BriefcaseBusiness,ChevronRight,Copy,FileCode2,FilePlus2,Files,FolderOpen,HardDrive,Inbox,Languages,Layers3,MapPin,Monitor,Package,PackageOpen,Plus,Save,Settings2,ShieldCheck,SlidersHorizontal,Upload,UserRound,UsersRound,X} from "lucide-react";
+import {ArrowDownToLine,ArrowRight,ArrowUpRight,BriefcaseBusiness,ChevronRight,Copy,FileCode2,FilePlus2,Files,FolderOpen,HardDrive,Inbox,Layers3,Package,PackageOpen,Plus,Save,Settings2,SlidersHorizontal,Upload,UserRound,UsersRound,X} from "lucide-react";
 import * as api from "../wailsjs/go/app/Service";
 import {app,core} from "../wailsjs/go/models";
 import {EventsOn} from "../wailsjs/runtime/runtime";
@@ -31,7 +31,7 @@ function Main(){
  const choose=(kind:"import"|"decode")=>{intent.current=kind;file.current?.click()};
  async function correct(path:string,newNumber:boolean){
  if(!response?.LRN)return;const match=[d,...(w?.Drafts??[])].find(x=>x?.Declaration.LRN===response.LRN);if(!match){fail(t("noMatch"));return}
- let next=structuredClone(match);if(newNumber){next=await api.Clone(next);next.OperatorID ||= response.LRN.slice(2,15);next=await api.Number(next)}
+ let next=structuredClone(match);if(newNumber){next=await api.Clone(next);if(!next.OperatorID && /^[0-9]{15}H[09][0-9]{5}$/.test(response.LRN))next.OperatorID=response.LRN.slice(2,15);next=await api.Number(next)}
  if(!next.XML)next.XML=await api.Preview(next);start(next,path);mark(newNumber)
  }
  if(!w)return <main className="startup">{error||"OpenEUCustoms …"}</main>;

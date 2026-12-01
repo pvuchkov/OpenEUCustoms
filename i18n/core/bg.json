@@ -141,5 +141,18 @@
   "commodity": "Въведете 10-цифрен тарифен код.",
   "offline": "Локален режим",
   "incomplete": "Непопълнено",
-  "loading": "Зареждане…"
+  "loading": "Зареждане…",
+  "adjustments": "Добавяния и приспадания",
+  "adjustmentCode": "Код на корекцията",
+  "addAdjustment": "Добави корекция",
+  "Nature": "Вид на сделката",
+  "TransportMode": "Вид транспорт на границата",
+  "TransportCountry": "Националност на транспортното средство",
+  "Container": "Индикатор за контейнер (0/1)",
+  "Incoterm": "Условие на доставка (Incoterm)",
+  "DeliveryCountry": "Държава на доставка",
+  "DeliveryLocation": "Място на доставка",
+  "StatisticalValue": "Статистическа стойност",
+  "PreferentialOrigin": "Преференциален произход",
+  "Quota": "Пореден номер на квота"
 }
