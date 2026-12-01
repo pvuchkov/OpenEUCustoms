@@ -18,6 +18,8 @@ BG426A reports **registration**. BG428A separately reports acceptance. BG429A re
 
 The [calculator form](https://taric.customs.bg/tariccm/tariccm/calc_BG) submits GET to sibling `calcc_BG`. The output is Bulgarian HTML. The result section gives tariff errors and warnings and, on success, a summary table „Сума на налозите“. Rows can occur in two currencies. A00 and B00 are duty and VAT. Read the amount and currency per row. Summing the EUR and BGN rows would count the tax twice.
 
+The invoice currency selector in the public form offers EUR and BGN. A synthetic USD request on 2026-12-01 returned 301-GR1. For the same date a BGN request returned exchange-rate error 302-GR2. The live client accepts the currencies listed on the form and returns service errors for the requested date.
+
 Observed keys include Year, Month, Day, declaration_date (DD/MM/YYYY), commodity_code, gross_mass, net_mass, eu_proc_code, preference, itmp_value, currency, country_region, country_preference, supplementary_unit_quantity, dstb_value and indexed lists with .size. The repeated field names are nat_proc_codes.N.nat_proc_code, eu_codes.N.code, nat_codes.N.code and certificates.N.certificate_id. The latter takes the code alone.
 
 On 2026-12-01 a synthetic 100 EUR input for 6109100010 from US, 4000/000, preference 100 and supplementary quantity 3 returned 12.00 EUR A00 and 22.40 EUR B00. Omitting that quantity produced blocking 219-CR19. A request for 4901990000 returned warning 215-CR15. The public response does not establish backend identity with asynchronous MISV TrkChk, guaranteed timing, or the outcome of an actual submission.

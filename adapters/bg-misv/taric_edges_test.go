@@ -47,14 +47,14 @@ func TestTariffCurrenciesOptionalFieldsAndWhitespace(t *testing.T) {
 	if err := json.Unmarshal([]byte(example(t, "tariff.json")), &in); err != nil {
 		t.Fatal(err)
 	}
-	// ISO 4217 non-EUR/BGN currency.
-	usd := in
-	usd.Currency = "USD"
-	q, err := query(usd)
-	if err != nil || q.Get("currency") != "USD" {
-		t.Fatalf("expected USD currency accepted, got %v, %v", q, err)
+	// The H1 invoice may be in USD, but the live calculator offers only EUR and BGN.
+	for _, c := range []string{"USD", "ZZZ"} {
+		other := in
+		other.Currency = c
+		if q, err := query(other); err == nil || q != nil || !strings.Contains(err.Error(), "EUR") {
+			t.Errorf("expected actionable unsupported currency error for %s, got %v", c, err)
+		}
 	}
-
 	// F15 allows omitted Net and Preference.
 	f15 := in
 	f15.Additional = []string{"F15"}

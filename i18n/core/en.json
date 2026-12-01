@@ -104,7 +104,7 @@
   "passed": "Local checks passed.",
   "coverage": "This slice executes a subset of the rule catalog. MISV performs final validation.",
   "tariff": "TARIC check",
-  "tariffHelp": "Sends only the selected item's tariff parameters to the official calculator. The assessment applies to those inputs.",
+  "tariffHelp": "Sends only the selected item's tariff parameters to the official calculator. The assessment applies to those inputs. The calculator accepts invoice values in EUR or BGN.",
   "liveCheck": "Check with TARIC",
   "levy": "Levy",
   "basis": "Basis",

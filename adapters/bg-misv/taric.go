@@ -21,7 +21,6 @@ var (
 	code2      = regexp.MustCompile(`^[A-Z]{2}$`)
 	code3      = regexp.MustCompile(`^[A-Z0-9]{3}$`)
 	code4      = regexp.MustCompile(`^[A-Z0-9]{4}$`)
-	currency   = regexp.MustCompile(`^[A-Z]{3}$`)
 	tenDigits  = regexp.MustCompile(`^[0-9]{10}$`)
 	procedure  = regexp.MustCompile(`^[0-9]{4}$`)
 	preference = regexp.MustCompile(`^[0-9]{3}$`)
@@ -36,8 +35,11 @@ func query(i core.TariffInput) (url.Values, error) {
 	f15 := slices.Contains(i.Additional, "F15")
 	originOK := (i.Origin == "" && i.PreferentialOrigin != "") || code2.MatchString(i.Origin)
 	prefOK := (i.Preference == "" && f15) || preference.MatchString(i.Preference)
-	if !tenDigits.MatchString(i.Commodity) || !originOK || !procedure.MatchString(i.Procedure) || !prefOK || !currency.MatchString(i.Currency) {
-		return nil, fmt.Errorf("invalid commodity, origin, procedure, preference or currency")
+	if !tenDigits.MatchString(i.Commodity) || !originOK || !procedure.MatchString(i.Procedure) || !prefOK {
+		return nil, fmt.Errorf("invalid commodity, origin, procedure or preference")
+	}
+	if !in(i.Currency, "EUR BGN") {
+		return nil, fmt.Errorf("TARIC calculator supports invoice currency EUR or BGN")
 	}
 	for _, v := range []string{i.Value, i.Gross} {
 		if !decimal.MatchString(v) {
