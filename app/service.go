@@ -99,6 +99,11 @@ func (s *Service) SaveProfile(p core.Profile) (core.Profile, error) {
 	}
 	return p, s.Store.SaveProfile(p)
 }
+
+// Project reads expert XML for the editor without reserving or observing an LRN.
+func (s *Service) Project(raw string) (core.Declaration, error) {
+	return s.Adapter.Import(raw)
+}
 func (s *Service) Import(raw string) (core.Draft, error) {
 	d, e := s.Adapter.Import(raw)
 	if e != nil {

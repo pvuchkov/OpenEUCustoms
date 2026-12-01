@@ -60,14 +60,20 @@ export function Tags({
   values: string[];
   change: (v: string[]) => void;
 }) {
-  const [text, setText] = useState((values ?? []).join(", "));
+  const codes = values ?? [];
+  const [text, setText] = useState(codes.join(", "));
+  const parse = (input: string) => input.split(/[\s,]+/).filter(Boolean);
+  const typed = parse(text);
+  const matches =
+    typed.length === codes.length &&
+    typed.every((code, n) => code === codes[n]);
   return (
     <Field
       label={label}
-      value={text}
+      value={matches ? text : codes.join(", ")}
       onChange={(s) => {
         setText(s);
-        change(s.split(/[\s,]+/).filter(Boolean));
+        change(parse(s));
       }}
     />
   );

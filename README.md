@@ -50,7 +50,7 @@ go build -trimpath -o build/bin/openeucustoms ./cmd/cli
 go test ./...
 ```
 
-Wails generates the TypeScript bindings before running npm. To build just the frontend, run `wails generate module` (add `-tags webkit2_41` for Linux), then `npm --prefix web ci` and `npm --prefix web run build`.
+Wails generates the TypeScript bindings before running npm. To build just the frontend, run `wails generate module` (add `-tags webkit2_41` for Linux), then `npm --prefix web ci` and `npm --prefix web run build`. Run the editor and workspace regression tests with `npm --prefix web test`.
 
 ### Headless example
 

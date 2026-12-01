@@ -81,7 +81,10 @@ function Main() {
     fail("");
   }
   function nav(p: Page) {
-    if (page === "editor" && p !== "editor" && dirty && !proceed()) return;
+    if (page === "editor" && p !== "editor" && dirty) {
+      if (!proceed()) return;
+      setDraft(undefined);
+    }
     mark(false);
     go(p);
     notify("");
@@ -134,6 +137,7 @@ function Main() {
     } else {
       if (!proceed()) return;
       decoded(await api.Decode(raw));
+      if (dirty) setDraft(undefined);
       go("decoder");
       mark(false);
     }
@@ -214,6 +218,7 @@ function Main() {
             ).map(([p, Icon]) => (
               <button
                 key={p}
+                disabled={busy}
                 aria-current={current === p ? "page" : undefined}
                 className={current === p ? "active" : ""}
                 onClick={() => nav(p)}
@@ -225,6 +230,7 @@ function Main() {
           </nav>
           <div className="sidebar-bottom">
             <button
+              disabled={busy}
               className={page === "settings" ? "active" : ""}
               onClick={() => nav("settings")}
             >

@@ -30,6 +30,7 @@ export function Review({
       {},
     ),
     [exported, done] = useState(false);
+  const items = draft.Declaration.Items ?? [];
   const tariff = assessments[active];
   const key = JSON.stringify(draft);
   const report = key === review?.input ? review.report : null;
@@ -39,7 +40,11 @@ export function Review({
   }, [key]);
   async function validate(all = false) {
     let d = draft;
-    if (!d.Declaration.LRN && d.OperatorID && (!d.Expert || d.XML.trim())) {
+    if (
+      !d.Declaration.LRN &&
+      d.OperatorID &&
+      (!d.Expert || (d.XML.trim() && items.length > 0))
+    ) {
       d = await api.Number(d);
       replace(d);
     }
@@ -48,7 +53,7 @@ export function Review({
     if (all && !local.Issues.length) {
       const results: Record<number, core.TariffResult> = {};
       setAssessments({});
-      for (let n = 0; n < d.Declaration.Items.length; n++) {
+      for (let n = 0; n < (d.Declaration.Items ?? []).length; n++) {
         index(n);
         results[n] = await api.TariffItem(d, n);
         setAssessments({ ...results });
@@ -101,7 +106,7 @@ export function Review({
               value={active}
               onChange={(e) => index(Number(e.target.value))}
             >
-              {draft.Declaration.Items.map((_, n) => (
+              {items.map((_, n) => (
                 <option value={n} key={n}>
                   {t("item")} {n + 1}
                   {assessments[n]
@@ -113,6 +118,7 @@ export function Review({
               ))}
             </select>
             <button
+              disabled={!items[active]}
               onClick={() =>
                 run(async () => {
                   const r = await api.TariffItem(draft, active);

@@ -51,6 +51,10 @@ function Editor({
     [index, setIndex] = useState(0),
     [query, search] = useState(""),
     [view, setView] = useState(d.Expert || d.XML ? "expert" : "wizard");
+  const [projection, setProjection] = useState<{
+    xml: string;
+    declaration: core.Declaration;
+  }>();
   const generated = useRef<string | null>(null);
   const area = useRef<HTMLTextAreaElement>(null),
     [pointer, setPointer] = useState(focusPath);
@@ -81,6 +85,10 @@ function Editor({
     setView("expert");
     setPointer(path);
   }
+  function setOperator(x: Draft, value: string) {
+    if (!x.Expert && !x.XML && x.OperatorID !== value) x.Declaration.LRN = "";
+    x.OperatorID = value;
+  }
   const selectProfile = (
     name: "Declarant" | "Importer" | "Exporter",
     id: string,
@@ -89,7 +97,7 @@ function Editor({
     if (p)
       edit((x) => {
         x.Declaration[name] = structuredClone(p.Party);
-        if (name === "Declarant") x.OperatorID = p.OperatorID;
+        if (name === "Declarant") setOperator(x, p.OperatorID);
       });
   };
   const common = (
@@ -117,13 +125,7 @@ function Editor({
         label={t("operator")}
         value={d.OperatorID}
         hint={t("operatorHint")}
-        onChange={(v) =>
-          edit((x) => {
-            if (!x.Expert && !x.XML && x.OperatorID !== v)
-              x.Declaration.LRN = "";
-            x.OperatorID = v;
-          })
-        }
+        onChange={(v) => edit((x) => setOperator(x, v))}
       />
       <div className="field">
         <span>LRN</span>
@@ -137,14 +139,15 @@ function Editor({
     </div>
   );
   async function review() {
-    if (d.XML) {
+    if (d.Expert || d.XML) {
       try {
-        const projection = await api.Import(d.XML);
-        edit((x) => {
-          x.Declaration = projection.Declaration;
-        });
+        setProjection({ xml: d.XML, declaration: await api.Project(d.XML) });
       } catch {
-        /* The local checker reports invalid expert XML. */
+        // The local checker still needs the original, incomplete XML.
+        setProjection({
+          xml: d.XML,
+          declaration: new core.Declaration({ LRN: "", Items: [] }),
+        });
       }
     }
     stepTo(3);
@@ -276,7 +279,11 @@ function Editor({
           )}
           {step === 3 || view === "review" ? (
             <Review
-              draft={d}
+              draft={
+                (d.Expert || d.XML) && projection?.xml === d.XML
+                  ? Object.assign({}, d, { Declaration: projection.declaration })
+                  : d
+              }
               replace={replace}
               run={run}
               onField={(p) => run(() => expert(p))}

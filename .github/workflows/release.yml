@@ -48,6 +48,7 @@ jobs:
       - run: go test ./...
       - run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.1
       - run: wails build -clean -trimpath -platform "${{ matrix.platform }}" ${{ matrix.flags }}
+      - run: npm --prefix web test
       - name: Package native app and headless CLI
         env:
           TARGET: ${{ matrix.artifact }}
