@@ -90,7 +90,7 @@ func (*Adapter) Generate(d core.Declaration, t time.Time) (string, error) {
 	var prices, masses, packages []string
 	firstOnly := usesFirstItemTotals(d.Items)
 	for index, i := range d.Items {
-		if i.Packages == "" {
+		if bulkPackage(i.PackageType) {
 			packages = append(packages, "1")
 		} else {
 			packages = append(packages, i.Packages)

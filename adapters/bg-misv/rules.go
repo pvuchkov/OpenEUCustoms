@@ -9,6 +9,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/beevik/etree"
 	"github.com/jacoelho/xsd/xsderrors"
 
 	"openeucustoms/core"
@@ -54,6 +55,15 @@ func mapCoreField(field string) string {
 		}
 	}
 	return field
+}
+
+func hasInvoice(parent *etree.Element) bool {
+	for _, doc := range parent.SelectElements("SupportingDocument") {
+		if val(doc, "type") == "N380" && strings.TrimSpace(val(doc, "referenceNumber")) != "" {
+			return true
+		}
+	}
+	return false
 }
 
 func (a *Adapter) Validate(raw string) []core.Issue {
@@ -122,31 +132,8 @@ func (a *Adapter) Validate(raw string) []core.Issue {
 	mass, invoice := new(big.Rat), new(big.Rat)
 	special := usesFirstItemTotals(d.Items)
 	items := s.SelectElements("GOODITEM")
-	if h.SelectElement("TotalPackages") == nil {
-		add("C0620", "DECHEA/TotalPackages")
-	} else {
-		packs := new(big.Rat)
-		packItems := items
-		if special && val(h, "CompensatingProduct") == "1" && len(items) > 0 {
-			packItems = items[:1]
-		}
-		for _, item := range packItems {
-			for _, pk := range item.SelectElements("PACKAGING") {
-				if v := val(pk, "NumberOfPackages"); v != "" {
-					packs.Add(packs, number(v))
-				} else {
-					packs.Add(packs, big.NewRat(1, 1))
-				}
-			}
-		}
-		if packs.Cmp(number(val(h, "TotalPackages"))) != 0 {
-			code := "RBG064"
-			if h.SelectElement("CompensatingProduct") != nil {
-				code = "RBG036"
-			}
-			add(code, "DECHEA/TotalPackages")
-		}
-	}
+	issues = append(issues, validatePackaging(h, items)...)
+	shipmentInvoice := hasInvoice(s)
 	for index, i := range d.Items {
 		n := items[index]
 		p := fmt.Sprintf("GOODSSHIPMENT/GOODITEM[%d]/", index+1)
@@ -177,7 +164,7 @@ func (a *Adapter) Validate(raw string) []core.Issue {
 		if i.Valuation == "" && !slices.Contains(i.Additional, "F15") {
 			add("RBG084", p+"CUSTOMSVALUATION")
 		}
-		if i.Valuation == "1" && n.FindElement("SupportingDocument[type='N380']") == nil && s.FindElement("SupportingDocument[type='N380']") == nil {
+		if i.Valuation == "1" && !shipmentInvoice && !hasInvoice(n) {
 			add("RBG009", p+"SupportingDocument")
 		}
 		if i.InvoiceDestination == "1" {
