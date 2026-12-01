@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+    <xs:include schemaLocation="types.xsd" />
+    <xs:include schemaLocation="complex_types.xsd" />
+    <xs:include schemaLocation="common-elements.xsd" />
+    <xs:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd" />
+
+    <xs:element name="BG410A">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:group ref="MESSAGE_BG" />
+
+                <xs:element name="HEADER">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="Mrn" type="an18">
+                                <xs:annotation>
+                                    <xs:documentation>МРН на декларацията</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="CancellationDecision" type="n1">
+                                <xs:annotation>
+                                    <xs:documentation>Решение за анулиране</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="CancellationInitiatedByCustoms" type="n1">
+                                <xs:annotation>
+                                    <xs:documentation>Анулиране инициирано от митничски служител - 0 - не, 1 - да.</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="CancellationJustification" type="an..350">
+                                <xs:annotation>
+                                    <xs:documentation>Основание за анулиране</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="dateAndTimeOfCancellationDecision" type="DateTimeTType">
+                                <xs:annotation>
+                                    <xs:documentation>Дата и час на решение за анулиране</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="dateAndTimeOfCancellationRequest" type="DateTimeTType">
+                                <xs:annotation>
+                                    <xs:documentation>Дата и час на заявление за анулиране</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+
+
+                <xs:element ref="DECLARANT" />
+
+                <xs:element name="REPRESENTATIVE" type="TraderWithStatusAndContactPerson" minOccurs="0"/>
+
+                <xs:element name="CUSTOFFICE" type="CustOfficeType"/>
+
+                <xs:element ref="ds:Signature" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

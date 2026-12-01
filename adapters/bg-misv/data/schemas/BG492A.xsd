@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+	<xs:include schemaLocation="types.xsd" />
+	<xs:include schemaLocation="complex_types.xsd" />
+	<xs:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd" />
+	<xs:element name="BG492A">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:group ref="MESSAGE_BG" />
+				
+				<xs:element name="HEADER">
+					<xs:complexType>
+						<xs:sequence>
+				            <xs:element name="Mrn" type="an18" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="ControlResAns">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="CResCheckbox" type="n1"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="DECLARANT" type="TraderTin" />
+
+				<xs:element name="CUSTOFFICE" type="CustOfficeType"/>
+
+				<xs:element ref="ds:Signature" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

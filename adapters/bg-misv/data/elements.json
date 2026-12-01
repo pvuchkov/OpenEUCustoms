@@ -1,0 +1,5888 @@
+{
+ "BG404A": [
+  {
+   "name": "BG404A"
+  },
+  {
+   "name": "HEADER"
+  },
+  {
+   "name": "Mrn",
+   "type": "an18"
+  },
+  {
+   "name": "amendmentDateAndTime",
+   "type": "DateTimeTType"
+  },
+  {
+   "name": "amendmentAcceptanceDateAndTime",
+   "type": "DateTimeTType"
+  },
+  {
+   "ref": "DECLARANT"
+  },
+  {
+   "minOccurs": "0",
+   "name": "REPRESENTATIVE",
+   "type": "TraderWithStatusAndContactPerson"
+  },
+  {
+   "name": "CUSTOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG405A": [
+  {
+   "name": "BG405A"
+  },
+  {
+   "name": "HEADER"
+  },
+  {
+   "name": "Mrn",
+   "type": "an18"
+  },
+  {
+   "minOccurs": "0",
+   "name": "AddDeclarationType",
+   "type": "an1"
+  },
+  {
+   "minOccurs": "0",
+   "name": "AmendmentRejectionMotivationCode",
+   "type": "n1"
+  },
+  {
+   "name": "amendmentRejectionDateAndTime",
+   "type": "DateTimeTType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "AmendmentRejectionMotivationText",
+   "type": "an..350"
+  },
+  {
+   "name": "amendmentDateAndTime",
+   "type": "DateTimeTType"
+  },
+  {
+   "ref": "DECLARANT"
+  },
+  {
+   "minOccurs": "0",
+   "name": "REPRESENTATIVE",
+   "type": "TraderWithStatusAndContactPerson"
+  },
+  {
+   "name": "CUSTOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG410A": [
+  {
+   "name": "BG410A"
+  },
+  {
+   "name": "HEADER"
+  },
+  {
+   "name": "Mrn",
+   "type": "an18"
+  },
+  {
+   "name": "CancellationDecision",
+   "type": "n1"
+  },
+  {
+   "name": "CancellationInitiatedByCustoms",
+   "type": "n1"
+  },
+  {
+   "name": "CancellationJustification",
+   "type": "an..350"
+  },
+  {
+   "name": "dateAndTimeOfCancellationDecision",
+   "type": "DateTimeTType"
+  },
+  {
+   "name": "dateAndTimeOfCancellationRequest",
+   "type": "DateTimeTType"
+  },
+  {
+   "ref": "DECLARANT"
+  },
+  {
+   "minOccurs": "0",
+   "name": "REPRESENTATIVE",
+   "type": "TraderWithStatusAndContactPerson"
+  },
+  {
+   "name": "CUSTOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG413A": [
+  {
+   "name": "BG413A"
+  },
+  {
+   "name": "DECHEA"
+  },
+  {
+   "name": "DeclarationCode",
+   "type": "an..3"
+  },
+  {
+   "name": "Mrn",
+   "type": "an18"
+  },
+  {
+   "name": "DeclarationType",
+   "type": "an..5"
+  },
+  {
+   "name": "AddDeclarationType",
+   "type": "a1"
+  },
+  {
+   "minOccurs": "0",
+   "name": "TotalAmountInvoiced",
+   "type": "n..16.2"
+  },
+  {
+   "name": "InvoiceCurrency",
+   "type": "a3"
+  },
+  {
+   "name": "TotalGrossMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "name": "TotalNumberOfItems",
+   "type": "n..5"
+  },
+  {
+   "minOccurs": "0",
+   "name": "TotalPackages",
+   "type": "n..8"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CompensatingProduct",
+   "type": "n1"
+  },
+  {
+   "name": "AmendmentPlace",
+   "type": "an..35"
+  },
+  {
+   "name": "DateofAmendment",
+   "type": "DateType"
+  },
+  {
+   "name": "amendmentReason",
+   "type": "an..512"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG413R": [
+  {
+   "name": "BG413R"
+  },
+  {
+   "name": "DECHEA"
+  },
+  {
+   "name": "DeclarationCode",
+   "type": "an..3"
+  },
+  {
+   "name": "Mrn",
+   "type": "an18"
+  },
+  {
+   "name": "DeclarationType",
+   "type": "an..5"
+  },
+  {
+   "name": "AddDeclarationType",
+   "type": "a1"
+  },
+  {
+   "name": "TotalGrossMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "name": "AmendmentPlace",
+   "type": "an..35"
+  },
+  {
+   "name": "DateofAmendment",
+   "type": "DateType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG413W": [
+  {
+   "name": "BG413W"
+  },
+  {
+   "name": "DECHEA"
+  },
+  {
+   "name": "DeclarationCode",
+   "type": "an..3"
+  },
+  {
+   "name": "Mrn",
+   "type": "an18"
+  },
+  {
+   "name": "AmendmentPlace",
+   "type": "an..35"
+  },
+  {
+   "name": "DateofAmendment",
+   "type": "DateType"
+  },
+  {
+   "name": "amendmentReason",
+   "type": "an..512"
+  },
+  {
+   "minOccurs": "0",
+   "name": "estimatedDateAndTimeOfArrival",
+   "type": "DateTimeTType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG414A": [
+  {
+   "name": "BG414A"
+  },
+  {
+   "name": "HEADER"
+  },
+  {
+   "name": "DateOfCancellationRequest",
+   "type": "DateType"
+  },
+  {
+   "name": "InvalidationReason",
+   "type": "an..512"
+  },
+  {
+   "name": "Mrn",
+   "type": "an..22"
+  },
+  {
+   "name": "DECLARANT",
+   "type": "TraderTinWithContactPerson"
+  },
+  {
+   "minOccurs": "0",
+   "name": "REPRESENTATIVE",
+   "type": "TraderWithStatusAndContactPerson"
+  },
+  {
+   "name": "LODGINGOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG415A": [
+  {
+   "name": "BG415A"
+  },
+  {
+   "name": "DECHEA"
+  },
+  {
+   "name": "DeclarationCode",
+   "type": "an..3"
+  },
+  {
+   "name": "Lrn",
+   "type": "an..22"
+  },
+  {
+   "name": "DeclarationType",
+   "type": "an..5"
+  },
+  {
+   "name": "AddDeclarationType",
+   "type": "a1"
+  },
+  {
+   "minOccurs": "0",
+   "name": "TotalAmountInvoiced",
+   "type": "n..16.2"
+  },
+  {
+   "name": "InvoiceCurrency",
+   "type": "a3"
+  },
+  {
+   "name": "TotalGrossMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "name": "TotalNumberOfItems",
+   "type": "n..5"
+  },
+  {
+   "minOccurs": "0",
+   "name": "TotalPackages",
+   "type": "n..8"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CompensatingProduct",
+   "type": "n1"
+  },
+  {
+   "minOccurs": "0",
+   "name": "AUTHORIZATIONREQUEST8F",
+   "type": "AUTHREQ8FType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG415D": [
+  {
+   "name": "BG415D"
+  },
+  {
+   "name": "DECHEA"
+  },
+  {
+   "name": "DeclarationCode",
+   "type": "an..3"
+  },
+  {
+   "name": "Lrn",
+   "type": "an..22"
+  },
+  {
+   "name": "DeclarationType",
+   "type": "an..5"
+  },
+  {
+   "name": "AddDeclarationType",
+   "type": "a1"
+  },
+  {
+   "name": "XYZDeclarationType",
+   "type": "n1"
+  },
+  {
+   "name": "SudPeriodFrom",
+   "type": "DateType"
+  },
+  {
+   "name": "SudPeriodTo",
+   "type": "DateType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "TotalAmountInvoiced",
+   "type": "n..16.2"
+  },
+  {
+   "name": "InvoiceCurrency",
+   "type": "a3"
+  },
+  {
+   "name": "TotalGrossMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "name": "TotalNumberOfItems",
+   "type": "n..5"
+  },
+  {
+   "minOccurs": "0",
+   "name": "TotalPackages",
+   "type": "n..8"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CompensatingProduct",
+   "type": "n1"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG415R": [
+  {
+   "name": "BG415R"
+  },
+  {
+   "name": "DECHEA"
+  },
+  {
+   "name": "DeclarationCode",
+   "type": "an..3"
+  },
+  {
+   "name": "Lrn",
+   "type": "an..22"
+  },
+  {
+   "name": "DeclarationType",
+   "type": "an..5"
+  },
+  {
+   "name": "AddDeclarationType",
+   "type": "a1"
+  },
+  {
+   "name": "TotalGrossMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG415S": [
+  {
+   "name": "BG415S"
+  },
+  {
+   "name": "DECHEA"
+  },
+  {
+   "name": "DeclarationCode",
+   "type": "an..3"
+  },
+  {
+   "name": "Lrn",
+   "type": "an..22"
+  },
+  {
+   "name": "TotalGrossMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "REPRESENTATIVE",
+   "type": "TraderWithStatus"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "Authorisation"
+  },
+  {
+   "name": "DECLARANT",
+   "type": "TINType"
+  },
+  {
+   "name": "GOODSSHIPMENT"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CONSIGNMENT"
+  },
+  {
+   "minOccurs": "0",
+   "name": "LocationOfGoods",
+   "type": "GoodsLocationType"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "ref": "TRANSPORTEQUIPMENT"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "PreviousDocument",
+   "type": "PrevDocumentType"
+  },
+  {
+   "maxOccurs": "9999",
+   "name": "GOODITEM"
+  },
+  {
+   "name": "GoodsItemNo",
+   "type": "n..5"
+  },
+  {
+   "name": "Commodity"
+  },
+  {
+   "name": "descriptionOfGoods",
+   "type": "an..512"
+  },
+  {
+   "name": "GOODSMEASURE"
+  },
+  {
+   "name": "GrossMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "Authorisation"
+  },
+  {
+   "name": "Procedure"
+  },
+  {
+   "name": "requestedProcedure",
+   "type": "an2"
+  },
+  {
+   "name": "previousProcedure",
+   "type": "an2"
+  },
+  {
+   "maxOccurs": "99",
+   "name": "PACKAGING"
+  },
+  {
+   "minOccurs": "0",
+   "name": "NumberOfPackages",
+   "type": "n..8"
+  },
+  {
+   "name": "TypeOfPackages",
+   "type": "an..2"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "PreviousDocument",
+   "type": "PrevDocumentExtType"
+  },
+  {
+   "name": "LODGINGOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "PRESENTATIONOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "SUPERVISINGOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG415W": [
+  {
+   "name": "BG415W"
+  },
+  {
+   "name": "DECHEA"
+  },
+  {
+   "name": "DeclarationCode",
+   "type": "an..3"
+  },
+  {
+   "name": "Lrn",
+   "type": "an..22"
+  },
+  {
+   "minOccurs": "0",
+   "name": "estimatedDateAndTimeOfArrival",
+   "type": "DateTimeTType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG416A": [
+  {
+   "name": "BG416A"
+  },
+  {
+   "name": "DECHEA"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Lrn",
+   "type": "an..22"
+  },
+  {
+   "name": "DeclarationType",
+   "type": "an..5"
+  },
+  {
+   "minOccurs": "0",
+   "name": "AddDeclarationType",
+   "type": "a1"
+  },
+  {
+   "name": "RejectionDate",
+   "type": "DateType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "RejectionReason",
+   "type": "an..512"
+  },
+  {
+   "ref": "DECLARANT"
+  },
+  {
+   "maxOccurs": "999",
+   "name": "FUNCTIONALERROR"
+  },
+  {
+   "name": "ErrorType",
+   "type": "n2"
+  },
+  {
+   "name": "ErrorPointer",
+   "type": "an..210"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ErrorReason",
+   "type": "an..6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "OriginalAttributeValue",
+   "type": "an..140"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG426A": [
+  {
+   "name": "BG426A"
+  },
+  {
+   "name": "HEADER"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Lrn",
+   "type": "an..22"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Mrn",
+   "type": "an..22"
+  },
+  {
+   "name": "CustomsDeclarationRegistrationDate",
+   "type": "DateTimeTType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "DueDateForThePresentationNotification",
+   "type": "DateType"
+  },
+  {
+   "ref": "DECLARANT"
+  },
+  {
+   "minOccurs": "0",
+   "name": "REPRESENTATIVE",
+   "type": "TraderWithStatusAndContactPerson"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CUSTOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG428A": [
+  {
+   "name": "BG428A"
+  },
+  {
+   "name": "HEADER"
+  },
+  {
+   "name": "Lrn",
+   "type": "an..22"
+  },
+  {
+   "name": "Mrn",
+   "type": "an18"
+  },
+  {
+   "name": "declarationAcceptanceDateAndTime",
+   "type": "DateTimeTType"
+  },
+  {
+   "ref": "DECLARANT"
+  },
+  {
+   "minOccurs": "0",
+   "name": "REPRESENTATIVE",
+   "type": "TraderWithStatusAndContactPerson"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CUSTOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG428P": [
+  {
+   "name": "BG428P"
+  },
+  {
+   "name": "DECHEA"
+  },
+  {
+   "name": "DeclarationCode",
+   "type": "an..3"
+  },
+  {
+   "name": "Lrn",
+   "type": "an..22"
+  },
+  {
+   "name": "Mrn",
+   "type": "an18"
+  },
+  {
+   "name": "AcceptanceDate",
+   "type": "DateType"
+  }
+ ],
+ "BG429A": [
+  {
+   "name": "BG429A"
+  },
+  {
+   "name": "HEADER"
+  },
+  {
+   "name": "Mrn",
+   "type": "an18"
+  },
+  {
+   "minOccurs": "0",
+   "name": "TotalAmountInvoiced",
+   "type": "n..16.2"
+  },
+  {
+   "minOccurs": "0",
+   "name": "InvoiceCurrency",
+   "type": "a3"
+  },
+  {
+   "name": "TotalGrossMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "TotalNumberOfItems",
+   "type": "n..5"
+  },
+  {
+   "minOccurs": "0",
+   "name": "TotalPackages",
+   "type": "n..8"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CompensatingProduct",
+   "type": "n1"
+  },
+  {
+   "name": "AcceptanceDate",
+   "type": "DateType"
+  },
+  {
+   "name": "IssuingDate",
+   "type": "DateType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Deadline",
+   "type": "DateType"
+  },
+  {
+   "name": "DECLARANT",
+   "type": "TraderWithReqTinOptionalAddressAndContactPerson"
+  },
+  {
+   "minOccurs": "0",
+   "name": "REPRESENTATIVE",
+   "type": "TraderWithStatusAndContactPerson"
+  },
+  {
+   "name": "GOODSSHIPMENT"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CONSIGNMENT"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ContainerInd",
+   "type": "an1"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "ref": "TRANSPORTEQUIPMENT"
+  },
+  {
+   "maxOccurs": "9999",
+   "name": "GOODITEM"
+  },
+  {
+   "name": "GoodsItemNo",
+   "type": "n..5"
+  },
+  {
+   "minOccurs": "0",
+   "name": "StatisticalValue",
+   "type": "n..16.2"
+  },
+  {
+   "minOccurs": "0",
+   "name": "StatisticalValuePrev",
+   "type": "n..16.2"
+  },
+  {
+   "name": "Commodity"
+  },
+  {
+   "name": "descriptionOfGoods",
+   "type": "an..512"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CUSCode",
+   "type": "an..9"
+  },
+  {
+   "ref": "CommodityCode"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "DUTYTAXFEE"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Preference",
+   "type": "n3"
+  },
+  {
+   "minOccurs": "0",
+   "name": "QuotaOrderNo",
+   "type": "an6"
+  },
+  {
+   "name": "TaxBase",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "TaxBaseUnit",
+   "type": "an..4"
+  },
+  {
+   "name": "TaxRate",
+   "type": "n..17.3"
+  },
+  {
+   "name": "TaxType",
+   "type": "an3"
+  },
+  {
+   "name": "TaxTotal",
+   "type": "n..16.2"
+  },
+  {
+   "name": "TaxTotalPayable",
+   "type": "n..16.2"
+  },
+  {
+   "name": "GOODSMEASURE"
+  },
+  {
+   "minOccurs": "0",
+   "name": "GrossMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "NetMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "SupplementaryUnits",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "INVOICELINE",
+   "type": "InvoiceLineOptionalPrice"
+  },
+  {
+   "ref": "Procedure"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ORIGIN"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "PACKAGING"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ShippingMarks",
+   "type": "an..512"
+  },
+  {
+   "minOccurs": "0",
+   "name": "NumberOfPackages",
+   "type": "n..8"
+  },
+  {
+   "minOccurs": "0",
+   "name": "TypeOfPackages",
+   "type": "an..2"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "PreviousDocument",
+   "type": "PrevDocTypeGoodsOptional"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "SupportingDocument"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "TransportDocument"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "AdditionalReference"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "UCR"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "EXTRASUPPLEMENTARYCODES"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "AUTODETAIL"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "UCR"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "WAREHOUSE"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "name": "PreviousDocument",
+   "type": "PrevDocumentType"
+  },
+  {
+   "maxOccurs": "9",
+   "minOccurs": "0",
+   "ref": "Guarantee"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "1",
+   "name": "ControlResult",
+   "type": "ControlResultType01"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "name": "ControlResults",
+   "type": "ItemControlResultsType01"
+  },
+  {
+   "name": "LODGINGOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "PRESENTATIONOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "SUPERVISINGOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG429E": [
+  {
+   "name": "BG429E"
+  },
+  {
+   "name": "HEADER"
+  },
+  {
+   "name": "Mrn",
+   "type": "an18"
+  },
+  {
+   "name": "TotalGrossMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "name": "TotalNumberOfItems",
+   "type": "n..5"
+  },
+  {
+   "minOccurs": "0",
+   "name": "TotalPackages",
+   "type": "n..8"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CompensatingProduct",
+   "type": "n1"
+  },
+  {
+   "name": "AcceptanceDate",
+   "type": "DateType"
+  },
+  {
+   "name": "IssuingDate",
+   "type": "DateType"
+  },
+  {
+   "name": "DECLARANT",
+   "type": "TraderWithReqTinOptionalAddressAndContactPerson"
+  },
+  {
+   "minOccurs": "0",
+   "name": "REPRESENTATIVE",
+   "type": "TraderWithStatusAndContactPerson"
+  },
+  {
+   "name": "GOODSSHIPMENT"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CONSIGNMENT"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ContainerInd",
+   "type": "an1"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "ref": "TRANSPORTEQUIPMENT"
+  },
+  {
+   "maxOccurs": "999",
+   "name": "GOODITEM"
+  },
+  {
+   "name": "GoodsItemNo",
+   "type": "n..5"
+  },
+  {
+   "name": "Commodity"
+  },
+  {
+   "name": "descriptionOfGoods",
+   "type": "an..512"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CUSCode",
+   "type": "an..9"
+  },
+  {
+   "ref": "CommodityCode"
+  },
+  {
+   "ref": "GOODSMEASURE"
+  },
+  {
+   "ref": "Procedure"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ORIGIN"
+  },
+  {
+   "maxOccurs": "99",
+   "ref": "PACKAGING"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "PreviousDocument",
+   "type": "PrevDocTypeGoodsOptional"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "SupportingDocument"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "TransportDocument"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "AdditionalReference"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "UCR"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "EXTRASUPPLEMENTARYCODES"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "AUTODETAIL"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "UCR"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "WAREHOUSE"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "name": "PreviousDocument",
+   "type": "PrevDocumentType"
+  },
+  {
+   "maxOccurs": "9",
+   "minOccurs": "0",
+   "ref": "Guarantee"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "1",
+   "name": "ControlResult",
+   "type": "ControlResultType01"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "name": "ControlResults",
+   "type": "ItemControlResultsType01"
+  },
+  {
+   "name": "LODGINGOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "PRESENTATIONOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "SUPERVISINGOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG429S": [
+  {
+   "name": "BG429S"
+  },
+  {
+   "name": "HEADER"
+  },
+  {
+   "name": "Mrn",
+   "type": "an18"
+  },
+  {
+   "name": "TotalGrossMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "ref": "DECLARANT"
+  },
+  {
+   "minOccurs": "0",
+   "name": "REPRESENTATIVE",
+   "type": "TraderWithStatusAndContactPerson"
+  },
+  {
+   "name": "GOODSSHIPMENT"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CONSIGNMENT"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "ref": "TRANSPORTEQUIPMENT"
+  },
+  {
+   "maxOccurs": "9999",
+   "name": "GOODITEM"
+  },
+  {
+   "name": "GoodsItemNo",
+   "type": "n..5"
+  },
+  {
+   "name": "Commodity"
+  },
+  {
+   "name": "GOODSMEASURE"
+  },
+  {
+   "name": "GrossMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "1",
+   "name": "PACKAGING"
+  },
+  {
+   "minOccurs": "0",
+   "name": "NumberOfPackages",
+   "type": "n..8"
+  },
+  {
+   "name": "TypeOfPackages",
+   "type": "an..2"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "PreviousDocument",
+   "type": "PrevDocTypeGoodsOptional"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "PreviousDocument",
+   "type": "PrevDocumentType"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "1",
+   "name": "ControlResult",
+   "type": "ControlResultType01"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "name": "ControlResults",
+   "type": "ItemControlResultsType01"
+  },
+  {
+   "name": "LODGINGOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "PRESENTATIONOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "SUPERVISINGOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG429W": [
+  {
+   "name": "BG429W"
+  },
+  {
+   "name": "HEADER"
+  },
+  {
+   "name": "Mrn",
+   "type": "an18"
+  },
+  {
+   "ref": "DECLARANT"
+  },
+  {
+   "minOccurs": "0",
+   "name": "REPRESENTATIVE",
+   "type": "TraderWithStatusAndContactPerson"
+  },
+  {
+   "name": "CONSIGNMENT"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "ref": "Receptacle"
+  },
+  {
+   "name": "ARRIVALTRANSPORTMEANS"
+  },
+  {
+   "name": "IdeOfMeaOfTraAtArrivalCode",
+   "type": "n2"
+  },
+  {
+   "name": "IdeOfMeaOfTraAtArrival",
+   "type": "an..35"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "0",
+   "ref": "UCR"
+  },
+  {
+   "name": "GOODSMEASURE"
+  },
+  {
+   "name": "TotalGrossMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "name": "PreviousDocument",
+   "type": "PrevDocumentWExtType"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "SupportingDocument",
+   "type": "SupportingDocumentType"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "TransportDocument"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "AdditionalReference"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "AdditionalInformation"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "WAREHOUSE"
+  },
+  {
+   "name": "LocationOfGoods",
+   "type": "GoodsLocationOptionalType"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "name": "TRANSPORTEQUIPMENT",
+   "type": "TransportEquipmentTypeW"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "0",
+   "name": "SEALNUMBER",
+   "type": "SealNumberType"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "1",
+   "name": "GOODITEM"
+  },
+  {
+   "name": "GoodsItemNo",
+   "type": "n..5"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "ref": "Receptacle"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "PreviousDocument",
+   "type": "PrevDocumentWExtType"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "SupportingDocument",
+   "type": "SupportingDocumentType"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "AdditionalReference"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "TransportDocument"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "AdditionalInformation"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "name": "TRANSPORTEQUIPMENT",
+   "type": "TransportEquipmentTypeW"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "0",
+   "ref": "UCR"
+  },
+  {
+   "name": "Commodity"
+  },
+  {
+   "name": "descriptionOfGoods",
+   "type": "an..512"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "0",
+   "name": "CUSCode",
+   "type": "an..9"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "0",
+   "name": "CommodityCode"
+  },
+  {
+   "name": "harmonizedSystemSubheadingCode",
+   "type": "an6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "combinedNomenclatureCode",
+   "type": "an2"
+  },
+  {
+   "name": "GOODSMEASURE"
+  },
+  {
+   "name": "GrossMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "SEALNUMBER",
+   "type": "SealNumberType"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "1",
+   "name": "ControlResult",
+   "type": "ControlResultType01"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "name": "ControlResults",
+   "type": "ItemControlResultsType01"
+  },
+  {
+   "name": "LODGINGOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG430A": [
+  {
+   "name": "BG430A"
+  },
+  {
+   "name": "HEAHEA"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Mrn",
+   "type": "an18"
+  },
+  {
+   "name": "RequestDate",
+   "type": "DateType"
+  },
+  {
+   "name": "Deadline",
+   "type": "DateType"
+  },
+  {
+   "name": "DECLARANT",
+   "type": "TraderTin"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "1",
+   "name": "RequestedDocuments"
+  },
+  {
+   "name": "type",
+   "type": "an..4"
+  },
+  {
+   "minOccurs": "0",
+   "name": "referenceNumber",
+   "type": "an..70"
+  },
+  {
+   "minOccurs": "0",
+   "name": "description",
+   "type": "an..512"
+  },
+  {
+   "name": "CUSTOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG432A": [
+  {
+   "name": "BG432A"
+  },
+  {
+   "name": "HEADER"
+  },
+  {
+   "name": "Lrn",
+   "type": "an..22"
+  },
+  {
+   "minOccurs": "0",
+   "name": "REPRESENTATIVE",
+   "type": "TraderWithStatus"
+  },
+  {
+   "name": "LocationOfGoods",
+   "type": "GoodsLocationType"
+  },
+  {
+   "name": "DECLARANT",
+   "type": "TraderTin"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG446A": [
+  {
+   "name": "BG446A"
+  },
+  {
+   "name": "HEADER"
+  },
+  {
+   "name": "Mrn",
+   "type": "an18"
+  },
+  {
+   "name": "DECLARANT",
+   "type": "TraderTin"
+  },
+  {
+   "maxOccurs": "99",
+   "name": "RequestedDocuments"
+  },
+  {
+   "name": "type",
+   "type": "an..4"
+  },
+  {
+   "minOccurs": "0",
+   "name": "referenceNumber",
+   "type": "an..70"
+  },
+  {
+   "minOccurs": "0",
+   "name": "description",
+   "type": "an..512"
+  },
+  {
+   "name": "attachmentUID",
+   "type": "an..254"
+  },
+  {
+   "name": "CUSTOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG447W": [
+  {
+   "name": "BG447W"
+  },
+  {
+   "name": "DECHEA"
+  },
+  {
+   "name": "Lrn",
+   "type": "an..22"
+  },
+  {
+   "name": "PersonNotifying",
+   "type": "TraderTin"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG448A": [
+  {
+   "name": "BG448A"
+  },
+  {
+   "name": "HEADER"
+  },
+  {
+   "name": "Mrn",
+   "type": "an18"
+  },
+  {
+   "name": "AddDeclarationType",
+   "type": "a1"
+  },
+  {
+   "minOccurs": "0",
+   "name": "DeclarationInvalidationPossible",
+   "type": "n1"
+  },
+  {
+   "minOccurs": "0",
+   "name": "InvalidationRejectionMotivationCode",
+   "type": "n1"
+  },
+  {
+   "name": "InvalidationRejectionDate",
+   "type": "DateType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "InvalidationRejectionMotivationText",
+   "type": "an..350"
+  },
+  {
+   "name": "DateOfInvalidation",
+   "type": "DateType"
+  },
+  {
+   "ref": "DECLARANT"
+  },
+  {
+   "minOccurs": "0",
+   "name": "REPRESENTATIVE",
+   "type": "TraderWithStatusAndContactPerson"
+  },
+  {
+   "maxOccurs": "999",
+   "minOccurs": "0",
+   "name": "FUNCTIONALERROR"
+  },
+  {
+   "name": "ErrorType",
+   "type": "n2"
+  },
+  {
+   "name": "ErrorPointer",
+   "type": "an..210"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ErrorReason",
+   "type": "an..6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "OriginalAttributeValue",
+   "type": "an..140"
+  },
+  {
+   "name": "CUSTOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG451A": [
+  {
+   "name": "BG451A"
+  },
+  {
+   "name": "HEADER"
+  },
+  {
+   "name": "Mrn",
+   "type": "an18"
+  },
+  {
+   "minOccurs": "0",
+   "name": "TotalAmountInvoiced",
+   "type": "n..16.2"
+  },
+  {
+   "minOccurs": "0",
+   "name": "InvoiceCurrency",
+   "type": "a3"
+  },
+  {
+   "name": "TotalGrossMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "TotalNumberOfItems",
+   "type": "n..5"
+  },
+  {
+   "minOccurs": "0",
+   "name": "TotalPackages",
+   "type": "n..8"
+  },
+  {
+   "name": "AcceptanceDate",
+   "type": "DateType"
+  },
+  {
+   "name": "NoReleaseDate",
+   "type": "DateType"
+  },
+  {
+   "name": "DECLARANT",
+   "type": "TraderWithReqTinOptionalAddressAndContactPerson"
+  },
+  {
+   "minOccurs": "0",
+   "name": "REPRESENTATIVE",
+   "type": "TraderWithStatusAndContactPerson"
+  },
+  {
+   "name": "GOODSSHIPMENT"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CONSIGNMENT"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ContainerInd",
+   "type": "n1"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "ref": "TRANSPORTEQUIPMENT"
+  },
+  {
+   "maxOccurs": "9999",
+   "name": "GOODITEM"
+  },
+  {
+   "name": "GoodsItemNo",
+   "type": "n..5"
+  },
+  {
+   "minOccurs": "0",
+   "name": "StatisticalValue",
+   "type": "n..16.2"
+  },
+  {
+   "minOccurs": "0",
+   "name": "StatisticalValuePrev",
+   "type": "n..16.2"
+  },
+  {
+   "name": "Commodity"
+  },
+  {
+   "name": "descriptionOfGoods",
+   "type": "an..512"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CUSCode",
+   "type": "an..9"
+  },
+  {
+   "ref": "CommodityCode"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "DUTYTAXFEE"
+  },
+  {
+   "name": "GOODSMEASURE"
+  },
+  {
+   "minOccurs": "0",
+   "name": "GrossMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "NetMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "SupplementaryUnits",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "INVOICELINE",
+   "type": "InvoiceLineOptionalPrice"
+  },
+  {
+   "ref": "Procedure"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ORIGIN"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "PACKAGING",
+   "type": "PackagingTypeOptionalFields"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "PreviousDocument",
+   "type": "PrevDocTypeGoodsOptional"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "SupportingDocument"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "TransportDocument"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "AdditionalReference"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "UCR"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "EXTRASUPPLEMENTARYCODES"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "AUTODETAIL"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "UCR"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "WAREHOUSE"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "name": "PreviousDocument",
+   "type": "PrevDocumentType"
+  },
+  {
+   "maxOccurs": "9",
+   "minOccurs": "0",
+   "ref": "Guarantee"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "1",
+   "name": "ControlResult",
+   "type": "ControlResultType01"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "name": "ControlResults",
+   "type": "ItemControlResultsType01"
+  },
+  {
+   "name": "LODGINGOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "PRESENTATIONOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "SUPERVISINGOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG451S": [
+  {
+   "name": "BG451S"
+  },
+  {
+   "name": "HEADER"
+  },
+  {
+   "name": "Mrn",
+   "type": "an18"
+  },
+  {
+   "name": "TotalGrossMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "ref": "DECLARANT"
+  },
+  {
+   "minOccurs": "0",
+   "name": "REPRESENTATIVE",
+   "type": "TraderWithStatusAndContactPerson"
+  },
+  {
+   "name": "GOODSSHIPMENT"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CONSIGNMENT"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "ref": "TRANSPORTEQUIPMENT"
+  },
+  {
+   "maxOccurs": "9999",
+   "name": "GOODITEM"
+  },
+  {
+   "name": "GoodsItemNo",
+   "type": "n..5"
+  },
+  {
+   "name": "Commodity"
+  },
+  {
+   "name": "GOODSMEASURE"
+  },
+  {
+   "name": "GrossMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "1",
+   "name": "PACKAGING"
+  },
+  {
+   "minOccurs": "0",
+   "name": "NumberOfPackages",
+   "type": "n..8"
+  },
+  {
+   "name": "TypeOfPackages",
+   "type": "an..2"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "PreviousDocument",
+   "type": "PrevDocTypeGoodsOptional"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "name": "PreviousDocument",
+   "type": "PrevDocumentType"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "1",
+   "name": "ControlResult",
+   "type": "ControlResultType01"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "name": "ControlResults",
+   "type": "ItemControlResultsType01"
+  },
+  {
+   "name": "LODGINGOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "PRESENTATIONOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "SUPERVISINGOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG460A": [
+  {
+   "name": "BG460A"
+  },
+  {
+   "name": "HEADER"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Lrn",
+   "type": "an..22"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Mrn",
+   "type": "an18"
+  },
+  {
+   "minOccurs": "0",
+   "name": "PlaceOfControl",
+   "type": "an..350"
+  },
+  {
+   "minOccurs": "0",
+   "name": "DateAndTimeOfControl",
+   "type": "DateTimeTType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "TimeLimit",
+   "type": "DateType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "notificationType",
+   "type": "n1"
+  },
+  {
+   "name": "DECLARANT",
+   "type": "TraderTinWithContactPerson"
+  },
+  {
+   "minOccurs": "0",
+   "name": "REPRESENTATIVE",
+   "type": "TraderWithStatusAndContactPerson"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "TypeOfControls",
+   "type": "TypeOfControls"
+  },
+  {
+   "name": "CUSTOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "name": "type",
+   "type": "an..3"
+  },
+  {
+   "minOccurs": "0",
+   "name": "remarks",
+   "type": "an..512"
+  }
+ ],
+ "BG491A": [
+  {
+   "name": "BG491A"
+  },
+  {
+   "name": "HEADER"
+  },
+  {
+   "name": "Mrn",
+   "type": "an18"
+  },
+  {
+   "minOccurs": "0",
+   "name": "TotalAmountInvoiced",
+   "type": "n..16.2"
+  },
+  {
+   "minOccurs": "0",
+   "name": "InvoiceCurrency",
+   "type": "a3"
+  },
+  {
+   "name": "TotalGrossMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "TotalPackages",
+   "type": "n..8"
+  },
+  {
+   "name": "Deadline",
+   "type": "DateType"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "1",
+   "name": "ControlResult",
+   "type": "ControlResultType01"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "name": "ControlResults",
+   "type": "ItemControlResultsType01"
+  },
+  {
+   "ref": "DECLARANT"
+  },
+  {
+   "name": "GOODSSHIPMENT"
+  },
+  {
+   "maxOccurs": "9999",
+   "name": "GOODITEM"
+  },
+  {
+   "name": "GoodsItemNo",
+   "type": "n..5"
+  },
+  {
+   "minOccurs": "0",
+   "name": "StatisticalValue",
+   "type": "n..16.2"
+  },
+  {
+   "minOccurs": "0",
+   "name": "StatisticalValuePrev",
+   "type": "n..16.2"
+  },
+  {
+   "name": "Commodity"
+  },
+  {
+   "name": "descriptionOfGoods",
+   "type": "an..512"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CUSCode",
+   "type": "an..9"
+  },
+  {
+   "ref": "CommodityCode"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "DUTYTAXFEE"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Preference",
+   "type": "n3"
+  },
+  {
+   "name": "GOODSMEASURE",
+   "type": "GoodsMeasure491Type"
+  },
+  {
+   "minOccurs": "0",
+   "name": "INVOICELINE",
+   "type": "InvoiceLine491Type"
+  },
+  {
+   "ref": "Procedure"
+  },
+  {
+   "ref": "ORIGIN"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "PACKAGING",
+   "type": "Packaging491Type"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "PreviousDocument",
+   "type": "PrevDocTypeGoodsOptional"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "SupportingDocument"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "TransportDocument"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "AdditionalReference"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "UCR"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "EXTRASUPPLEMENTARYCODES"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "0",
+   "ref": "AUTODETAIL"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "UCR"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "name": "PreviousDocument",
+   "type": "PrevDocumentType"
+  },
+  {
+   "name": "CUSTOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  },
+  {
+   "minOccurs": "0",
+   "name": "GrossMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "NetMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "SupplementaryUnits",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ItemPrice",
+   "type": "n..16.2"
+  },
+  {
+   "name": "InvDest",
+   "type": "n1"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ShippingMarks",
+   "type": "an..512"
+  },
+  {
+   "minOccurs": "0",
+   "name": "NumberOfPackages",
+   "type": "n..8"
+  },
+  {
+   "minOccurs": "0",
+   "name": "TypeOfPackages",
+   "type": "an..2"
+  }
+ ],
+ "BG492A": [
+  {
+   "name": "BG492A"
+  },
+  {
+   "name": "HEADER"
+  },
+  {
+   "name": "Mrn",
+   "type": "an18"
+  },
+  {
+   "name": "ControlResAns"
+  },
+  {
+   "name": "CResCheckbox",
+   "type": "n1"
+  },
+  {
+   "name": "DECLARANT",
+   "type": "TraderTin"
+  },
+  {
+   "name": "CUSTOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG493A": [
+  {
+   "name": "BG493A"
+  },
+  {
+   "name": "HEADER"
+  },
+  {
+   "name": "DeclarationCode",
+   "type": "an..3"
+  },
+  {
+   "name": "Lrn",
+   "type": "an..22"
+  },
+  {
+   "name": "DateOfSubmit",
+   "type": "DateType"
+  },
+  {
+   "name": "Deadline",
+   "type": "DateType"
+  },
+  {
+   "name": "TimeLimit",
+   "type": "DateType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "REPRESENTATIVE",
+   "type": "TraderWithStatusAndContactPerson"
+  },
+  {
+   "ref": "DECLARANT"
+  },
+  {
+   "maxOccurs": "99",
+   "name": "Authorisation",
+   "type": "AuthHolder493Type"
+  },
+  {
+   "maxOccurs": "9999",
+   "name": "PREVDOCUMENT"
+  },
+  {
+   "name": "Mrn",
+   "type": "an18"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Description",
+   "type": "an..512"
+  },
+  {
+   "name": "GoodsItemNo",
+   "type": "n..5"
+  },
+  {
+   "name": "ReleaseIND",
+   "type": "n1"
+  },
+  {
+   "name": "Commodity"
+  },
+  {
+   "name": "descriptionOfGoods",
+   "type": "an..512"
+  },
+  {
+   "name": "CommodityCode",
+   "type": "CommodityCodeType04"
+  },
+  {
+   "name": "GOODSMEASURE",
+   "type": "GoodsMeasure493Type"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "DUTYTAXFEE"
+  },
+  {
+   "name": "TaxBase",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "TaxBaseUnit",
+   "type": "an..4"
+  },
+  {
+   "name": "TaxRate",
+   "type": "n..17.3"
+  },
+  {
+   "name": "TaxType",
+   "type": "an3"
+  },
+  {
+   "name": "TaxTotal",
+   "type": "n..16.2"
+  },
+  {
+   "name": "TaxTotalPayable",
+   "type": "n..16.2"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "name": "PROCESSEDPRODUCTS"
+  },
+  {
+   "minOccurs": "0",
+   "name": "RateOfYield",
+   "type": "an..512"
+  },
+  {
+   "name": "Mrn",
+   "type": "an18"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Description",
+   "type": "an..512"
+  },
+  {
+   "name": "GoodsItemNo",
+   "type": "n..5"
+  },
+  {
+   "name": "ReleaseIND",
+   "type": "n1"
+  },
+  {
+   "name": "Commodity"
+  },
+  {
+   "name": "descriptionOfGoods",
+   "type": "an..512"
+  },
+  {
+   "name": "CommodityCode",
+   "type": "CommodityCodeType04"
+  },
+  {
+   "name": "GOODSMEASURE",
+   "type": "GoodsMeasure493Type"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "DUTYTAXFEE"
+  },
+  {
+   "name": "TaxBase",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "TaxBaseUnit",
+   "type": "an..4"
+  },
+  {
+   "name": "TaxRate",
+   "type": "n..17.3"
+  },
+  {
+   "name": "TaxType",
+   "type": "an3"
+  },
+  {
+   "name": "TaxTotal",
+   "type": "n..16.2"
+  },
+  {
+   "name": "TaxTotalPayable",
+   "type": "n..16.2"
+  },
+  {
+   "name": "Procedure",
+   "type": "GovernmentProcedureType"
+  },
+  {
+   "name": "SUPERVISINGOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  },
+  {
+   "name": "GrossMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "name": "NetMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "SupplementaryUnits",
+   "type": "n..16.6"
+  },
+  {
+   "name": "type",
+   "type": "an..4"
+  },
+  {
+   "name": "referenceNumber",
+   "type": "an..35"
+  },
+  {
+   "name": "holderOfTheAuthorisation",
+   "type": "an..17"
+  }
+ ],
+ "BG906A": [
+  {
+   "name": "BG906A"
+  },
+  {
+   "minOccurs": "0",
+   "name": "DECHEA"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Lrn",
+   "type": "an..22"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Mrn",
+   "type": "an..22"
+  },
+  {
+   "maxOccurs": "999",
+   "minOccurs": "1",
+   "name": "FUNCTIONALERROR"
+  },
+  {
+   "name": "ErrorType",
+   "type": "n2"
+  },
+  {
+   "name": "ErrorPointer",
+   "type": "an..210"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ErrorReason",
+   "type": "an..35"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ErrorDescription",
+   "type": "an..512"
+  },
+  {
+   "minOccurs": "0",
+   "name": "OrigAttrValue",
+   "type": "an..140"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "BG906M": [
+  {
+   "name": "BG906M"
+  },
+  {
+   "minOccurs": "0",
+   "name": "DECHEA"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Lrn",
+   "type": "an..22"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Mrn",
+   "type": "an..22"
+  },
+  {
+   "maxOccurs": "999",
+   "minOccurs": "1",
+   "name": "FUNCTIONALERROR"
+  },
+  {
+   "name": "ErrorType",
+   "type": "n2"
+  },
+  {
+   "name": "ErrorPointer",
+   "type": "an..210"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ErrorReason",
+   "type": "an..35"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ErrorDescription",
+   "type": "an..512"
+  },
+  {
+   "minOccurs": "0",
+   "name": "OrigAttrValue",
+   "type": "an..140"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Signature"
+  }
+ ],
+ "authreq8f": [
+  {
+   "maxOccurs": "99",
+   "name": "GOODSOWNER"
+  },
+  {
+   "name": "Name",
+   "type": "an..70"
+  },
+  {
+   "name": "StreetAndNumber",
+   "type": "an..70"
+  },
+  {
+   "name": "Country",
+   "type": "a2"
+  },
+  {
+   "name": "Postcode",
+   "type": "an..9"
+  },
+  {
+   "name": "City",
+   "type": "an..35"
+  },
+  {
+   "minOccurs": "0",
+   "name": "FIRSTPLACE"
+  },
+  {
+   "name": "Country",
+   "type": "a2"
+  },
+  {
+   "name": "GoodsLocationType",
+   "type": "a1"
+  },
+  {
+   "name": "GoodLocationQualifierCode",
+   "type": "a1"
+  },
+  {
+   "minOccurs": "0",
+   "name": "GoodsLocationID",
+   "type": "an..35"
+  },
+  {
+   "minOccurs": "0",
+   "name": "GoodsLocationIDCode",
+   "type": "n..3"
+  },
+  {
+   "minOccurs": "0",
+   "name": "StreetAndNumber",
+   "type": "an..70"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Postcode",
+   "type": "an..9"
+  },
+  {
+   "minOccurs": "0",
+   "name": "City",
+   "type": "an..35"
+  },
+  {
+   "maxOccurs": "999",
+   "name": "PLACE"
+  },
+  {
+   "name": "Country",
+   "type": "a2"
+  },
+  {
+   "name": "GoodsLocationType",
+   "type": "a1"
+  },
+  {
+   "name": "GoodLocationQualifierCode",
+   "type": "a1"
+  },
+  {
+   "minOccurs": "0",
+   "name": "GoodsLocationID",
+   "type": "an..35"
+  },
+  {
+   "minOccurs": "0",
+   "name": "GoodsLocationIDCode",
+   "type": "n..3"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Name",
+   "type": "an..70"
+  },
+  {
+   "minOccurs": "0",
+   "name": "StreetAndNumber",
+   "type": "an..70"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Postcode",
+   "type": "an..9"
+  },
+  {
+   "minOccurs": "0",
+   "name": "City",
+   "type": "an..35"
+  },
+  {
+   "maxOccurs": "999",
+   "name": "DISCHARGEOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "name": "SUPERVISINGOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "PERIODOFDISCHARGE"
+  },
+  {
+   "name": "Deadline",
+   "type": "n..2"
+  },
+  {
+   "name": "Flag",
+   "type": "Flag"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Description",
+   "type": "an..512"
+  },
+  {
+   "minOccurs": "0",
+   "name": "BILLOFDISCHARGE"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Deadline",
+   "type": "n..2"
+  },
+  {
+   "name": "Flag",
+   "type": "Flag"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Description",
+   "type": "an..512"
+  },
+  {
+   "maxOccurs": "999",
+   "minOccurs": "0",
+   "name": "RATEOFYIELD"
+  },
+  {
+   "name": "Description",
+   "type": "an..512"
+  },
+  {
+   "maxOccurs": "999",
+   "minOccurs": "0",
+   "name": "PROCESSEDPRODUCTS"
+  },
+  {
+   "name": "CommodityCode",
+   "type": "an8"
+  },
+  {
+   "name": "descriptionOfGoods",
+   "type": "an..512"
+  },
+  {
+   "maxOccurs": "999",
+   "name": "GOODSIDENTIFICATION"
+  },
+  {
+   "name": "GoodsIdentCode",
+   "type": "n1"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Description",
+   "type": "an..512"
+  },
+  {
+   "maxOccurs": "999",
+   "name": "ECONOMICCONDITIONS"
+  },
+  {
+   "name": "Code",
+   "type": "n..2"
+  },
+  {
+   "name": "Description",
+   "type": "an..512"
+  },
+  {
+   "minOccurs": "0",
+   "name": "PlannedActivities",
+   "type": "an..512"
+  },
+  {
+   "minOccurs": "0",
+   "name": "AddInfoText",
+   "type": "an..512"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CalculationOfDuty",
+   "type": "Flag"
+  }
+ ],
+ "auto-elements": [
+  {
+   "name": "AUTODETAIL",
+   "type": "AutoDetailType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "AutoName",
+   "type": "an..50"
+  },
+  {
+   "minOccurs": "0",
+   "name": "AutoBrand",
+   "type": "an..20"
+  },
+  {
+   "minOccurs": "0",
+   "name": "AutoMod",
+   "type": "an..20"
+  },
+  {
+   "minOccurs": "0",
+   "name": "AutoType",
+   "type": "an..10"
+  },
+  {
+   "minOccurs": "0",
+   "name": "AutoRegDate",
+   "type": "DateType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "AutoNumPas",
+   "type": "n..2"
+  },
+  {
+   "minOccurs": "0",
+   "name": "AutoLoadCap",
+   "type": "n..5"
+  },
+  {
+   "minOccurs": "0",
+   "name": "AutoCol",
+   "type": "an..30"
+  },
+  {
+   "minOccurs": "0",
+   "name": "AutoWorCap",
+   "type": "n..5"
+  },
+  {
+   "minOccurs": "0",
+   "name": "AutoPow",
+   "type": "n..5"
+  },
+  {
+   "minOccurs": "0",
+   "name": "AutoTypPow",
+   "type": "a5"
+  },
+  {
+   "minOccurs": "0",
+   "name": "AutoEngNum",
+   "type": "an..20"
+  },
+  {
+   "minOccurs": "0",
+   "name": "AutoChasNum",
+   "type": "an..30"
+  }
+ ],
+ "common-elements": [
+  {
+   "name": "DEFERREDPAYMENT",
+   "type": "DeferredPaymentType"
+  },
+  {
+   "name": "DeferredPaymentRefNum",
+   "type": "an..35"
+  },
+  {
+   "name": "BORTRANSMEANS",
+   "type": "BorTransMeansType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "NatOfMeansOfTransCrosBorder",
+   "type": "a2"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ModeOfTransAtBorder",
+   "type": "n1"
+  },
+  {
+   "name": "WAREHOUSE",
+   "type": "WarehouseType"
+  },
+  {
+   "name": "WarehouseID",
+   "type": "an..35"
+  },
+  {
+   "name": "WarehouseType",
+   "type": "a1"
+  },
+  {
+   "name": "UCR",
+   "type": "UCRType"
+  },
+  {
+   "name": "UCRRefNo",
+   "type": "an..35"
+  },
+  {
+   "name": "referenceNumber",
+   "type": "an..70"
+  },
+  {
+   "name": "type",
+   "type": "an4"
+  },
+  {
+   "minOccurs": "0",
+   "name": "issuingAuthorityName",
+   "type": "an..70"
+  },
+  {
+   "minOccurs": "0",
+   "name": "dateOfValidity",
+   "type": "DateType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "documentLineItemNumber",
+   "type": "n..5"
+  },
+  {
+   "minOccurs": "0",
+   "name": "attachmentUID",
+   "type": "an..254"
+  },
+  {
+   "name": "DECLARANT",
+   "type": "DeclarantType"
+  },
+  {
+   "name": "TIN",
+   "type": "EORIType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ContactPerson"
+  },
+  {
+   "name": "ContactPerson",
+   "type": "ContactPersonType"
+  },
+  {
+   "name": "name",
+   "type": "an..70"
+  },
+  {
+   "name": "phoneNumber",
+   "type": "an..35"
+  },
+  {
+   "name": "eMailAddress",
+   "type": "an..256"
+  },
+  {
+   "name": "PersonProvidingAGuarantee",
+   "type": "PersonProvidingAGuaranteeType"
+  },
+  {
+   "name": "TIN",
+   "type": "EORIType"
+  },
+  {
+   "name": "PersonPayingCustomsDuty",
+   "type": "PersonPayingCustomsDutyType"
+  },
+  {
+   "name": "TIN",
+   "type": "EORIType"
+  },
+  {
+   "name": "Authorisation",
+   "type": "AuthHolderType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "type",
+   "type": "an..4"
+  },
+  {
+   "name": "referenceNumber",
+   "type": "an..35"
+  },
+  {
+   "minOccurs": "0",
+   "name": "holderOfTheAuthorisation",
+   "type": "an..17"
+  },
+  {
+   "name": "ADDSUPPLYCHAINACTOR",
+   "type": "AddSupplyChainActorType"
+  },
+  {
+   "name": "ActorID",
+   "type": "an..17"
+  },
+  {
+   "name": "ActorRoleCode",
+   "type": "a..3"
+  },
+  {
+   "name": "SupportingDocument",
+   "type": "SupportingDocGoodType"
+  },
+  {
+   "name": "referenceNumber",
+   "type": "an..70"
+  },
+  {
+   "name": "type",
+   "type": "an4"
+  },
+  {
+   "minOccurs": "0",
+   "name": "issuingAuthorityName",
+   "type": "an..70"
+  },
+  {
+   "minOccurs": "0",
+   "name": "measurementUnitAndQualifier",
+   "type": "an..4"
+  },
+  {
+   "minOccurs": "0",
+   "name": "quantity",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "dateOfValidity",
+   "type": "DateType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "currency",
+   "type": "a3"
+  },
+  {
+   "minOccurs": "0",
+   "name": "documentLineItemNumber",
+   "type": "n..5"
+  },
+  {
+   "minOccurs": "0",
+   "name": "amount",
+   "type": "n..16.2"
+  },
+  {
+   "minOccurs": "0",
+   "name": "attachmentUID",
+   "type": "an..254"
+  },
+  {
+   "name": "TransportDocument",
+   "type": "TransportDocType"
+  },
+  {
+   "name": "type",
+   "type": "an4"
+  },
+  {
+   "name": "referenceNumber",
+   "type": "an..70"
+  },
+  {
+   "minOccurs": "0",
+   "name": "attachmentUID",
+   "type": "an..254"
+  },
+  {
+   "name": "AdditionalReference",
+   "type": "AdditionalRefType"
+  },
+  {
+   "name": "type",
+   "type": "an4"
+  },
+  {
+   "minOccurs": "0",
+   "name": "referenceNumber",
+   "type": "an..70"
+  },
+  {
+   "minOccurs": "0",
+   "name": "attachmentUID",
+   "type": "an..254"
+  },
+  {
+   "name": "AdditionalInformation",
+   "type": "AdditionalInfoType"
+  },
+  {
+   "name": "type",
+   "type": "an5"
+  },
+  {
+   "minOccurs": "0",
+   "name": "text",
+   "type": "an..512"
+  },
+  {
+   "name": "ARRIVALTRANSPORTMEANS",
+   "type": "ArrivalTransportMeans"
+  },
+  {
+   "name": "IdeOfMeaOfTraAtArrival",
+   "type": "an..35"
+  },
+  {
+   "name": "IdeOfMeaOfTraAtArrivalCode",
+   "type": "n2"
+  },
+  {
+   "name": "Procedure",
+   "type": "GovernmentProcedureType"
+  },
+  {
+   "name": "requestedProcedure",
+   "type": "an2"
+  },
+  {
+   "name": "previousProcedure",
+   "type": "an2"
+  },
+  {
+   "maxOccurs": "99",
+   "ref": "AdditionalProcedure"
+  },
+  {
+   "name": "AdditionalProcedure",
+   "type": "AddProcedureType"
+  },
+  {
+   "name": "additionalProcedure",
+   "type": "an3"
+  },
+  {
+   "name": "TRANSPORTEQUIPMENT",
+   "type": "TransportEquipmentType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ContainerType",
+   "type": "an1"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ContainerID",
+   "type": "an..17"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "name": "GoodsReference"
+  },
+  {
+   "name": "declarationGoodsItemNumber",
+   "type": "n..5"
+  },
+  {
+   "name": "referenceNumber",
+   "type": "an..70"
+  },
+  {
+   "name": "type",
+   "type": "an4"
+  },
+  {
+   "minOccurs": "0",
+   "name": "typeOfPackages",
+   "type": "an2"
+  },
+  {
+   "minOccurs": "0",
+   "name": "numberOfPackages",
+   "type": "n..8"
+  },
+  {
+   "name": "goodsItemIdentifier",
+   "type": "n..5"
+  },
+  {
+   "minOccurs": "0",
+   "name": "measurementUnitAndQualifier",
+   "type": "an..4"
+  },
+  {
+   "minOccurs": "0",
+   "name": "quantity",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "attachmentUID",
+   "type": "an..254"
+  },
+  {
+   "name": "referenceNumber",
+   "type": "an..70"
+  },
+  {
+   "name": "type",
+   "type": "an4"
+  },
+  {
+   "minOccurs": "0",
+   "name": "typeOfPackages",
+   "type": "an2"
+  },
+  {
+   "minOccurs": "0",
+   "name": "numberOfPackages",
+   "type": "n..8"
+  },
+  {
+   "minOccurs": "0",
+   "name": "goodsItemIdentifier",
+   "type": "n..5"
+  },
+  {
+   "minOccurs": "0",
+   "name": "measurementUnitAndQualifier",
+   "type": "an..4"
+  },
+  {
+   "minOccurs": "0",
+   "name": "quantity",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "attachmentUID",
+   "type": "an..254"
+  },
+  {
+   "name": "referenceNumber",
+   "type": "an..70"
+  },
+  {
+   "name": "type",
+   "type": "an4"
+  },
+  {
+   "minOccurs": "0",
+   "name": "attachmentUID",
+   "type": "an..254"
+  },
+  {
+   "name": "PACKAGING",
+   "type": "PackagingType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ShippingMarks",
+   "type": "an..512"
+  },
+  {
+   "minOccurs": "0",
+   "name": "NumberOfPackages",
+   "type": "n..8"
+  },
+  {
+   "name": "TypeOfPackages",
+   "type": "an..2"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ShippingMarks",
+   "type": "an..512"
+  },
+  {
+   "minOccurs": "0",
+   "name": "NumberOfPackages",
+   "type": "n..8"
+  },
+  {
+   "minOccurs": "0",
+   "name": "TypeOfPackages",
+   "type": "an..2"
+  },
+  {
+   "name": "VALUATIONADJUSTMENT",
+   "type": "ValuationAdjustmentType"
+  },
+  {
+   "name": "ValuationIndicator",
+   "type": "an4"
+  },
+  {
+   "name": "CLASSIFICATION",
+   "type": "ClassificationType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CUSCode",
+   "type": "an8"
+  },
+  {
+   "name": "CommodityCode",
+   "type": "an8"
+  },
+  {
+   "name": "taricCode",
+   "type": "an2"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "ADDTARICCODE"
+  },
+  {
+   "name": "TaricAddCode",
+   "type": "an4"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "ADDCOMMODITYCODE"
+  },
+  {
+   "name": "NationalCode",
+   "type": "an..4"
+  },
+  {
+   "name": "CommodityCode",
+   "type": "CommodityCodeType"
+  },
+  {
+   "name": "harmonizedSystemSubheadingCode",
+   "type": "an6"
+  },
+  {
+   "name": "combinedNomenclatureCode",
+   "type": "an2"
+  },
+  {
+   "name": "taricCode",
+   "type": "an2"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "ADDTARICCODE"
+  },
+  {
+   "name": "TaricAddCode",
+   "type": "an4"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "ADDCOMMODITYCODE"
+  },
+  {
+   "name": "NationalCode",
+   "type": "an..4"
+  },
+  {
+   "name": "harmonizedSystemSubheadingCode",
+   "type": "an6"
+  },
+  {
+   "name": "combinedNomenclatureCode",
+   "type": "an2"
+  },
+  {
+   "name": "taricCode",
+   "type": "an2"
+  },
+  {
+   "name": "DUTYTAXFEE",
+   "type": "DutyTaxFeeType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Preference",
+   "type": "n3"
+  },
+  {
+   "minOccurs": "0",
+   "name": "QuotaOrderNo",
+   "type": "an6"
+  },
+  {
+   "name": "GOODSMEASURE",
+   "type": "GoodsMeasureType"
+  },
+  {
+   "name": "GrossMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "NetMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "SupplementaryUnits",
+   "type": "n..16.6"
+  },
+  {
+   "name": "INVOICELINE",
+   "type": "InvoiceLineType"
+  },
+  {
+   "name": "ItemPrice",
+   "type": "n..16.2"
+  },
+  {
+   "name": "InvDest",
+   "type": "n1"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ItemPrice",
+   "type": "n..16.2"
+  },
+  {
+   "name": "InvDest",
+   "type": "n1"
+  },
+  {
+   "name": "DESTINATION",
+   "type": "DestinationType"
+  },
+  {
+   "name": "DestinationCountryCode",
+   "type": "a2"
+  },
+  {
+   "name": "DOMESTICDUTYTAXPARTY",
+   "type": "DomesticDutyTaxParty"
+  },
+  {
+   "name": "AddFiscalReferencesVAT",
+   "type": "an..17"
+  },
+  {
+   "name": "AddFiscalReferencesRoleCode",
+   "type": "an3"
+  },
+  {
+   "name": "EXPORTCOUNTRY",
+   "type": "ExportCountryType"
+  },
+  {
+   "name": "CountryOfDispatch",
+   "type": "a2"
+  },
+  {
+   "name": "ORIGIN",
+   "type": "OriginType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CountryOfOrigin",
+   "type": "a2"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CountryOfPrefOrigin",
+   "type": "an..4"
+  },
+  {
+   "name": "EXTRASUPPLEMENTARYCODES",
+   "type": "ExtraSupplementaryCodesType"
+  },
+  {
+   "name": "SupplementaryCodeType",
+   "type": "an..4"
+  },
+  {
+   "name": "SupplementaryQuantity",
+   "type": "n..16.6"
+  },
+  {
+   "name": "CUSTOMSVALUATION",
+   "type": "CustomsValuationType"
+  },
+  {
+   "name": "ValuationMethod",
+   "type": "n1"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "AdditionsAndDeductions"
+  },
+  {
+   "name": "AdditionsAndDeductions",
+   "type": "AdditionsAndDeductionsType"
+  },
+  {
+   "name": "code",
+   "type": "a2"
+  },
+  {
+   "name": "amount",
+   "type": "n..16.2"
+  },
+  {
+   "name": "DeliveryTerms",
+   "type": "DeliveryTermsType"
+  },
+  {
+   "name": "incotermCode",
+   "type": "a3"
+  },
+  {
+   "minOccurs": "0",
+   "name": "UNLOCODE",
+   "type": "an..17"
+  },
+  {
+   "minOccurs": "0",
+   "name": "country",
+   "type": "a2"
+  },
+  {
+   "minOccurs": "0",
+   "name": "location",
+   "type": "an..35"
+  },
+  {
+   "minOccurs": "0",
+   "name": "text",
+   "type": "an..512"
+  },
+  {
+   "name": "Guarantee",
+   "type": "GuaranteeType"
+  },
+  {
+   "name": "guaranteeType",
+   "type": "an1"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "GuaranteeReference"
+  },
+  {
+   "minOccurs": "0",
+   "name": "GRN",
+   "type": "an..24"
+  },
+  {
+   "minOccurs": "0",
+   "name": "accessCode",
+   "type": "an..4"
+  },
+  {
+   "minOccurs": "0",
+   "name": "currencyCode",
+   "type": "a3"
+  },
+  {
+   "minOccurs": "0",
+   "name": "amountToBeCovered",
+   "type": "n..16.2"
+  },
+  {
+   "minOccurs": "0",
+   "name": "otherGuaranteeReference",
+   "type": "an..35"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CustomsOfficeOfGuarantee"
+  },
+  {
+   "minOccurs": "0",
+   "name": "referenceNumber",
+   "type": "an8"
+  },
+  {
+   "name": "PlaceOfLoading",
+   "type": "PlaceOfLoadingType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "UNLOCODE",
+   "type": "an..17"
+  },
+  {
+   "minOccurs": "0",
+   "name": "country",
+   "type": "an2"
+  },
+  {
+   "minOccurs": "0",
+   "name": "location",
+   "type": "an..35"
+  },
+  {
+   "name": "PlaceOfUnloading",
+   "type": "PlaceOfUnLoadingType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "UNLOCODE",
+   "type": "an..17"
+  },
+  {
+   "minOccurs": "0",
+   "name": "country",
+   "type": "an2"
+  },
+  {
+   "minOccurs": "0",
+   "name": "location",
+   "type": "an..35"
+  },
+  {
+   "name": "Receptacle",
+   "type": "ReceptacleType"
+  },
+  {
+   "name": "receptacleID",
+   "type": "an..35"
+  }
+ ],
+ "complex_types": [
+  {
+   "name": "Sender",
+   "type": "an..35"
+  },
+  {
+   "name": "SenderCode",
+   "type": "an..35"
+  },
+  {
+   "name": "Recipient",
+   "type": "an..35"
+  },
+  {
+   "name": "RecipientCode",
+   "type": "an..35"
+  },
+  {
+   "name": "preparationDateAndTime",
+   "type": "DateTimeTType"
+  },
+  {
+   "name": "IntConRef",
+   "type": "an..14"
+  },
+  {
+   "minOccurs": "0",
+   "name": "TestIndicator",
+   "type": "n1"
+  },
+  {
+   "name": "MessageId",
+   "type": "an..14"
+  },
+  {
+   "name": "MessageType",
+   "type": "an..6"
+  },
+  {
+   "name": "Sender",
+   "type": "an..35"
+  },
+  {
+   "name": "SenderCode",
+   "type": "an..35"
+  },
+  {
+   "name": "Recipient",
+   "type": "an..35"
+  },
+  {
+   "name": "RecipientCode",
+   "type": "an..35"
+  },
+  {
+   "name": "DatePreparation",
+   "type": "LongDateType"
+  },
+  {
+   "name": "TimePreparation",
+   "type": "TimeType"
+  },
+  {
+   "name": "IntConRef",
+   "type": "an..14"
+  },
+  {
+   "minOccurs": "0",
+   "name": "TestIndicator",
+   "type": "n1"
+  },
+  {
+   "name": "MessageId",
+   "type": "an..14"
+  },
+  {
+   "name": "MessageType",
+   "type": "an..6"
+  },
+  {
+   "name": "City",
+   "type": "an..35"
+  },
+  {
+   "name": "Country",
+   "type": "a2"
+  },
+  {
+   "name": "StreetAndNumber",
+   "type": "an..70"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Postcode",
+   "type": "an..17"
+  },
+  {
+   "name": "latitude",
+   "type": "an..17"
+  },
+  {
+   "name": "longitude",
+   "type": "an..17"
+  },
+  {
+   "name": "City",
+   "type": "an..35"
+  },
+  {
+   "name": "Country",
+   "type": "a2"
+  },
+  {
+   "name": "StreetAndNumber",
+   "type": "an..70"
+  },
+  {
+   "name": "Postcode",
+   "type": "an..17"
+  },
+  {
+   "minOccurs": "0",
+   "name": "City",
+   "type": "an..35"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Country",
+   "type": "a2"
+  },
+  {
+   "minOccurs": "0",
+   "name": "StreetAndNumber",
+   "type": "an..70"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Postcode",
+   "type": "an..17"
+  },
+  {
+   "name": "postcode",
+   "type": "an..17"
+  },
+  {
+   "name": "houseNumber",
+   "type": "an..35"
+  },
+  {
+   "name": "country",
+   "type": "a2"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Name",
+   "type": "an..70"
+  },
+  {
+   "minOccurs": "0",
+   "name": "TIN",
+   "type": "EORIType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Name",
+   "type": "an..70"
+  },
+  {
+   "name": "TIN",
+   "type": "EORIType"
+  },
+  {
+   "name": "Name",
+   "type": "an..70"
+  },
+  {
+   "name": "TIN",
+   "type": "EORIType"
+  },
+  {
+   "name": "Name",
+   "type": "an..70"
+  },
+  {
+   "name": "TIN",
+   "type": "EORIType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Bulstat",
+   "type": "an..14"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Egn",
+   "type": "an10"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Name",
+   "type": "an..70"
+  },
+  {
+   "minOccurs": "0",
+   "name": "TIN",
+   "type": "EORIType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Bulstat",
+   "type": "an..14"
+  },
+  {
+   "minOccurs": "0",
+   "name": "Egn",
+   "type": "an5..15"
+  },
+  {
+   "minOccurs": "0",
+   "name": "VAT",
+   "type": "vatNumber"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ADDRESS",
+   "type": "AddressType"
+  },
+  {
+   "name": "ADDRESS",
+   "type": "AddressType"
+  },
+  {
+   "name": "TIN",
+   "type": "EORIType"
+  },
+  {
+   "name": "TIN",
+   "type": "EORIType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ContactPerson"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ADDRESS",
+   "type": "AddressType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ADDRESS",
+   "type": "AddressType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ContactPerson",
+   "type": "ContactPersonType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ADDRESS",
+   "type": "AddressType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ADDRESS",
+   "type": "AddressType"
+  },
+  {
+   "name": "StatusCode",
+   "type": "n1"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ADDRESS",
+   "type": "AddressType"
+  },
+  {
+   "name": "StatusCode",
+   "type": "n1"
+  },
+  {
+   "name": "ADDRESS",
+   "type": "AddressType"
+  },
+  {
+   "name": "TIN",
+   "type": "EORIType"
+  },
+  {
+   "name": "StatusCode",
+   "type": "n1"
+  },
+  {
+   "name": "TIN",
+   "type": "EORIType"
+  },
+  {
+   "name": "StatusCode",
+   "type": "n1"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ContactPerson"
+  },
+  {
+   "name": "StatusCode",
+   "type": "n1"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ADDRESS",
+   "type": "AddressType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ADDRESS",
+   "type": "AddressType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ContactPerson"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ADDRESS",
+   "type": "AddressType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ContactPerson"
+  },
+  {
+   "name": "typeOfLocation",
+   "type": "a1"
+  },
+  {
+   "name": "qualifierOfIdentification",
+   "type": "a1"
+  },
+  {
+   "minOccurs": "0",
+   "name": "UNLOCODE",
+   "type": "an..17"
+  },
+  {
+   "minOccurs": "0",
+   "name": "customsOffice",
+   "type": "an8"
+  },
+  {
+   "minOccurs": "0",
+   "name": "identificationNumber",
+   "type": "an..17"
+  },
+  {
+   "minOccurs": "0",
+   "name": "authorisationNumber",
+   "type": "an..35"
+  },
+  {
+   "minOccurs": "0",
+   "name": "additionalIdentifier",
+   "type": "an..4"
+  },
+  {
+   "minOccurs": "0",
+   "name": "GNSS",
+   "type": "GoodsLocationGNSSType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ADDRESS",
+   "type": "GoodsLocationAddressType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "PostcodeAddress",
+   "type": "GoodsLocationPostcodeAddressType"
+  },
+  {
+   "name": "typeOfLocation",
+   "type": "a1"
+  },
+  {
+   "minOccurs": "0",
+   "name": "qualifierOfIdentification",
+   "type": "a1"
+  },
+  {
+   "minOccurs": "0",
+   "name": "UNLOCODE",
+   "type": "an..17"
+  },
+  {
+   "minOccurs": "0",
+   "name": "customsOffice",
+   "type": "an8"
+  },
+  {
+   "minOccurs": "0",
+   "name": "identificationNumber",
+   "type": "an..17"
+  },
+  {
+   "minOccurs": "0",
+   "name": "authorisationNumber",
+   "type": "an..35"
+  },
+  {
+   "minOccurs": "0",
+   "name": "additionalIdentifier",
+   "type": "an..4"
+  },
+  {
+   "minOccurs": "0",
+   "name": "GNSS",
+   "type": "GoodsLocationGNSSType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ADDRESS",
+   "type": "GoodsLocationAddressOptionalType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "PostcodeAddress",
+   "type": "GoodsLocationPostcodeAddressType"
+  },
+  {
+   "name": "CustOfficeCode",
+   "type": "an8"
+  },
+  {
+   "name": "TIN",
+   "type": "EORIType"
+  }
+ ],
+ "control-results": [
+  {
+   "maxOccurs": "1",
+   "minOccurs": "1",
+   "name": "code",
+   "type": "an2"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "1",
+   "name": "date",
+   "type": "DateType"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "0",
+   "name": "remarks",
+   "type": "an..512"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "1",
+   "name": "pendingSamplingResults",
+   "type": "n1"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "1",
+   "name": "code",
+   "type": "an2"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "1",
+   "name": "date",
+   "type": "DateType"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "0",
+   "name": "remarks",
+   "type": "an..512"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "0",
+   "name": "declarationGoodsItemNumber",
+   "type": "n..5"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "1",
+   "name": "controlResultCode",
+   "type": "an2"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "ResultsOfControl",
+   "type": "ControlResultType03"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "0",
+   "name": "declarationGoodsItemNumber",
+   "type": "n..5"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "1",
+   "name": "controlResultCode",
+   "type": "an2"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "ResultsOfControl",
+   "type": "ResultsOfControlType02"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "1",
+   "name": "riskAreaCode",
+   "type": "an..7"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "1",
+   "name": "controlType",
+   "type": "an..3"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "1",
+   "name": "controlDate",
+   "type": "DateType"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "0",
+   "name": "remarks",
+   "type": "an..512"
+  },
+  {
+   "maxOccurs": "9",
+   "minOccurs": "0",
+   "name": "ControlDetails",
+   "type": "ControlDetailsType"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "1",
+   "name": "controlType",
+   "type": "an..3"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "1",
+   "name": "controlDate",
+   "type": "DateType"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "0",
+   "name": "remarks",
+   "type": "an..512"
+  },
+  {
+   "maxOccurs": "9",
+   "minOccurs": "0",
+   "name": "ControlDetails",
+   "type": "ControlDetailsType"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "1",
+   "name": "typeOfDiscrepancies",
+   "type": "an..2"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "1",
+   "name": "attributePointer",
+   "type": "an..512"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "0",
+   "name": "correctedValue",
+   "type": "an..512"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "0",
+   "name": "remarks",
+   "type": "an..512"
+  }
+ ],
+ "cusdec": [
+  {
+   "minOccurs": "0",
+   "name": "REPRESENTATIVE",
+   "type": "TraderWithStatusAndContactPerson"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "Authorisation"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "BORTRANSMEANS"
+  },
+  {
+   "ref": "DECLARANT"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "PersonProvidingAGuarantee"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "PersonPayingCustomsDuty"
+  },
+  {
+   "minOccurs": "0",
+   "name": "EXPORTER",
+   "type": "TraderWithOptionalAddressType"
+  },
+  {
+   "name": "GOODSSHIPMENT"
+  },
+  {
+   "minOccurs": "0",
+   "name": "NatureOfTransaction",
+   "type": "n..2"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "ADDSUPPLYCHAINACTOR"
+  },
+  {
+   "minOccurs": "0",
+   "name": "BUYER",
+   "type": "TraderWithOptionalAddressType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CONSIGNMENT"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ContainerInd",
+   "type": "n1"
+  },
+  {
+   "minOccurs": "0",
+   "name": "InlandModeOfTransport",
+   "type": "n1"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ARRIVALTRANSPORTMEANS"
+  },
+  {
+   "minOccurs": "0",
+   "name": "LocationOfGoods",
+   "type": "GoodsLocationType"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "ref": "TRANSPORTEQUIPMENT"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "TransportDocument"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "DESTINATION"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "DOMESTICDUTYTAXPARTY"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "EXPORTCOUNTRY"
+  },
+  {
+   "maxOccurs": "9999",
+   "name": "GOODITEM"
+  },
+  {
+   "name": "GoodsItemNo",
+   "type": "n..5"
+  },
+  {
+   "minOccurs": "0",
+   "name": "StatisticalValue",
+   "type": "n..16.2"
+  },
+  {
+   "minOccurs": "0",
+   "name": "StatisticalValuePrev",
+   "type": "n..16.2"
+  },
+  {
+   "minOccurs": "0",
+   "name": "NatureOfTransaction",
+   "type": "n..2"
+  },
+  {
+   "minOccurs": "0",
+   "name": "AUDate",
+   "type": "DateType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ReExportDate",
+   "type": "DateType"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "ADDSUPPLYCHAINACTOR"
+  },
+  {
+   "minOccurs": "0",
+   "name": "BUYER",
+   "type": "TraderWithOptionalAddressType"
+  },
+  {
+   "name": "Commodity"
+  },
+  {
+   "name": "descriptionOfGoods",
+   "type": "an..512"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CUSCode",
+   "type": "an9"
+  },
+  {
+   "ref": "CommodityCode"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "DUTYTAXFEE"
+  },
+  {
+   "ref": "GOODSMEASURE"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "INVOICELINE"
+  },
+  {
+   "minOccurs": "0",
+   "name": "EXPORTER",
+   "type": "TraderWithOptionalAddressType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "CUSTOMSVALUATION"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "DESTINATION"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "DOMESTICDUTYTAXPARTY"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "EXPORTCOUNTRY"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "Authorisation"
+  },
+  {
+   "ref": "Procedure"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ORIGIN"
+  },
+  {
+   "maxOccurs": "99",
+   "ref": "PACKAGING"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "PreviousDocument",
+   "type": "PrevDocumentExtType"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "SupportingDocument"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "TransportDocument"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "AdditionalReference"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "AdditionalInformation"
+  },
+  {
+   "minOccurs": "0",
+   "name": "SELLER",
+   "type": "TraderWithOptionalAddressType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "UCR"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "VALUATIONADJUSTMENT"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "EXTRASUPPLEMENTARYCODES"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "AUTODETAIL"
+  },
+  {
+   "name": "IMPORTER",
+   "type": "TraderWithOptionalAddressType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "SELLER",
+   "type": "TraderWithOptionalAddressType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "DeliveryTerms"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "UCR"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "WAREHOUSE"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "PreviousDocument",
+   "type": "PrevDocumentType"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "SupportingDocument",
+   "type": "SupportingDocEadType"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "AdditionalReference",
+   "type": "AdditionalRefType"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "AdditionalInformation",
+   "type": "AdditionalInfoType"
+  },
+  {
+   "maxOccurs": "9",
+   "minOccurs": "0",
+   "ref": "Guarantee"
+  },
+  {
+   "name": "LODGINGOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "PRESENTATIONOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "SUPERVISINGOFFICE",
+   "type": "CustOfficeType"
+  }
+ ],
+ "cusdec-d": [
+  {
+   "minOccurs": "0",
+   "name": "REPRESENTATIVE",
+   "type": "TraderWithStatusAndContactPerson"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "Authorisation"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "BORTRANSMEANS"
+  },
+  {
+   "ref": "DECLARANT"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "PersonProvidingAGuarantee"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "PersonPayingCustomsDuty"
+  },
+  {
+   "minOccurs": "0",
+   "name": "EXPORTER",
+   "type": "TraderWithOptionalAddressType"
+  },
+  {
+   "name": "GOODSSHIPMENT"
+  },
+  {
+   "minOccurs": "0",
+   "name": "NatureOfTransaction",
+   "type": "n..2"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "ADDSUPPLYCHAINACTOR"
+  },
+  {
+   "minOccurs": "0",
+   "name": "BUYER",
+   "type": "TraderWithOptionalAddressType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CONSIGNMENT"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ContainerInd",
+   "type": "n1"
+  },
+  {
+   "minOccurs": "0",
+   "name": "InlandModeOfTransport",
+   "type": "n1"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ARRIVALTRANSPORTMEANS"
+  },
+  {
+   "minOccurs": "0",
+   "name": "LocationOfGoods",
+   "type": "GoodsLocationType"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "ref": "TRANSPORTEQUIPMENT"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "TransportDocument"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "DESTINATION"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "DOMESTICDUTYTAXPARTY"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "EXPORTCOUNTRY"
+  },
+  {
+   "maxOccurs": "9999",
+   "name": "GOODITEM"
+  },
+  {
+   "name": "GoodsItemNo",
+   "type": "n..5"
+  },
+  {
+   "minOccurs": "0",
+   "name": "StatisticalValue",
+   "type": "n..16.2"
+  },
+  {
+   "minOccurs": "0",
+   "name": "StatisticalValuePrev",
+   "type": "n..16.2"
+  },
+  {
+   "minOccurs": "0",
+   "name": "NatureOfTransaction",
+   "type": "n..2"
+  },
+  {
+   "minOccurs": "0",
+   "name": "AUDate",
+   "type": "DateType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ReExportDate",
+   "type": "DateType"
+  },
+  {
+   "name": "AcceptanceDate",
+   "type": "DateType"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "ADDSUPPLYCHAINACTOR"
+  },
+  {
+   "minOccurs": "0",
+   "name": "BUYER",
+   "type": "TraderWithOptionalAddressType"
+  },
+  {
+   "name": "Commodity"
+  },
+  {
+   "name": "descriptionOfGoods",
+   "type": "an..512"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CUSCode",
+   "type": "an9"
+  },
+  {
+   "ref": "CommodityCode"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "DUTYTAXFEE"
+  },
+  {
+   "ref": "GOODSMEASURE"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "INVOICELINE"
+  },
+  {
+   "minOccurs": "0",
+   "name": "EXPORTER",
+   "type": "TraderWithOptionalAddressType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "CUSTOMSVALUATION"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "DESTINATION"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "DOMESTICDUTYTAXPARTY"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "EXPORTCOUNTRY"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "Authorisation"
+  },
+  {
+   "ref": "Procedure"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ORIGIN"
+  },
+  {
+   "maxOccurs": "99",
+   "ref": "PACKAGING"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "PreviousDocument",
+   "type": "PrevDocumentExtType"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "SupportingDocument"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "TransportDocument"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "AdditionalReference"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "AdditionalInformation"
+  },
+  {
+   "minOccurs": "0",
+   "name": "SELLER",
+   "type": "TraderWithOptionalAddressType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "UCR"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "VALUATIONADJUSTMENT"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "EXTRASUPPLEMENTARYCODES"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "AUTODETAIL"
+  },
+  {
+   "name": "IMPORTER",
+   "type": "TraderWithOptionalAddressType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "SELLER",
+   "type": "TraderWithOptionalAddressType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "DeliveryTerms"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "UCR"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "WAREHOUSE"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "PreviousDocument",
+   "type": "PrevDocumentType"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "SupportingDocument",
+   "type": "SupportingDocEadType"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "AdditionalReference",
+   "type": "AdditionalRefType"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "AdditionalInformation",
+   "type": "AdditionalInfoType"
+  },
+  {
+   "maxOccurs": "9",
+   "minOccurs": "0",
+   "ref": "Guarantee"
+  },
+  {
+   "name": "LODGINGOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "PRESENTATIONOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "SUPERVISINGOFFICE",
+   "type": "CustOfficeType"
+  }
+ ],
+ "cusdec-r": [
+  {
+   "minOccurs": "0",
+   "name": "REPRESENTATIVE",
+   "type": "TraderWithStatusAndContactPerson"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "Authorisation"
+  },
+  {
+   "name": "DECLARANT",
+   "type": "TraderWithOptionalAddressAndContactPerson"
+  },
+  {
+   "minOccurs": "0",
+   "name": "EXPORTER",
+   "type": "TraderWithOptionalAddressType"
+  },
+  {
+   "name": "GOODSSHIPMENT"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "PreviousDocument",
+   "type": "PrevDocumentType"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "SupportingDocument",
+   "type": "SupportingDocEadType"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "TransportDocument"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "AdditionalReference"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "AdditionalInformation"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "ADDSUPPLYCHAINACTOR"
+  },
+  {
+   "name": "CUSTOMSVALUATION"
+  },
+  {
+   "name": "PostalCharges",
+   "type": "n..16.2"
+  },
+  {
+   "name": "PostalChargesCurrencyCode",
+   "type": "a3"
+  },
+  {
+   "maxOccurs": "9999",
+   "name": "GOODITEM"
+  },
+  {
+   "name": "PostalValue",
+   "type": "n..16.2"
+  },
+  {
+   "name": "PostalValueCurrencyCode",
+   "type": "a3"
+  },
+  {
+   "name": "GoodsItemNo",
+   "type": "n..5"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "PreviousDocument",
+   "type": "PrevDocumentExtType"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "SupportingDocument"
+  },
+  {
+   "name": "referenceNumber",
+   "type": "an..70"
+  },
+  {
+   "name": "type",
+   "type": "an4"
+  },
+  {
+   "minOccurs": "0",
+   "name": "measurementUnitAndQualifier",
+   "type": "an..4"
+  },
+  {
+   "minOccurs": "0",
+   "name": "quantity",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "dateOfValidity",
+   "type": "DateType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "currency",
+   "type": "a3"
+  },
+  {
+   "minOccurs": "0",
+   "name": "documentLineItemNumber",
+   "type": "n..5"
+  },
+  {
+   "minOccurs": "0",
+   "name": "amount",
+   "type": "n..16.2"
+  },
+  {
+   "minOccurs": "0",
+   "name": "attachmentUID",
+   "type": "an..254"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "TransportDocument"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "AdditionalReference"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "AdditionalInformation"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "ADDSUPPLYCHAINACTOR"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "Authorisation"
+  },
+  {
+   "name": "Commodity"
+  },
+  {
+   "name": "descriptionOfGoods",
+   "type": "an..512"
+  },
+  {
+   "ref": "CommodityCode"
+  },
+  {
+   "name": "DUTYTAXFEE"
+  },
+  {
+   "name": "Preference",
+   "type": "n3"
+  },
+  {
+   "name": "GOODSMEASURE"
+  },
+  {
+   "name": "NetMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "SupplementaryUnits",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "INVOICELINE"
+  },
+  {
+   "name": "InvDest",
+   "type": "n1"
+  },
+  {
+   "minOccurs": "0",
+   "name": "EXPORTER",
+   "type": "TraderWithOptionalAddressType"
+  },
+  {
+   "ref": "Procedure"
+  },
+  {
+   "name": "ORIGIN"
+  },
+  {
+   "name": "CountryOfOrigin",
+   "type": "a2"
+  },
+  {
+   "maxOccurs": "99",
+   "name": "PACKAGING"
+  },
+  {
+   "name": "NumberOfPackages",
+   "type": "n..8"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "UCR"
+  },
+  {
+   "name": "IMPORTER",
+   "type": "TraderWithOptionalAddressType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "UCR"
+  },
+  {
+   "name": "LODGINGOFFICE",
+   "type": "CustOfficeType"
+  }
+ ],
+ "cusdec-w": [
+  {
+   "minOccurs": "0",
+   "name": "REPRESENTATIVE",
+   "type": "TraderWithStatusAndContactPerson"
+  },
+  {
+   "ref": "DECLARANT"
+  },
+  {
+   "name": "CONSIGNMENT"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "ref": "Receptacle"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "PlaceOfLoading"
+  },
+  {
+   "ref": "PlaceOfUnloading"
+  },
+  {
+   "name": "LODGINGOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "SUPERVISINGOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "REPRESENTATIVE",
+   "type": "TraderWithStatusAndContactPerson"
+  },
+  {
+   "ref": "DECLARANT"
+  },
+  {
+   "name": "CONSIGNMENT"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "ref": "Receptacle"
+  },
+  {
+   "ref": "PlaceOfUnloading"
+  },
+  {
+   "name": "LODGINGOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "SUPERVISINGOFFICE",
+   "type": "CustOfficeType"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "ADDSUPPLYCHAINACTOR"
+  },
+  {
+   "name": "ARRIVALTRANSPORTMEANS"
+  },
+  {
+   "name": "IdeOfMeaOfTraAtArrivalCode",
+   "type": "n2"
+  },
+  {
+   "name": "IdeOfMeaOfTraAtArrival",
+   "type": "an..35"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "UCR"
+  },
+  {
+   "name": "GOODSMEASURE"
+  },
+  {
+   "name": "TotalGrossMassKg",
+   "type": "n..16.6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CONSIGNOR",
+   "type": "TraderWithOptionalAddressAndContactPersonType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CONSIGNEE",
+   "type": "TraderWithOptionalAddressAndContactPersonType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "NOTIFYPARTY",
+   "type": "TraderWithOptionalAddressAndContactPersonType"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "name": "PreviousDocument",
+   "type": "PrevDocumentWExtType"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "SupportingDocument",
+   "type": "SupportingDocumentType"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "TransportDocument"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "AdditionalReference"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "AdditionalInformation"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "WAREHOUSE"
+  },
+  {
+   "minOccurs": "0",
+   "name": "LocationOfGoods",
+   "type": "GoodsLocationType"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "name": "TRANSPORTEQUIPMENT",
+   "type": "TransportEquipmentTypeW"
+  },
+  {
+   "minOccurs": "0",
+   "name": "SEALNUMBER",
+   "type": "SealNumberType"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "1",
+   "name": "GOODITEM"
+  },
+  {
+   "name": "GoodsItemNo",
+   "type": "n..5"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "ref": "Receptacle"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CONSIGNOR",
+   "type": "TraderWithOptionalAddressAndContactPersonType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "CONSIGNEE",
+   "type": "TraderWithOptionalAddressAndContactPersonType"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "PreviousDocument",
+   "type": "PrevDocumentWExtType"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "name": "SupportingDocument",
+   "type": "SupportingDocumentType"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "TransportDocument"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "AdditionalReference"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "AdditionalInformation"
+  },
+  {
+   "maxOccurs": "99",
+   "minOccurs": "0",
+   "ref": "ADDSUPPLYCHAINACTOR"
+  },
+  {
+   "maxOccurs": "99",
+   "ref": "PACKAGING"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "0",
+   "name": "TRANSPORTEQUIPMENT",
+   "type": "TransportEquipmentTypeW"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "0",
+   "ref": "UCR"
+  },
+  {
+   "ref": "Commodity"
+  },
+  {
+   "minOccurs": "0",
+   "name": "SEALNUMBER",
+   "type": "SealNumberType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "attachmentUID",
+   "type": "an..254"
+  },
+  {
+   "name": "referenceNumber",
+   "type": "an..70"
+  },
+  {
+   "name": "type",
+   "type": "an..4"
+  },
+  {
+   "minOccurs": "0",
+   "name": "goodsItemIdentifier",
+   "type": "n..5"
+  },
+  {
+   "name": "referenceNumber",
+   "type": "an..70"
+  },
+  {
+   "name": "type",
+   "type": "an..4"
+  },
+  {
+   "minOccurs": "0",
+   "name": "attachmentUID",
+   "type": "an..254"
+  },
+  {
+   "minOccurs": "0",
+   "name": "ContainerType",
+   "type": "an1"
+  },
+  {
+   "name": "ContainerID",
+   "type": "an..17"
+  },
+  {
+   "name": "containerPackedStatus",
+   "type": "an1"
+  },
+  {
+   "name": "NumberOfSeals",
+   "type": "n..4"
+  },
+  {
+   "maxOccurs": "9999",
+   "minOccurs": "1",
+   "name": "SEALS"
+  },
+  {
+   "name": "SealID",
+   "type": "an..20"
+  },
+  {
+   "name": "Commodity",
+   "type": "CommodityType"
+  },
+  {
+   "name": "descriptionOfGoods",
+   "type": "an..512"
+  },
+  {
+   "maxOccurs": "1",
+   "minOccurs": "0",
+   "name": "CUSCode",
+   "type": "an9"
+  },
+  {
+   "name": "CommodityCode"
+  },
+  {
+   "name": "harmonizedSystemSubheadingCode",
+   "type": "an6"
+  },
+  {
+   "minOccurs": "0",
+   "name": "combinedNomenclatureCode",
+   "type": "an2"
+  },
+  {
+   "name": "GOODSMEASURE"
+  },
+  {
+   "name": "GrossMassKg",
+   "type": "n..16.6"
+  }
+ ],
+ "types": [],
+ "xmldsig-core-schema": [
+  {
+   "name": "Signature",
+   "type": "ds:SignatureType"
+  },
+  {
+   "ref": "ds:SignedInfo"
+  },
+  {
+   "ref": "ds:SignatureValue"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:KeyInfo"
+  },
+  {
+   "maxOccurs": "unbounded",
+   "minOccurs": "0",
+   "ref": "ds:Object"
+  },
+  {
+   "name": "SignatureValue",
+   "type": "ds:SignatureValueType"
+  },
+  {
+   "name": "SignedInfo",
+   "type": "ds:SignedInfoType"
+  },
+  {
+   "ref": "ds:CanonicalizationMethod"
+  },
+  {
+   "ref": "ds:SignatureMethod"
+  },
+  {
+   "maxOccurs": "unbounded",
+   "ref": "ds:Reference"
+  },
+  {
+   "name": "CanonicalizationMethod",
+   "type": "ds:CanonicalizationMethodType"
+  },
+  {
+   "name": "SignatureMethod",
+   "type": "ds:SignatureMethodType"
+  },
+  {
+   "minOccurs": "0",
+   "name": "HMACOutputLength",
+   "type": "ds:HMACOutputLengthType"
+  },
+  {
+   "name": "Reference",
+   "type": "ds:ReferenceType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Transforms"
+  },
+  {
+   "ref": "ds:DigestMethod"
+  },
+  {
+   "ref": "ds:DigestValue"
+  },
+  {
+   "name": "Transforms",
+   "type": "ds:TransformsType"
+  },
+  {
+   "maxOccurs": "unbounded",
+   "ref": "ds:Transform"
+  },
+  {
+   "name": "Transform",
+   "type": "ds:TransformType"
+  },
+  {
+   "name": "XPath",
+   "type": "string"
+  },
+  {
+   "name": "DigestMethod",
+   "type": "ds:DigestMethodType"
+  },
+  {
+   "name": "DigestValue",
+   "type": "ds:DigestValueType"
+  },
+  {
+   "name": "KeyInfo",
+   "type": "ds:KeyInfoType"
+  },
+  {
+   "ref": "ds:KeyName"
+  },
+  {
+   "ref": "ds:KeyValue"
+  },
+  {
+   "ref": "ds:RetrievalMethod"
+  },
+  {
+   "ref": "ds:X509Data"
+  },
+  {
+   "ref": "ds:PGPData"
+  },
+  {
+   "ref": "ds:SPKIData"
+  },
+  {
+   "ref": "ds:MgmtData"
+  },
+  {
+   "name": "KeyName",
+   "type": "string"
+  },
+  {
+   "name": "MgmtData",
+   "type": "string"
+  },
+  {
+   "name": "KeyValue",
+   "type": "ds:KeyValueType"
+  },
+  {
+   "ref": "ds:DSAKeyValue"
+  },
+  {
+   "ref": "ds:RSAKeyValue"
+  },
+  {
+   "name": "RetrievalMethod",
+   "type": "ds:RetrievalMethodType"
+  },
+  {
+   "minOccurs": "0",
+   "ref": "ds:Transforms"
+  },
+  {
+   "name": "X509Data",
+   "type": "ds:X509DataType"
+  },
+  {
+   "name": "X509IssuerSerial",
+   "type": "ds:X509IssuerSerialType"
+  },
+  {
+   "name": "X509SKI",
+   "type": "base64Binary"
+  },
+  {
+   "name": "X509SubjectName",
+   "type": "string"
+  },
+  {
+   "name": "X509Certificate",
+   "type": "base64Binary"
+  },
+  {
+   "name": "X509CRL",
+   "type": "base64Binary"
+  },
+  {
+   "name": "X509IssuerName",
+   "type": "string"
+  },
+  {
+   "name": "X509SerialNumber",
+   "type": "integer"
+  },
+  {
+   "name": "PGPData",
+   "type": "ds:PGPDataType"
+  },
+  {
+   "name": "PGPKeyID",
+   "type": "base64Binary"
+  },
+  {
+   "minOccurs": "0",
+   "name": "PGPKeyPacket",
+   "type": "base64Binary"
+  },
+  {
+   "name": "PGPKeyPacket",
+   "type": "base64Binary"
+  },
+  {
+   "name": "SPKIData",
+   "type": "ds:SPKIDataType"
+  },
+  {
+   "name": "SPKISexp",
+   "type": "base64Binary"
+  },
+  {
+   "name": "Object",
+   "type": "ds:ObjectType"
+  },
+  {
+   "name": "Manifest",
+   "type": "ds:ManifestType"
+  },
+  {
+   "maxOccurs": "unbounded",
+   "ref": "ds:Reference"
+  },
+  {
+   "name": "SignatureProperties",
+   "type": "ds:SignaturePropertiesType"
+  },
+  {
+   "maxOccurs": "unbounded",
+   "ref": "ds:SignatureProperty"
+  },
+  {
+   "name": "SignatureProperty",
+   "type": "ds:SignaturePropertyType"
+  },
+  {
+   "name": "DSAKeyValue",
+   "type": "ds:DSAKeyValueType"
+  },
+  {
+   "name": "P",
+   "type": "ds:CryptoBinary"
+  },
+  {
+   "name": "Q",
+   "type": "ds:CryptoBinary"
+  },
+  {
+   "minOccurs": "0",
+   "name": "G",
+   "type": "ds:CryptoBinary"
+  },
+  {
+   "name": "Y",
+   "type": "ds:CryptoBinary"
+  },
+  {
+   "minOccurs": "0",
+   "name": "J",
+   "type": "ds:CryptoBinary"
+  },
+  {
+   "name": "Seed",
+   "type": "ds:CryptoBinary"
+  },
+  {
+   "name": "PgenCounter",
+   "type": "ds:CryptoBinary"
+  },
+  {
+   "name": "RSAKeyValue",
+   "type": "ds:RSAKeyValueType"
+  },
+  {
+   "name": "Modulus",
+   "type": "ds:CryptoBinary"
+  },
+  {
+   "name": "Exponent",
+   "type": "ds:CryptoBinary"
+  }
+ ]
+}

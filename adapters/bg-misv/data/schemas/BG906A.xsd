@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+    <xs:include schemaLocation="types.xsd" />
+    <xs:include schemaLocation="complex_types.xsd" />
+    <xs:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd" />
+    <xs:element name="BG906A">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:group ref="MESSAGE_BG" />
+                
+                <xs:element name="DECHEA" minOccurs="0">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="Lrn" type="an..22" minOccurs="0"/>
+                            <xs:element name="Mrn" type="an..22" minOccurs="0"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+
+                <xs:element name="FUNCTIONALERROR" minOccurs="1" maxOccurs="999">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="ErrorType" type="n2"/>
+                            <xs:element name="ErrorPointer" type="an..210"/>
+                            <xs:element name="ErrorReason" type="an..35" minOccurs="0"/>
+                            <xs:element name="ErrorDescription" type="an..512" minOccurs="0"/>
+                            <xs:element name="OrigAttrValue" type="an..140" minOccurs="0"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+
+                <xs:element ref="ds:Signature" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

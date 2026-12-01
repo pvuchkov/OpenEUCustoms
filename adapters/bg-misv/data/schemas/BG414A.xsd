@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"  xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+    <xs:include schemaLocation="types.xsd" />
+    <xs:include schemaLocation="complex_types.xsd" />
+    <xs:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd" />
+    
+    <xs:element name="BG414A">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:group ref="MESSAGE_BG" />
+
+                <xs:element name="HEADER">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="DateOfCancellationRequest" type="DateType">
+                                <xs:annotation>
+                                    <xs:documentation>Дата на заявление за анулиране</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="InvalidationReason" type="an..512">
+                                <xs:annotation>
+                                    <xs:documentation>Причина за анулиране</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="Mrn" type="an..22">
+                                <xs:annotation>
+                                    <xs:documentation>МРН номер на декларацията</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+
+                <xs:element name="DECLARANT" type="TraderTinWithContactPerson" />
+
+                <xs:element name="REPRESENTATIVE" type="TraderWithStatusAndContactPerson" minOccurs="0"/>
+
+                <xs:element name="LODGINGOFFICE" type="CustOfficeType"/>
+
+                <xs:element ref="ds:Signature" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

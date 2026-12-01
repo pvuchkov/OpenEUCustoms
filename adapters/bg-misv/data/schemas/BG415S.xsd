@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ds="http://www.w3.org/2000/09/xmldsig#"
+           xmlns:xsl="http://www.w3.org/2001/XMLSchema">
+    <xs:include schemaLocation="common-elements.xsd" />
+    <xs:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd" />
+    <xs:element name="BG415S">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:group ref="MESSAGE_BG" />
+
+                <xs:element name="DECHEA">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="DeclarationCode" type="an..3">
+                                <xs:annotation>
+                                    <xs:documentation>Код на декларацията, съгласно UCC Annex B - I2.</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="Lrn" type="an..22">
+                                <xs:annotation>
+                                    <xs:documentation>Уникален номер за всяка подавана декларация. Попълва се от търговеца съгласно дефинираната структура в техническата спецификация за търговците</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="TotalGrossMassKg" type="n..16.6">
+                                <xs:annotation>
+                                    <xs:documentation>Брутната маса е теглото на стоките, включително опаковката, но без оборудването на превозвача за декларацията. Когато брутна маса, по-голяма от 1 kg, включва част от единица (kg), тя може да бъде закръглена по следния начин: — от 0,001 до 0,499: закръглява се надолу до най-близкия kg, — от 0,5 до 0,999: закръглява се нагоре до най-близкия kg. Брутна маса, по-малка от 1 kg, се вписва като „0“, последвана от десетична запетая и до 6 знака след нея, като се отстраняват всички „0“ в края на количеството (напр. опаковка от 123 грама се вписва като 0,123, опаковка от 3 грама и 40 милиграма — като 0,00304, опаковка от 654 милиграма — като 0,000654). Вписва се брутната маса, изразена в килограми, на стоките, описани в съответната стокова позиция. Когато теглото на палетите е включено в транспортните документи, то също се включва при изчисляването на брутната маса, с изключение на следните случаи: а) палетата заема отделна стокова позиция в митническата декларация; б) ставката на митото за въпросната стокова позиция се основава на брутното тегло и/или тарифната квота за въпросната стокова позиция се управлява в мерна единица „брутно тегло“.</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+
+                <xs:element name="REPRESENTATIVE" minOccurs="0" type="TraderWithStatus" />
+
+                <xs:element ref="Authorisation" minOccurs="0" maxOccurs="99" />
+
+                <xs:element name="DECLARANT" type="TINType"/>
+
+                <xs:element name="GOODSSHIPMENT">
+                    <xs:complexType>
+                        <xs:sequence>
+
+                            <xs:element name="CONSIGNMENT" minOccurs="0">
+                                <xs:complexType>
+                                    <xs:sequence>
+
+                                        <xs:element name="LocationOfGoods" minOccurs="0" type="GoodsLocationType" />
+
+                                        <xs:element ref="TRANSPORTEQUIPMENT" minOccurs="0" maxOccurs="9999" />
+
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+
+                            <xs:element name="PreviousDocument" type="PrevDocumentType" minOccurs="0" maxOccurs="99" />
+
+                            <xs:element name="GOODITEM" maxOccurs="9999">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="GoodsItemNo" type="n..5">
+                                            <xs:annotation>
+                                                <xs:documentation>Номер на стоковата позиция по отношение на общия брой стокови позиции, които се съдържат в декларацията, в
+                                                    обобщената декларация, уведомлението или доказателството за митническия статус на съюзни стоки, когато има
+                                                    повече от една стокова позиция.</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="Commodity">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element name="descriptionOfGoods" type="an..512" />
+                                                    <xs:element name="GOODSMEASURE">
+                                                        <xs:complexType>
+                                                            <xs:sequence>
+                                                                <xs:element name="GrossMassKg"          type="n..16.6" />
+                                                            </xs:sequence>
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+
+                                        <xs:element ref="Authorisation" minOccurs="0" maxOccurs="99" />
+
+                                        <xs:element name="Procedure">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element name="requestedProcedure" type="an2" />
+                                                    <xs:element name="previousProcedure"  type="an2" />
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+
+                                        <xs:element name="PACKAGING" maxOccurs="99">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element name="NumberOfPackages" minOccurs="0" type="n..8"/>
+                                                    <xs:element name="TypeOfPackages" type="an..2"/>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+
+                                        <xs:element name="PreviousDocument" type="PrevDocumentExtType" minOccurs="0" maxOccurs="99" />
+
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+
+                <xs:element name="LODGINGOFFICE" type="CustOfficeType"/>
+                <xs:element name="PRESENTATIONOFFICE" type="CustOfficeType" minOccurs="0"/>
+                <xs:element name="SUPERVISINGOFFICE" type="CustOfficeType" minOccurs="0"/>
+
+                <!-- digital signature -->
+                <xs:element ref="ds:Signature" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

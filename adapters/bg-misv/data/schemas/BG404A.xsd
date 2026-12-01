@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+    <xsd:include schemaLocation="types.xsd" />
+    <xsd:include schemaLocation="complex_types.xsd" />
+    <xsd:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd" />
+    <xsd:element name="BG404A">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:group ref="MESSAGE_BG" />
+                <xsd:element name="HEADER">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="Mrn" type="an18"/>
+                            <xsd:element name="amendmentDateAndTime" type="DateTimeTType"/>
+                            <xsd:element name="amendmentAcceptanceDateAndTime" type="DateTimeTType"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+
+                <xsd:element ref="DECLARANT" />
+
+                <xsd:element name="REPRESENTATIVE" type="TraderWithStatusAndContactPerson" minOccurs="0"/>
+
+                <xsd:element name="CUSTOFFICE" type="CustOfficeType"/>
+
+                <xsd:element ref="ds:Signature" minOccurs="0"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+</xsd:schema>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <xsd:include schemaLocation="types.xsd" />
+    <xsd:include schemaLocation="complex_types.xsd" />
+    <xsd:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd" />
+    <xsd:element name="BG460A">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:group ref="MESSAGE_BG" />
+                <xsd:element name="HEADER">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="Lrn" type="an..22" minOccurs="0"/>
+                            <xsd:element name="Mrn" type="an18" minOccurs="0"/>
+                            <xsd:element name="PlaceOfControl" type="an..350" minOccurs="0"/>
+                            <xsd:element name="DateAndTimeOfControl" type="DateTimeTType" minOccurs="0"/>
+                            <xsd:element name="TimeLimit" type="DateType" minOccurs="0"/>
+                            <xsd:element name="notificationType" minOccurs="0" type="n1">
+                                <xsd:annotation>
+                                    <xsd:documentation>
+                                        <description value="Intention to control"/>
+                                        <codeList code="CL384" type="business" name="CL NotificationType"/>
+                                        <format value="n1"/>
+                                        <optionality value="O"/>
+                                    </xsd:documentation>
+                                </xsd:annotation>
+                            </xsd:element>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+                <xsd:element name="DECLARANT" type="TraderTinWithContactPerson" />
+                <xsd:element name="REPRESENTATIVE" minOccurs="0" type="TraderWithStatusAndContactPerson" />
+                <xsd:element name="TypeOfControls" minOccurs="0" maxOccurs="99" type="TypeOfControls">
+                    <xsd:annotation>
+                        <xsd:documentation>
+                            <description value="Control Type" />
+                            <optionality value="R" />
+                        </xsd:documentation>
+                    </xsd:annotation>
+                </xsd:element>
+                <xsd:element name="CUSTOFFICE" type="CustOfficeType"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+    <xsd:complexType name="TypeOfControls">
+        <xsd:sequence>
+            <xsd:element name="type" type="an..3">
+                <xsd:annotation>
+                    <xsd:documentation>
+                        <description value="Control type " />
+                        <codeList code="CL716" type="business" name="ControlType" />
+                        <format value="a3" />
+                        <optionality value="R" />
+                    </xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="remarks" minOccurs="0" type="an..512">
+                <xsd:annotation>
+                    <xsd:documentation>
+                        <description value="Remarks" />
+                        <format value="an..512" />
+                        <optionality value="O" />
+                    </xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+        </xsd:sequence>
+    </xsd:complexType>
+</xsd:schema>

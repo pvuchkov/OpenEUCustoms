@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+	<xs:include schemaLocation="types.xsd" />
+	<xs:include schemaLocation="complex_types.xsd" />
+	<xs:include schemaLocation="common-elements.xsd" />
+	<xs:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd" />
+	<xs:element name="BG493A">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:group ref="MESSAGE_BG" />
+				
+				<xs:element name="HEADER">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="DeclarationCode" type="an..3">
+								<xs:annotation>
+									<xs:documentation>Код на декларацията, съгласно UCC Annex B. Може да съдържа единствено код S1.</xs:documentation>
+								</xs:annotation>
+							</xs:element>
+							<xs:element name="Lrn" type="an..22">
+							    <xs:annotation>
+				                    <xs:documentation>Уникален номер за всяка подавана декларация. Попълва се от търговеца съгласно дефинираната структура в техническата спецификация за търговците</xs:documentation>
+				                </xs:annotation>
+				            </xs:element>
+							<xs:element name="DateOfSubmit" type="DateType"/>
+							<xs:element name="Deadline" type="DateType"/>
+							<xs:element name="TimeLimit" type="DateType"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+
+				<xs:element name="REPRESENTATIVE" minOccurs="0" type="TraderWithStatusAndContactPerson" />
+
+				<xs:element ref="DECLARANT" />
+
+				<xs:element name="Authorisation" type="AuthHolder493Type" maxOccurs="99" />
+
+				<xs:element name="PREVDOCUMENT" maxOccurs="9999">
+					<xs:complexType>
+						<xs:annotation>
+							<xs:documentation>Рисков анализ</xs:documentation>
+						</xs:annotation>
+						<xs:sequence>
+							<xs:element name="Mrn" type="an18"/>
+							<xs:element name="Description" type="an..512" minOccurs="0"/>
+							<xs:element name="GoodsItemNo" type="n..5"/>
+							<xs:element name="ReleaseIND" type="n1"/>
+							<xs:element name="Commodity">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="descriptionOfGoods" type="an..512" />
+
+										<xs:element name="CommodityCode" type="CommodityCodeType04"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="GOODSMEASURE" type="GoodsMeasure493Type"/>
+							<xs:element name="DUTYTAXFEE" maxOccurs="99" minOccurs="0">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="TaxBase" type="n..16.6"/>
+										<xs:element name="TaxBaseUnit" type="an..4" minOccurs="0"/>
+										<xs:element name="TaxRate" type="n..17.3"/>
+										<xs:element name="TaxType" type="an3"/>
+										<xs:element name="TaxTotal" type="n..16.2"/>
+										<xs:element name="TaxTotalPayable" type="n..16.2"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+
+				<xs:element name="PROCESSEDPRODUCTS" minOccurs="0" maxOccurs="9999">
+					<xs:complexType>
+						<xs:annotation>
+							<xs:documentation>Рисков анализ</xs:documentation>
+						</xs:annotation>
+						<xs:sequence>
+							<xs:element name="RateOfYield" type="an..512" minOccurs="0"/>
+							<xs:element name="Mrn" type="an18"/>
+							<xs:element name="Description" type="an..512" minOccurs="0"/>
+							<xs:element name="GoodsItemNo" type="n..5"/>
+							<xs:element name="ReleaseIND" type="n1"/>
+							<xs:element name="Commodity">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="descriptionOfGoods" type="an..512" />
+										<xs:element name="CommodityCode" type="CommodityCodeType04"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="GOODSMEASURE" type="GoodsMeasure493Type"/>
+							<xs:element name="DUTYTAXFEE" maxOccurs="99" minOccurs="0">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="TaxBase" type="n..16.6"/>
+										<xs:element name="TaxBaseUnit" type="an..4" minOccurs="0"/>
+										<xs:element name="TaxRate" type="n..17.3"/>
+										<xs:element name="TaxType" type="an3"/>
+										<xs:element name="TaxTotal" type="n..16.2"/>
+										<xs:element name="TaxTotalPayable" type="n..16.2"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+
+							<xs:element name="Procedure" type="GovernmentProcedureType" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="SUPERVISINGOFFICE"  type="CustOfficeType"></xs:element>
+				<!-- digital signature -->
+				<xs:element ref="ds:Signature" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<!-- Goods measure -->
+	<xs:complexType name="GoodsMeasure493Type">
+		<xs:sequence>
+			<xs:element name="GrossMassKg"          type="n..16.6" />
+			<xs:element name="NetMassKg"          type="n..16.6" />
+			<xs:element name="SupplementaryUnits"     type="n..16.6"  minOccurs="0" />
+		</xs:sequence>
+	</xs:complexType>
+
+	<xs:complexType name="AuthHolder493Type">
+		<xs:sequence>
+			<xs:element name="type" type="an..4">
+				<xs:annotation>
+					<xs:documentation>Holder of the authorisation type code</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="referenceNumber" type="an..35">
+				<xs:annotation>
+					<xs:documentation>Въвежда се референтният номер на всички разрешения, необходими за декларацията и уведомлението.
+						В случаите, в които деклараторът или вносителят за декларациите за внос е титуляр на валидно решение ОТИ и/или ОИП,
+						обхващащо включените в декларацията стоки, деклараторът вписва референтния номер на решението ОТИ и/или ОИП.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="holderOfTheAuthorisation" type="an..17">
+				<xs:annotation>
+					<xs:documentation>Като се използва съответният код на Съюза, се посочват видът на разрешението и EORI номерът на титуляря на разрешението по член 1, параграф 18.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

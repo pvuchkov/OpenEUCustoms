@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+	<xs:include schemaLocation="types.xsd" />
+	<xs:include schemaLocation="complex_types.xsd" />
+	<xs:include schemaLocation="common-elements.xsd" />
+	<xs:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd" />
+	<xs:element name="BG432A">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:group ref="MESSAGE_BG" />
+				
+				<xs:element name="HEADER">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Lrn" type="an..22">
+							    <xs:annotation>
+				                    <xs:documentation>Уникален номер за всяка подавана декларация. Попълва се от търговеца съгласно дефинираната структура в техническата спецификация за търговците</xs:documentation>
+				                </xs:annotation>
+				            </xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+
+				<xs:element name="REPRESENTATIVE" minOccurs="0" type="TraderWithStatus" />
+
+				<xs:element name="LocationOfGoods" type="GoodsLocationType" />
+
+				<xs:element name="DECLARANT" type="TraderTin" />
+
+				<!-- digital signature -->
+				<xs:element ref="ds:Signature" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

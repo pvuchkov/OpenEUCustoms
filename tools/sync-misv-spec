@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Regenerate the offline adapter snapshot from the published trader specification."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+from xml.etree import ElementTree as ET
+from zipfile import ZipFile
+
+from openpyxl import load_workbook
+
+
+def write_json(path, obj):
+    path.write_text(json.dumps(obj, ensure_ascii=False, sort_keys=True, indent=1) + "\n")
+
+
+def office_list(archive):
+    offices = {}
+    with ZipFile(archive) as z, z.open(next(n for n in z.namelist() if n.endswith(".xml"))) as stream:
+        entity = None
+        for event, elem in ET.iterparse(stream, events=("start", "end")):
+            if event == "start" and elem.tag.endswith("}RDEntity"):
+                entity = elem.get("name")
+            if event != "end" or not elem.tag.endswith("}RDEntry"):
+                continue
+            if entity == "CustomsOffices" and elem.findtext(".//{*}state") == "valid":
+                code = elem.findtext("./{*}dataItem[@name='ReferenceNumber']", "")
+                if code.startswith("BG"):
+                    names = {}
+                    for g in elem.findall("./{*}dataGroup[@name='CustomsOfficeLsd']"):
+                        lang = g.findtext("./{*}dataItem[@name='LanguageCode']", "").lower()
+                        if lang in ("bg", "en"):
+                            names[lang] = g.findtext("./{*}dataItem[@name='CustomsOfficeUsualName']")
+                    offices[code] = names
+            elem.clear()
+    if not offices:
+        raise ValueError("No active Bulgarian offices found")
+    return offices
+
+
+def generate(source, col, out):
+    book_path, = source.rglob("All_Messages_*.xlsx")
+    book = load_workbook(book_path, read_only=True, data_only=True)
+    rules = {str(r[0]).strip(): str(r[1]).strip() for r in book["Rules&Conditions"].values if r[0] and r[1]}
+    fields = {}
+    for sheet in book:
+        if not re.fullmatch(r"BG\d{3}[A-Z]", sheet.title.strip()):
+            continue
+        rows = iter(sheet.values)
+        if not any("XML tag name" in row for row in rows):
+            continue
+        fields[sheet.title.strip()] = [
+            dict(tag=r[3], label=r[2], de=r[0], required=r[5], list=r[7], rules=r[8])
+            for r in rows if r[2] and r[3]
+        ]
+    codes = {}
+    current = None
+    for name, _, code, label, *_ in book["CL"].values:
+        if name and re.fullmatch(r"[A-Z]+[0-9]*", str(name)):
+            current = codes.setdefault(name, {})
+        elif current is not None and code is not None and label is not None:
+            current[str(code)] = str(label)
+    xsd_dir, = source.rglob("MISV_XSDs_*")
+    schemas = out / "schemas"
+    schemas.mkdir()
+    elements = {}
+    for schema in sorted(xsd_dir.glob("*.xsd")):
+        shutil.copyfile(schema, schemas / schema.name)
+        elements[schema.stem] = [
+            {k: v for k, v in e.attrib.items() if k in ("name", "ref", "type", "minOccurs", "maxOccurs")}
+            for e in ET.parse(schema).iter("{http://www.w3.org/2001/XMLSchema}element")
+        ]
+    write_json(out / "catalog.json", dict(version=book_path.stem.split("_")[-1], fields=fields,
+               rules=rules, exampleCodes=codes, offices=office_list(col)))
+    write_json(out / "elements.json", elements)
+    print(f"{len(rules)} rule definitions, {len(fields)} message sheets, {len(elements)} schemas")
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("package", type=Path, help="Official 7z archive or extracted directory")
+    p.add_argument("col", type=Path, help="COL-Generic XML ZIP from EU DDS2")
+    p.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[1] / "adapters/bg-misv/data")
+    args = p.parse_args()
+    with tempfile.TemporaryDirectory() as tmp:
+        source = args.package
+        if not source.is_dir():
+            subprocess.run(["7z", "x", "-y", "-o" + tmp, str(source.resolve())], check=True, stdout=subprocess.DEVNULL)
+            source = Path(tmp)
+        stage = Path(tmp) / "generated"
+        stage.mkdir()
+        generate(source, args.col, stage)
+        if args.package.is_file():
+            write_json(stage / "provenance.json", {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (args.package, args.col)})
+        args.out.mkdir(parents=True, exist_ok=True)
+        for file in stage.iterdir():
+            if file.is_dir():
+                shutil.rmtree(args.out / file.name, ignore_errors=True)
+                shutil.copytree(file, args.out / file.name)
+            else:
+                shutil.copyfile(file, args.out / file.name)

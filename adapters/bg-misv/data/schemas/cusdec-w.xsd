@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" version="37.70">
+  <xs:include schemaLocation="types.xsd" />
+  <xs:include schemaLocation="complex_types.xsd" />
+  <xs:include schemaLocation="common-elements.xsd" />
+
+  <!-- Customs declaration - applied for BG413W, BG415W -->
+  <xs:group name="CUSDECW">
+    <xs:sequence>
+      <xs:element name="REPRESENTATIVE" minOccurs="0" type="TraderWithStatusAndContactPerson" />
+      <xs:element ref="DECLARANT" />
+
+      <xs:element name="CONSIGNMENT">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element ref="Receptacle" minOccurs="0" maxOccurs="9999"/>
+            <xs:element ref="PlaceOfLoading" minOccurs="0"/>
+            <xs:element ref="PlaceOfUnloading"/>
+            <xs:group ref="ConsignmentCommon" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="LODGINGOFFICE" type="CustOfficeType"/>
+      <xs:element name="SUPERVISINGOFFICE" minOccurs="0" type="CustOfficeType"/>
+    </xs:sequence>
+  </xs:group>
+
+
+  <!-- Customs declaration - applied for BG413W, BG415W -->
+  <xs:group name="CUSDEC447W">
+    <xs:sequence>
+      <xs:element name="REPRESENTATIVE" minOccurs="0" type="TraderWithStatusAndContactPerson" />
+      <xs:element ref="DECLARANT" />
+
+      <xs:element name="CONSIGNMENT">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element ref="Receptacle" minOccurs="0" maxOccurs="9999"/>
+            <xs:element ref="PlaceOfUnloading"/>
+            <xs:group ref="ConsignmentCommon" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="LODGINGOFFICE" type="CustOfficeType"/>
+      <xs:element name="SUPERVISINGOFFICE" minOccurs="0" type="CustOfficeType"/>
+    </xs:sequence>
+  </xs:group>
+
+  <xs:group name="ConsignmentCommon">
+    <xs:sequence>
+      <xs:element ref="ADDSUPPLYCHAINACTOR" minOccurs="0" maxOccurs="99" />
+      <xs:element name="ARRIVALTRANSPORTMEANS">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="IdeOfMeaOfTraAtArrivalCode" type="n2"/>
+            <xs:element name="IdeOfMeaOfTraAtArrival"     type="an..35"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element ref="UCR" minOccurs="0"/>
+      <xs:element name="GOODSMEASURE">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="TotalGrossMassKg" type="n..16.6"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="CONSIGNOR" type="TraderWithOptionalAddressAndContactPersonType" minOccurs="0"/>
+      <xs:element name="CONSIGNEE" type="TraderWithOptionalAddressAndContactPersonType" minOccurs="0"/>
+      <xs:element name="NOTIFYPARTY" type="TraderWithOptionalAddressAndContactPersonType" minOccurs="0"/>
+      <xs:element name="PreviousDocument" type="PrevDocumentWExtType" minOccurs="0" maxOccurs="9999"/>
+      <xs:element name="SupportingDocument" type="SupportingDocumentType" minOccurs="0" maxOccurs="99"/>
+      <xs:element ref="TransportDocument" minOccurs="0" maxOccurs="99"/>
+      <xs:element ref="AdditionalReference" minOccurs="0" maxOccurs="99"/>
+      <xs:element ref="AdditionalInformation" minOccurs="0" maxOccurs="99"/>
+      <xs:element ref="WAREHOUSE" minOccurs="0"/>
+      <xs:element name="LocationOfGoods" type="GoodsLocationType" minOccurs="0"/>
+      <xs:element name="TRANSPORTEQUIPMENT" type="TransportEquipmentTypeW" minOccurs="0" maxOccurs="9999"/>
+      <xs:element name="SEALNUMBER" type="SealNumberType" minOccurs="0"/>
+      <xs:element name="GOODITEM" minOccurs="1" maxOccurs="9999">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="GoodsItemNo" type="n..5"/>
+            <xs:element ref="Receptacle" minOccurs="0" maxOccurs="9999"/>
+            <xs:element name="CONSIGNOR" type="TraderWithOptionalAddressAndContactPersonType" minOccurs="0"/>
+            <xs:element name="CONSIGNEE" type="TraderWithOptionalAddressAndContactPersonType" minOccurs="0"/>
+            <xs:element name="PreviousDocument" type="PrevDocumentWExtType" minOccurs="0" maxOccurs="99"/>
+            <xs:element name="SupportingDocument" type="SupportingDocumentType" minOccurs="0" maxOccurs="99"/>
+            <xs:element ref="TransportDocument" minOccurs="0" maxOccurs="99"/>
+            <xs:element ref="AdditionalReference" minOccurs="0" maxOccurs="99"/>
+            <xs:element ref="AdditionalInformation" minOccurs="0" maxOccurs="99"/>
+            <xs:element ref="ADDSUPPLYCHAINACTOR" minOccurs="0" maxOccurs="99" />
+            <xs:element ref="PACKAGING" maxOccurs="99"/>
+            <xs:element name="TRANSPORTEQUIPMENT" type="TransportEquipmentTypeW" minOccurs="0" maxOccurs="9999"/>
+            <xs:element ref="UCR" minOccurs="0" maxOccurs="1" />
+            <xs:element ref="Commodity"/>
+            <xs:element name="SEALNUMBER" type="SealNumberType" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:group>
+
+  <xs:complexType name="PrevDocumentWExtType">
+    <xs:sequence>
+      <xs:group ref="BasePrevDocument" />
+      <xs:element name="attachmentUID" type="an..254" minOccurs="0" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:group name="BasePrevDocument">
+    <xs:sequence>
+      <xs:element name="referenceNumber"     type="an..70" />
+      <xs:element name="type"                type="an..4" />
+      <xs:element name="goodsItemIdentifier" type="n..5" minOccurs="0"/>
+    </xs:sequence>
+  </xs:group>
+
+  <xs:complexType name="SupportingDocumentType">
+    <xs:sequence>
+      <xs:element name="referenceNumber"     type="an..70" />
+      <xs:element name="type"                type="an..4" />
+      <xs:element name="attachmentUID"       type="an..254" minOccurs="0" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="TransportEquipmentTypeW">
+    <xs:sequence>
+      <xs:element name="ContainerType" type="an1" minOccurs="0"/>
+      <xs:element name="ContainerID" type="an..17"/>
+      <xs:element name="containerPackedStatus" type="an1"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="SealNumberType">
+    <xs:sequence>
+      <xs:element name="NumberOfSeals" type="n..4"/>
+      <xs:element name="SEALS" minOccurs="1" maxOccurs="9999">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="SealID" type="an..20"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Commodity -->
+  <xs:element name="Commodity" type="CommodityType" />
+  <xs:complexType name="CommodityType">
+    <xs:sequence>
+      <xs:element name="descriptionOfGoods" type="an..512"/>
+      <xs:element name="CUSCode"       minOccurs="0" maxOccurs="1" type="an9"/>
+      <xs:element name="CommodityCode">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="harmonizedSystemSubheadingCode" type="an6"/>
+            <xs:element name="combinedNomenclatureCode" minOccurs="0" type="an2"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GOODSMEASURE">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="GrossMassKg" type="n..16.6"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>

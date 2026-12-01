@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+    <xs:include schemaLocation="common-elements.xsd" />
+    <xs:include schemaLocation="auto-elements.xsd" />
+    <xs:include schemaLocation="control-results.xsd" />
+    <xs:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd" />
+    <xs:element name="BG451A">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:group ref="MESSAGE_BG" />
+                <xs:element name="HEADER">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="Mrn" type="an18"/>
+                            <xs:element name="TotalAmountInvoiced" type="n..16.2" minOccurs="0"/>
+                            <xs:element name="InvoiceCurrency" type="a3" minOccurs="0"/>
+                            <xs:element name="TotalGrossMassKg" type="n..16.6"/>
+                            <xs:element name="TotalNumberOfItems" type="n..5" minOccurs="0"/>
+                            <xs:element name="TotalPackages" type="n..8" minOccurs="0"/>
+                            <xs:element name="AcceptanceDate" type="DateType"/>
+                            <xs:element name="NoReleaseDate" type="DateType"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+
+                <xs:element name="DECLARANT" type="TraderWithReqTinOptionalAddressAndContactPerson" />
+                <xs:element name="REPRESENTATIVE" minOccurs="0" type="TraderWithStatusAndContactPerson" />
+
+                <xs:element name="GOODSSHIPMENT">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="CONSIGNMENT" minOccurs="0">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="ContainerInd" type="n1" minOccurs="0"/>
+                                        <xs:element ref="TRANSPORTEQUIPMENT" minOccurs="0" maxOccurs="9999" />
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+
+                            <xs:element name="GOODITEM" maxOccurs="9999">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="GoodsItemNo" type="n..5" />
+                                        <xs:element name="StatisticalValue" minOccurs="0" type="n..16.2" />
+                                        <xs:element name="StatisticalValuePrev" minOccurs="0" type="n..16.2" />
+
+                                        <xs:element name="Commodity">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element name="descriptionOfGoods" type="an..512" />
+                                                    <xs:element name="CUSCode"      minOccurs="0"   type="an..9"  />
+                                                    <xs:element ref="CommodityCode" />
+                                                    <xs:element ref="DUTYTAXFEE" minOccurs="0" />
+                                                    <xs:element name="GOODSMEASURE">
+                                                        <xs:complexType>
+                                                            <xs:sequence>
+                                                                <xs:element name="GrossMassKg"          type="n..16.6" minOccurs="0" />
+                                                                <xs:element name="NetMassKg"          type="n..16.6"   minOccurs="0" />
+                                                                <xs:element name="SupplementaryUnits"     type="n..16.6"  minOccurs="0" />
+                                                            </xs:sequence>
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                    <xs:element name="INVOICELINE" type="InvoiceLineOptionalPrice" minOccurs="0"/>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+
+                                        <xs:element ref="Procedure" />
+                                        <xs:element ref="ORIGIN" minOccurs="0"/>
+                                        <xs:element name="PACKAGING" type="PackagingTypeOptionalFields" minOccurs="0" maxOccurs="99"/>
+                                        <xs:element name="PreviousDocument" type="PrevDocTypeGoodsOptional" minOccurs="0" maxOccurs="99"/>
+                                        <xs:element ref="SupportingDocument" minOccurs="0" maxOccurs="99" />
+                                        <xs:element ref="TransportDocument" minOccurs="0" maxOccurs="99"/>
+                                        <xs:element ref="AdditionalReference" minOccurs="0" maxOccurs="99" />
+                                        <xs:element ref="UCR" minOccurs="0" />
+                                        <xs:element ref="EXTRASUPPLEMENTARYCODES" minOccurs="0" maxOccurs="99" />
+                                        <xs:element ref="AUTODETAIL" minOccurs="0" />
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+
+                            <xs:element ref="UCR"  minOccurs="0"/>
+                            <xs:element ref="WAREHOUSE" minOccurs="0"/>
+                            <xs:element name="PreviousDocument" type="PrevDocumentType" minOccurs="0" maxOccurs="9999"/>
+
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+
+                <xs:element ref="Guarantee" minOccurs="0" maxOccurs="9"/>
+                <xs:element name="ControlResult" minOccurs="1" maxOccurs="1" type="ControlResultType01" />
+                <xs:element name="ControlResults" minOccurs="0" maxOccurs="9999" type="ItemControlResultsType01"/>
+                <xs:element name="LODGINGOFFICE"        type="CustOfficeType"/>
+                <xs:element name="PRESENTATIONOFFICE"   type="CustOfficeType" minOccurs="0"/>
+                <xs:element name="SUPERVISINGOFFICE"    type="CustOfficeType" minOccurs="0"/>
+
+                <xs:element ref="ds:Signature" minOccurs="0"/>
+                
+
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

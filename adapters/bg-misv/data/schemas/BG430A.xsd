@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+    <xsd:include schemaLocation="types.xsd" />
+    <xsd:include schemaLocation="complex_types.xsd" />
+    <xsd:include schemaLocation="common-elements.xsd" />
+    <xsd:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd" />
+    <xsd:element name="BG430A">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:group ref="MESSAGE_BG" />
+                <xsd:element name="HEAHEA">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="Mrn" type="an18" minOccurs="0"/>
+                            <xsd:element name="RequestDate" type="DateType"/>
+                            <xsd:element name="Deadline" type="DateType"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+                <xsd:element name="DECLARANT" type="TraderTin" />
+                <xsd:element name="RequestedDocuments" minOccurs="1" maxOccurs="99">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="type" type="an..4"/>
+                            <xsd:element name="referenceNumber" type="an..70" minOccurs="0"/>
+                            <xsd:element name="description" type="an..512" minOccurs="0"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+                <xsd:element name="CUSTOFFICE" type="CustOfficeType"/>
+                <xsd:element ref="ds:Signature" minOccurs="0"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+</xsd:schema>
+

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+    <xs:include schemaLocation="common-elements.xsd" />
+    <xs:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd" />
+    <xs:element name="BG446A">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:group ref="MESSAGE_BG"/>
+                <xs:element name="HEADER">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="Mrn" type="an18"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="DECLARANT" type="TraderTin" />
+                <xs:element name="RequestedDocuments" maxOccurs="99">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="type" type="an..4"/>
+                            <xs:element name="referenceNumber" minOccurs="0" type="an..70"/>
+                            <xs:element name="description" type="an..512" minOccurs="0"/>
+                            <xs:element name="attachmentUID" type="an..254" />
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="CUSTOFFICE" type="CustOfficeType"/>
+                <xs:element ref="ds:Signature" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>
+

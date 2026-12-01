@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" version="37.70">
+    <xs:include schemaLocation="complex_types.xsd" />
+    <xs:complexType name="ControlResultType01">
+        <xs:annotation>
+            <xs:documentation>
+                <usedBy> Used by CC444A CC451A CD468A CC429A CC429W CD443A CD441A </usedBy>
+            </xs:documentation>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:element name="code" minOccurs="1" maxOccurs="1" type="an2">
+                <xs:annotation>
+                    <xs:documentation>
+                        <description value="Code"/>
+                        <codeList code="CL047" type="business" name="CL ControlResult"/>
+                        <format value="an2"/>
+                        <optionality value="R"/>
+                        <Rule>G0028</Rule>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="date" minOccurs="1" maxOccurs="1" type="DateType">
+                <xs:annotation>
+                    <xs:documentation>
+                        <description value="Date"/>
+                        <format value="an10"/>
+                        <optionality value="R"/>
+                        <Rule>R0902</Rule>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="remarks" minOccurs="0" maxOccurs="1" type="an..512">
+                <xs:annotation>
+                    <xs:documentation>
+                        <description value="Remarks"/>
+                        <format value="an..512"/>
+                        <optionality value="O"/>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="pendingSamplingResults" type="n1" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation>
+                        <description value="Pending sampling results"/>
+                        <codeList code="CL027" type="business" name="CL Flag"/>
+                        <format value="n1"/>
+                        <optionality value="R"/>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ControlResultType02">
+        <xs:annotation>
+            <xs:documentation>
+                <usedBy> Used by CC440A </usedBy>
+            </xs:documentation>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:element name="code" minOccurs="1" maxOccurs="1" type="an2">
+                <xs:annotation>
+                    <xs:documentation>
+                        <description value="Code"/>
+                        <codeList code="CL047" type="business" name="CL ControlResult"/>
+                        <format value="an2"/>
+                        <optionality value="R"/>
+                        <Rule>G0028</Rule>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="date" minOccurs="1" maxOccurs="1" type="DateType">
+                <xs:annotation>
+                    <xs:documentation>
+                        <description value="Date"/>
+                        <format value="an10"/>
+                        <optionality value="R"/>
+                        <Rule>R0902</Rule>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="remarks" minOccurs="0" maxOccurs="1" type="an..512">
+                <xs:annotation>
+                    <xs:documentation>
+                        <description value="Remarks"/>
+                        <format value="an..512"/>
+                        <optionality value="O"/>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ItemControlResultsType01">
+        <xs:annotation>
+            <xs:documentation>
+                <usedBy> Used by CC451A CC429A </usedBy>
+            </xs:documentation>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:element name="declarationGoodsItemNumber" minOccurs="0" maxOccurs="1" type="n..5">
+                <xs:annotation>
+                    <xs:documentation>
+                        <description value="Declaration goods item number"/>
+                        <format value="n..5"/>
+                        <optionality value="O"/>
+                        <Rule>G0019</Rule>
+                        <Rule>G0927</Rule>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="controlResultCode" minOccurs="1" maxOccurs="1" type="an2">
+                <xs:annotation>
+                    <xs:documentation>
+                        <description value="Control result code"/>
+                        <codeList code="CL047" type="business" name="CL ControlResult"/>
+                        <format value="an2"/>
+                        <optionality value="R"/>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ResultsOfControl" minOccurs="0" maxOccurs="99" type="ControlResultType03">
+                <xs:annotation>
+                    <xs:documentation>
+                        <description value="RESULTS OF CONTROL"/>
+                        <optionality value="D"/>
+                        <Condition>C0929</Condition>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ItemControlResultsType02">
+        <xs:annotation>
+            <xs:documentation>
+                <usedBy> Used by CC440A </usedBy>
+            </xs:documentation>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:element name="declarationGoodsItemNumber" minOccurs="0" maxOccurs="1" type="n..5">
+                <xs:annotation>
+                    <xs:documentation>
+                        <description value="Declaration goods item number"/>
+                        <format value="n..5"/>
+                        <optionality value="O"/>
+                        <Rule>G0019</Rule>
+                        <Rule>G0927</Rule>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="controlResultCode" minOccurs="1" maxOccurs="1" type="an2">
+                <xs:annotation>
+                    <xs:documentation>
+                        <description value="Control result code"/>
+                        <codeList code="CL047" type="business" name="CL ControlResult"/>
+                        <format value="an2"/>
+                        <optionality value="R"/>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ResultsOfControl" minOccurs="0" maxOccurs="99" type="ResultsOfControlType02">
+                <xs:annotation>
+                    <xs:documentation>
+                        <description value="RESULTS OF CONTROL"/>
+                        <optionality value="D"/>
+                        <Condition>C0929</Condition>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ResultsOfControlType02">
+        <xs:annotation>
+            <xs:documentation>
+                <usedBy> Used by CC440A </usedBy>
+            </xs:documentation>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:element name="riskAreaCode" minOccurs="1" maxOccurs="1" type="an..7">
+                <xs:annotation>
+                    <xs:documentation>
+                        <description value="Risk area code"/>
+                        <codeList code="CL740" type="business" name="CL RiskAreaCode"/>
+                        <format value="an..7"/>
+                        <optionality value="R"/>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="controlType" minOccurs="1" maxOccurs="1" type="an..3">
+                <xs:annotation>
+                    <xs:documentation>
+                        <description value="Control type"/>
+                        <codeList code="CL716" type="business" name="CL ControlType"/>
+                        <format value="an..3"/>
+                        <optionality value="R"/>
+                        <Rule>R0911</Rule>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="controlDate" minOccurs="1" maxOccurs="1" type="DateType">
+                <xs:annotation>
+                    <xs:documentation>
+                        <description value="Control date"/>
+                        <format value="an10"/>
+                        <optionality value="R"/>
+                        <Rule>R0902</Rule>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="remarks" minOccurs="0" maxOccurs="1" type="an..512">
+                <xs:annotation>
+                    <xs:documentation>
+                        <description value="Remarks"/>
+                        <format value="an..512"/>
+                        <optionality value="O"/>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ControlDetails" minOccurs="0" maxOccurs="9" type="ControlDetailsType">
+                <xs:annotation>
+                    <xs:documentation>
+                        <description value="CONTROL DETAILS"/>
+                        <optionality value="D"/>
+                        <Rule>G0001</Rule>
+                        <Condition>C0912</Condition>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ControlResultType03">
+        <xs:annotation>
+            <xs:documentation>
+                <usedBy> Used by CC429A CC451A</usedBy>
+            </xs:documentation>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:element name="controlType" minOccurs="1" maxOccurs="1" type="an..3">
+                <xs:annotation>
+                    <xs:documentation>
+                        <description value="Control type"/>
+                        <codeList code="CL716" type="business" name="CL ControlType"/>
+                        <format value="an..3"/>
+                        <optionality value="R"/>
+                        <Rule>R0911</Rule>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="controlDate" minOccurs="1" maxOccurs="1" type="DateType">
+                <xs:annotation>
+                    <xs:documentation>
+                        <description value="Control date"/>
+                        <format value="an10"/>
+                        <optionality value="R"/>
+                        <Rule>R0902</Rule>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="remarks" minOccurs="0" maxOccurs="1" type="an..512">
+                <xs:annotation>
+                    <xs:documentation>
+                        <description value="Remarks"/>
+                        <format value="an..512"/>
+                        <optionality value="O"/>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ControlDetails" minOccurs="0" maxOccurs="9" type="ControlDetailsType">
+                <xs:annotation>
+                    <xs:documentation>
+                        <description value="CONTROL DETAILS"/>
+                        <optionality value="D"/>
+                        <Rule>G0001</Rule>
+                        <Condition>C0912</Condition>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ControlDetailsType">
+        <xs:annotation>
+            <xs:documentation>
+                <usedBy> Used by CC444A CC447A CC451A CD468A CC429A CD443A CD441A CD440A </usedBy>
+            </xs:documentation>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:element name="typeOfDiscrepancies" minOccurs="1" maxOccurs="1" type="an..2">
+                <xs:annotation>
+                    <xs:documentation>
+                        <description value="Type of discrepancies"/>
+                        <codeList code="CL790" type="business" name="CL TypeOfDiscrepancies"/>
+                        <format value="an..2"/>
+                        <optionality value="R"/>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="attributePointer" minOccurs="1" maxOccurs="1" type="an..512">
+                <xs:annotation>
+                    <xs:documentation>
+                        <description value="Attribute pointer"/>
+                        <format value="an..512"/>
+                        <optionality value="R"/>
+                        <Rule>G0004</Rule>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="correctedValue" minOccurs="0" maxOccurs="1" type="an..512">
+                <xs:annotation>
+                    <xs:documentation>
+                        <description value="Corrected value"/>
+                        <format value="an..512"/>
+                        <optionality value="O"/>
+                        <Rule>G0980</Rule>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="remarks" minOccurs="0" maxOccurs="1" type="an..512">
+                <xs:annotation>
+                    <xs:documentation>
+                        <description value="Remarks"/>
+                        <format value="an..512"/>
+                        <optionality value="D"/>
+                        <Condition>C0909</Condition>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+</xs:schema>

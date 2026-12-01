@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" version="37.70">
+  <xs:include schemaLocation="types.xsd" />
+  <xs:include schemaLocation="complex_types.xsd" />
+  <xs:include schemaLocation="common-elements.xsd" />
+
+  <!-- Customs declaration - applied for BG413R, BG415R -->
+  <xs:group name="CUSDECR">
+    <xs:sequence>
+      <xs:element name="REPRESENTATIVE" minOccurs="0" type="TraderWithStatusAndContactPerson" />
+
+      <xs:element ref="Authorisation" minOccurs="0" maxOccurs="99" />
+
+      <xs:element name="DECLARANT" type="TraderWithOptionalAddressAndContactPerson" />
+
+      <xs:element name="EXPORTER" minOccurs="0" type="TraderWithOptionalAddressType" />
+
+      <xs:element name="GOODSSHIPMENT">
+        <xs:complexType>
+          <xs:sequence>
+
+            <xs:element name="PreviousDocument" type="PrevDocumentType" minOccurs="0" maxOccurs="99" />
+
+            <xs:element name="SupportingDocument" type="SupportingDocEadType" minOccurs="0" maxOccurs="99" />
+
+            <xs:element ref="TransportDocument" minOccurs="0" maxOccurs="99" />
+
+            <xs:element ref="AdditionalReference" minOccurs="0" maxOccurs="99" />
+
+            <xs:element ref="AdditionalInformation" minOccurs="0" maxOccurs="99" />
+
+            <xs:element ref="ADDSUPPLYCHAINACTOR" minOccurs="0" maxOccurs="99" />
+
+            <xs:element name="CUSTOMSVALUATION">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="PostalCharges" type="n..16.2">
+                    <xs:annotation>
+                      <xs:documentation>Postal charges</xs:documentation>
+                    </xs:annotation>
+                  </xs:element>
+                  <xs:element name="PostalChargesCurrencyCode" type="a3">
+                    <xs:annotation>
+                      <xs:documentation>Postal charges currency code</xs:documentation>
+                    </xs:annotation>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+
+            <xs:element name="GOODITEM" maxOccurs="9999">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="PostalValue" type="n..16.2">
+                    <xs:annotation>
+                      <xs:documentation>Postal value</xs:documentation>
+                    </xs:annotation>
+                  </xs:element>
+                  <xs:element name="PostalValueCurrencyCode" type="a3">
+                    <xs:annotation>
+                      <xs:documentation>Postal value currency code</xs:documentation>
+                    </xs:annotation>
+                  </xs:element>
+                  <xs:element name="GoodsItemNo" type="n..5">
+                    <xs:annotation>
+                      <xs:documentation>Номер на стоковата позиция по отношение на общия брой стокови позиции, които се съдържат в декларацията, в
+                        обобщената декларация, уведомлението или доказателството за митническия статус на съюзни стоки, когато има
+                        повече от една стокова позиция.</xs:documentation>
+                    </xs:annotation>
+                  </xs:element>
+
+                  <xs:element name="PreviousDocument" type="PrevDocumentExtType" minOccurs="0" maxOccurs="99" />
+
+                  <xs:element name="SupportingDocument" minOccurs="0" maxOccurs="99">
+                    <xs:complexType>
+                      <xs:sequence>
+                        <xs:element name="referenceNumber"                             type="an..70" />
+                        <xs:element name="type"                                        type="an4" />
+                        <xs:element name="measurementUnitAndQualifier"   minOccurs="0" type="an..4" />
+                        <xs:element name="quantity"                      minOccurs="0" type="n..16.6" />
+                        <xs:element name="dateOfValidity"                minOccurs="0" type="DateType" />
+                        <xs:element name="currency"                      minOccurs="0" type="a3" />
+                        <xs:element name="documentLineItemNumber"        minOccurs="0" type="n..5" />
+                        <xs:element name="amount"                        minOccurs="0" type="n..16.2" />
+                        <xs:element name="attachmentUID"                 minOccurs="0" type="an..254" />
+                      </xs:sequence>
+                    </xs:complexType>
+                  </xs:element>
+
+                  <xs:element ref="TransportDocument" minOccurs="0" maxOccurs="99"/>
+
+                  <xs:element ref="AdditionalReference" minOccurs="0" maxOccurs="99" />
+
+                  <xs:element ref="AdditionalInformation" minOccurs="0" maxOccurs="99" />
+
+                  <xs:element ref="ADDSUPPLYCHAINACTOR" minOccurs="0" maxOccurs="99" />
+
+                  <xs:element ref="Authorisation" minOccurs="0" maxOccurs="99" />
+
+                  <xs:element name="Commodity">
+                    <xs:complexType>
+                      <xs:sequence>
+                        <xs:element name="descriptionOfGoods" type="an..512"/>
+
+                        <xs:element ref="CommodityCode"/>
+
+                        <xs:element name="DUTYTAXFEE">
+                          <xs:complexType>
+                            <xs:sequence>
+                              <xs:element name="Preference"   type="n3" />
+                            </xs:sequence>
+                          </xs:complexType>
+                        </xs:element>
+
+                        <xs:element name="GOODSMEASURE">
+                          <xs:complexType>
+                            <xs:sequence>
+                              <xs:element name="NetMassKg"                type="n..16.6"  />
+                              <xs:element name="SupplementaryUnits"       type="n..16.6"  minOccurs="0" />
+                            </xs:sequence>
+                          </xs:complexType>
+                        </xs:element>
+
+                        <xs:element name="INVOICELINE" minOccurs="0">
+                          <xs:complexType>
+                            <xs:sequence>
+                              <xs:element name="InvDest" type="n1"/>
+                            </xs:sequence>
+                          </xs:complexType>
+                        </xs:element>
+                      </xs:sequence>
+                    </xs:complexType>
+                  </xs:element>
+
+                  <xs:element name="EXPORTER" type="TraderWithOptionalAddressType" minOccurs="0"/>
+
+                  <xs:element ref="Procedure" />
+
+                  <xs:element name="ORIGIN">
+                    <xs:complexType>
+                      <xs:sequence>
+                        <xs:element name="CountryOfOrigin"  type="a2"/>
+                      </xs:sequence>
+                    </xs:complexType>
+                  </xs:element>
+
+                  <xs:element name="PACKAGING"  maxOccurs="99">
+                    <xs:complexType>
+                      <xs:sequence>
+                        <xs:element name="NumberOfPackages" type="n..8"/>
+                      </xs:sequence>
+                    </xs:complexType>
+                  </xs:element>
+
+                  <xs:element ref="UCR" minOccurs="0" />
+
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+
+            <xs:element name="IMPORTER" type="TraderWithOptionalAddressType"/>
+
+            <xs:element ref="UCR" minOccurs="0" />
+
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="LODGINGOFFICE" type="CustOfficeType"/>
+    </xs:sequence>
+  </xs:group>
+
+
+
+</xs:schema>
+

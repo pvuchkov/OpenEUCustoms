@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+    <xs:include schemaLocation="types.xsd" />
+    <xs:include schemaLocation="complex_types.xsd" />
+    <xs:include schemaLocation="common-elements.xsd" />
+    <xs:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd" />
+
+    <xs:element name="BG448A">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:group ref="MESSAGE_BG" />
+
+                <xs:element name="HEADER">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="Mrn" type="an18">
+                                <xs:annotation>
+                                    <xs:documentation>МРН на декларацията</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="AddDeclarationType" type="a1">
+                                <xs:annotation>
+                                    <xs:documentation>Въвежда се съответният код на Съюза</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="DeclarationInvalidationPossible" type="n1" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Възможност за анулиране на декларацията.</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="InvalidationRejectionMotivationCode" type="n1" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Код - причина за отхвърляне на заявлението за анулиране</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="InvalidationRejectionDate" type="DateType">
+                                <xs:annotation>
+                                    <xs:documentation>Дата на отхвърляне на заявлението за анулиране</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="InvalidationRejectionMotivationText" type="an..350" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Текст - причина за отхвърляне на заявлението за анулиране.</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="DateOfInvalidation" type="DateType">
+                                <xs:annotation>
+                                    <xs:documentation>Дата на анулиране</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+
+                <xs:element ref="DECLARANT"/>
+
+                <xs:element name="REPRESENTATIVE" type="TraderWithStatusAndContactPerson" minOccurs="0"/>
+
+                <xs:element name="FUNCTIONALERROR" minOccurs="0" maxOccurs="999">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="ErrorType" type="n2">
+                                <xs:annotation>
+                                    <xs:documentation>Тип грешка</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="ErrorPointer" type="an..210">
+                                <xs:annotation>
+                                    <xs:documentation>Място на грешка</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="ErrorReason" type="an..6" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Причина за грешка</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="OriginalAttributeValue" type="an..140" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Оригинална стойност на атрибута</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+
+                <xs:element name="CUSTOFFICE" type="CustOfficeType"/>
+
+                <xs:element ref="ds:Signature" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

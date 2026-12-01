@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+    <xsd:include schemaLocation="common-elements.xsd" />
+    <xsd:include schemaLocation="auto-elements.xsd" />
+    <xsd:include schemaLocation="control-results.xsd" />
+    <xsd:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd" />
+    <xsd:element name="BG429E">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:group ref="MESSAGE_BG" />
+                <xsd:element name="HEADER">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="Mrn" type="an18"/>
+                            <xsd:element name="TotalGrossMassKg" type="n..16.6"/>
+                            <xsd:element name="TotalNumberOfItems" type="n..5"/>
+                            <xsd:element name="TotalPackages" minOccurs="0" type="n..8"/>
+                            <xsd:element name="CompensatingProduct"  minOccurs="0" type="n1"/>
+                            <xsd:element name="AcceptanceDate" type="DateType"/>
+                            <xsd:element name="IssuingDate" type="DateType"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+
+                <xsd:element name="DECLARANT" type="TraderWithReqTinOptionalAddressAndContactPerson" />
+
+                <xsd:element name="REPRESENTATIVE" minOccurs="0" type="TraderWithStatusAndContactPerson" />
+
+                <xsd:element name="GOODSSHIPMENT">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="CONSIGNMENT" minOccurs="0">
+                                <xsd:complexType>
+                                    <xsd:sequence>
+                                        <xsd:element name="ContainerInd" minOccurs="0" type="an1"/>
+                                        <xsd:element ref="TRANSPORTEQUIPMENT" minOccurs="0" maxOccurs="9999" />
+                                    </xsd:sequence>
+                                </xsd:complexType>
+                            </xsd:element>
+                            <xsd:element name="GOODITEM" maxOccurs="999">
+                                <xsd:complexType>
+                                    <xsd:sequence>
+                                        <xsd:element name="GoodsItemNo" type="n..5"/>
+                                        <xsd:element name="Commodity" >
+                                            <xsd:complexType>
+                                                <xsd:sequence>
+                                                    <xsd:element name="descriptionOfGoods" type="an..512"/>
+                                                    <xsd:element name="CUSCode"    minOccurs="0" type="an..9"  />
+                                                    <xsd:element ref="CommodityCode" />
+                                                    <xsd:element ref="GOODSMEASURE" />
+                                                </xsd:sequence>
+                                            </xsd:complexType>
+                                        </xsd:element>
+                                        <xsd:element ref="Procedure" />
+                                        <xsd:element ref="ORIGIN" minOccurs="0" />
+                                        <xsd:element ref="PACKAGING" maxOccurs="99" />
+                                        <xsd:element name="PreviousDocument" maxOccurs="99" minOccurs="0" type="PrevDocTypeGoodsOptional" />
+                                        <xsd:element ref="SupportingDocument" minOccurs="0" maxOccurs="99"/>
+                                        <xsd:element ref="TransportDocument" minOccurs="0" maxOccurs="99"/>
+                                        <xsd:element ref="AdditionalReference" minOccurs="0" maxOccurs="99" />
+                                        <xsd:element ref="UCR" minOccurs="0" />
+                                        <xsd:element ref="EXTRASUPPLEMENTARYCODES" maxOccurs="99" minOccurs="0" />
+                                        <xsd:element ref="AUTODETAIL" minOccurs="0" />
+                                    </xsd:sequence>
+                                </xsd:complexType>
+                            </xsd:element>
+                            <xsd:element ref="UCR" minOccurs="0" />
+                            <xsd:element ref="WAREHOUSE" minOccurs="0" />
+                            <xsd:element name="PreviousDocument" minOccurs="0" maxOccurs="9999" type="PrevDocumentType" />
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+
+                <xsd:element ref="Guarantee" minOccurs="0" maxOccurs="9"/>
+                <xsd:element name="ControlResult" minOccurs="1" maxOccurs="1" type="ControlResultType01" />
+                <xsd:element name="ControlResults" minOccurs="0" maxOccurs="9999" type="ItemControlResultsType01"/>
+                <xsd:element name="LODGINGOFFICE" type="CustOfficeType"/>
+                <xsd:element name="PRESENTATIONOFFICE" type="CustOfficeType" minOccurs="0" />
+                <xsd:element name="SUPERVISINGOFFICE" type="CustOfficeType" minOccurs="0" />
+
+                <xsd:element ref="ds:Signature" minOccurs="0"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+</xsd:schema>
