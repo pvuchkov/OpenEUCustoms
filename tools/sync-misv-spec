@@ -60,8 +60,8 @@ def generate(source, col, out):
     codes = {}
     current = None
     for name, _, code, label, *_ in book["CL"].values:
-        if name and re.fullmatch(r"[A-Z]+[0-9]*", str(name)):
-            current = codes.setdefault(name, {})
+        if name and re.fullmatch(r"[A-Z]+[0-9]*", str(name).strip()):
+            current = codes.setdefault(str(name).strip(), {})
         elif current is not None and code is not None and label is not None:
             current[str(code)] = str(label)
     xsd_dir, = source.rglob("MISV_XSDs_*")

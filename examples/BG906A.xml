@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BG906A>
+  <Sender>MISV.BG</Sender><SenderCode>BG999999</SenderCode>
+  <Recipient>TRA.APP</Recipient><RecipientCode>BG999999999</RecipientCode>
+  <preparationDateAndTime>2026-12-01T10:00:00</preparationDateAndTime>
+  <IntConRef>EXAMPLE1</IntConRef><MessageId>EXAMPLE2</MessageId><MessageType>BG906A</MessageType>
+  <DECHEA><Lrn>260000999999999H000001</Lrn></DECHEA>
+  <FUNCTIONALERROR><ErrorType>12</ErrorType><ErrorPointer>/BG415A/GOODSSHIPMENT/GOODITEM[1]/Commodity/GOODSMEASURE/NetMassKg</ErrorPointer><ErrorReason>RBG196</ErrorReason></FUNCTIONALERROR>
+</BG906A>

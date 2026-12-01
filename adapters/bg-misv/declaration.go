@@ -1,0 +1,190 @@
+package misv
+
+import (
+	"fmt"
+	"math/big"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/beevik/etree"
+	"openeucustoms/core"
+)
+
+func party(e *etree.Element, k string, p core.Party) {
+	n := e.CreateElement(k)
+	optional(n, "Name", p.Name)
+	optional(n, "TIN", p.EORI)
+	if p.Address != (core.Address{}) {
+		a := n.CreateElement("ADDRESS")
+		put(a, "City", p.Address.City)
+		put(a, "Country", p.Address.Country)
+		put(a, "StreetAndNumber", p.Address.Street)
+		optional(a, "Postcode", p.Address.Postcode)
+	}
+}
+func readParty(r *etree.Element, k string) core.Party {
+	n := r.FindElement(k)
+	return core.Party{EORI: val(n, "TIN"), Name: val(n, "Name"), Address: core.Address{City: val(n, "ADDRESS/City"), Country: val(n, "ADDRESS/Country"), Street: val(n, "ADDRESS/StreetAndNumber"), Postcode: val(n, "ADDRESS/Postcode")}}
+}
+func total(values []string, scale int) (string, error) {
+	sum := new(big.Rat)
+	for _, v := range values {
+		if v == "" {
+			continue
+		}
+		n, ok := new(big.Rat).SetString(v)
+		if !ok {
+			return "", fmt.Errorf("invalid decimal %q", v)
+		}
+		sum.Add(sum, n)
+	}
+	return sum.FloatString(scale), nil
+}
+func (*Adapter) Generate(d core.Declaration, t time.Time) (string, error) {
+	if d.Dataset != "H1" {
+		return "", fmt.Errorf("unsupported dataset %q", d.Dataset)
+	}
+	doc := etree.NewDocument()
+	doc.CreateProcInst("xml", `version="1.0" encoding="UTF-8"`)
+	r := doc.CreateElement("BG415A")
+	id := strings.ToUpper(core.NewID()[:14])
+	put(r, "Sender", "TRA.APP")
+	put(r, "SenderCode", d.Declarant.EORI)
+	put(r, "Recipient", "MISV.BG")
+	put(r, "RecipientCode", d.Office)
+	put(r, "preparationDateAndTime", t.Format("2006-01-02T15:04:05"))
+	put(r, "IntConRef", id)
+	put(r, "MessageId", id)
+	put(r, "MessageType", r.Tag)
+	h := r.CreateElement("DECHEA")
+	put(h, "DeclarationCode", d.Dataset)
+	put(h, "Lrn", d.LRN)
+	put(h, "DeclarationType", d.Type)
+	put(h, "AddDeclarationType", d.AdditionalType)
+	var prices, masses, packages []string
+	for _, i := range d.Items {
+		if i.Value != "" {
+			prices = append(prices, i.Value)
+		}
+		masses = append(masses, i.Gross)
+		packages = append(packages, i.Packages)
+	}
+	price, e := total(prices, 2)
+	if e != nil {
+		return "", e
+	}
+	mass, e := total(masses, 6)
+	if e != nil {
+		return "", e
+	}
+	packs, e := total(packages, 0)
+	if e != nil {
+		return "", e
+	}
+	if len(prices) > 0 {
+		put(h, "TotalAmountInvoiced", price)
+	}
+	put(h, "InvoiceCurrency", d.Currency)
+	put(h, "TotalGrossMassKg", mass)
+	put(h, "TotalNumberOfItems", strconv.Itoa(len(d.Items)))
+	put(h, "TotalPackages", packs)
+	put(r.CreateElement("DECLARANT"), "TIN", d.Declarant.EORI)
+	if d.Exporter != (core.Party{}) {
+		party(r, "EXPORTER", d.Exporter)
+	}
+	s := r.CreateElement("GOODSSHIPMENT")
+	if d.LocationOffice != "" {
+		loc := s.CreateElement("CONSIGNMENT").CreateElement("LocationOfGoods")
+		put(loc, "typeOfLocation", "A")
+		put(loc, "qualifierOfIdentification", "V")
+		put(loc, "customsOffice", d.LocationOffice)
+	}
+	nested(s, "DESTINATION", "DestinationCountryCode", d.Destination)
+	nested(s, "EXPORTCOUNTRY", "CountryOfDispatch", d.Dispatch)
+	for index, i := range d.Items {
+		n := s.CreateElement("GOODITEM")
+		put(n, "GoodsItemNo", strconv.Itoa(index+1))
+		c := n.CreateElement("Commodity")
+		put(c, "descriptionOfGoods", i.Description)
+		cc := c.CreateElement("CommodityCode")
+		code := i.Commodity
+		hs := min(6, len(code))
+		cn := min(8, len(code))
+		put(cc, "harmonizedSystemSubheadingCode", code[:hs])
+		put(cc, "combinedNomenclatureCode", code[hs:cn])
+		put(cc, "taricCode", code[cn:])
+		for _, v := range i.EUCodes {
+			nested(cc, "ADDTARICCODE", "TaricAddCode", v)
+		}
+		for _, v := range i.NationalCodes {
+			nested(cc, "ADDCOMMODITYCODE", "NationalCode", v)
+		}
+		nested(c, "DUTYTAXFEE", "Preference", i.Preference)
+		m := c.CreateElement("GOODSMEASURE")
+		put(m, "GrossMassKg", i.Gross)
+		optional(m, "NetMassKg", i.Net)
+		optional(m, "SupplementaryUnits", i.Quantity)
+		if i.Value != "" {
+			il := c.CreateElement("INVOICELINE")
+			put(il, "ItemPrice", i.Value)
+			put(il, "InvDest", i.InvoiceDestination)
+		}
+		nested(n, "CUSTOMSVALUATION", "ValuationMethod", i.Valuation)
+		p := n.CreateElement("Procedure")
+		put(p, "requestedProcedure", i.Requested)
+		put(p, "previousProcedure", i.Previous)
+		for _, v := range i.Additional {
+			nested(p, "AdditionalProcedure", "additionalProcedure", v)
+		}
+		nested(n, "ORIGIN", "CountryOfOrigin", i.Origin)
+		pack := n.CreateElement("PACKAGING")
+		optional(pack, "ShippingMarks", i.Marks)
+		optional(pack, "NumberOfPackages", i.Packages)
+		put(pack, "TypeOfPackages", i.PackageType)
+		for _, d := range i.Documents {
+			sd := n.CreateElement("SupportingDocument")
+			put(sd, "referenceNumber", d.Reference)
+			put(sd, "type", d.Type)
+			optional(sd, "attachmentUID", d.AttachmentID)
+		}
+		for _, v := range i.References {
+			nested(n, "AdditionalReference", "type", v)
+		}
+	}
+	party(s, "IMPORTER", d.Importer)
+	if d.PreviousType != "" || d.PreviousReference != "" {
+		p := s.CreateElement("PreviousDocument")
+		put(p, "referenceNumber", d.PreviousReference)
+		put(p, "type", d.PreviousType)
+	}
+	put(r.CreateElement("LODGINGOFFICE"), "CustOfficeCode", d.Office)
+	doc.Indent(2)
+	return doc.WriteToString()
+}
+func (*Adapter) Import(raw string) (core.Declaration, error) {
+	r, e := tree(raw)
+	if e != nil {
+		return core.Declaration{}, e
+	}
+	if r.Tag != "BG415A" || val(r, "DECHEA/DeclarationCode") != "H1" {
+		return core.Declaration{}, fmt.Errorf("expected BG415A H1")
+	}
+	h := r.SelectElement("DECHEA")
+	s := r.SelectElement("GOODSSHIPMENT")
+	if s == nil {
+		return core.Declaration{}, fmt.Errorf("missing GOODSSHIPMENT")
+	}
+	d := core.Declaration{Dataset: "H1", Type: val(h, "DeclarationType"), AdditionalType: val(h, "AddDeclarationType"), LRN: val(h, "Lrn"), Office: val(r, "LODGINGOFFICE/CustOfficeCode"), Currency: val(h, "InvoiceCurrency"), Declarant: readParty(r, "DECLARANT"), Exporter: readParty(r, "EXPORTER"), Importer: readParty(s, "IMPORTER"), Dispatch: val(s, "EXPORTCOUNTRY/CountryOfDispatch"), Destination: val(s, "DESTINATION/DestinationCountryCode"), LocationOffice: val(s, "CONSIGNMENT/LocationOfGoods/customsOffice"), PreviousType: val(s, "PreviousDocument/type"), PreviousReference: val(s, "PreviousDocument/referenceNumber")}
+	for _, n := range s.SelectElements("GOODITEM") {
+		c := n.SelectElement("Commodity")
+		m := n.FindElement("Commodity/GOODSMEASURE")
+		cc := n.FindElement("Commodity/CommodityCode")
+		i := core.Item{Description: val(c, "descriptionOfGoods"), Commodity: val(cc, "harmonizedSystemSubheadingCode") + val(cc, "combinedNomenclatureCode") + val(cc, "taricCode"), Preference: val(c, "DUTYTAXFEE/Preference"), Gross: val(m, "GrossMassKg"), Net: val(m, "NetMassKg"), Quantity: val(m, "SupplementaryUnits"), Value: val(c, "INVOICELINE/ItemPrice"), InvoiceDestination: val(c, "INVOICELINE/InvDest"), Valuation: val(n, "CUSTOMSVALUATION/ValuationMethod"), Requested: val(n, "Procedure/requestedProcedure"), Previous: val(n, "Procedure/previousProcedure"), Additional: list(n, "Procedure/AdditionalProcedure/additionalProcedure"), Origin: val(n, "ORIGIN/CountryOfOrigin"), PackageType: val(n, "PACKAGING/TypeOfPackages"), Packages: val(n, "PACKAGING/NumberOfPackages"), Marks: val(n, "PACKAGING/ShippingMarks"), EUCodes: list(n, "Commodity/CommodityCode/ADDTARICCODE/TaricAddCode"), NationalCodes: list(n, "Commodity/CommodityCode/ADDCOMMODITYCODE/NationalCode"), References: list(n, "AdditionalReference/type")}
+		for _, sd := range n.SelectElements("SupportingDocument") {
+			i.Documents = append(i.Documents, core.Document{Type: val(sd, "type"), Reference: val(sd, "referenceNumber"), AttachmentID: val(sd, "attachmentUID")})
+		}
+		d.Items = append(d.Items, i)
+	}
+	return d, nil
+}

@@ -1,0 +1,5 @@
+{
+  "Date":"2026-12-01","Commodity":"6109100010","Origin":"US","Procedure":"4000",
+  "Additional":["000"],"Preference":"100","Value":"100","Currency":"EUR",
+  "Gross":"2","Net":"1","Quantity":"3","InvoiceDestination":"1","Certificates":[]
+}

@@ -1,0 +1,157 @@
+package misv
+
+import (
+	"errors"
+	"fmt"
+	"github.com/jacoelho/xsd/xsderrors"
+	"math/big"
+	"openeucustoms/core"
+	"regexp"
+	"slices"
+	"strconv"
+	"strings"
+)
+
+var portalLRN = regexp.MustCompile(`^[0-9]{15}H[09][0-9]{5}$`)
+
+func in(s, choices string) bool { return slices.Contains(strings.Fields(choices), s) }
+func number(s string) *big.Rat {
+	n, _ := new(big.Rat).SetString(s)
+	if n == nil {
+		return new(big.Rat)
+	}
+	return n
+}
+
+func (a *Adapter) Validate(raw string) []core.Issue {
+	issues := []core.Issue{}
+	add := func(code, field string) { issues = append(issues, core.Issue{Code: code, Field: field}) }
+	engine, e := schema("BG415A")
+	if e != nil {
+		return []core.Issue{{Code: "schema", Detail: e.Error()}}
+	}
+	if len(raw) > 16<<20 {
+		return []core.Issue{{Code: "size"}}
+	}
+	if e = engine.Validate(strings.NewReader(raw)); e != nil {
+		for _, err := range xsderrors.Flatten(e) {
+			field := "XML"
+			var x *xsderrors.Error
+			if errors.As(err, &x) {
+				field = x.Path()
+			}
+			issues = append(issues, core.Issue{Code: "XSD", Field: field, Detail: err.Error()})
+		}
+		return issues
+	}
+	d, e := a.Import(raw)
+	if e != nil {
+		return []core.Issue{{Code: "dataset", Field: "DECHEA/DeclarationCode", Detail: e.Error()}}
+	}
+	issues = append(issues, core.Validate(d)...)
+	r, _ := tree(raw)
+	h := r.SelectElement("DECHEA")
+	s := r.SelectElement("GOODSSHIPMENT")
+	if !portalLRN.MatchString(d.LRN) {
+		add("RBG007", "DECHEA/Lrn")
+	}
+	if !in(d.Type, "IM CO") {
+		add("RBG033", "DECHEA/DeclarationType")
+	}
+	if !in(d.AdditionalType, "A D X Y Z U V") {
+		add("RBG002", "DECHEA/AddDeclarationType")
+	}
+	if in(d.AdditionalType, "X Y Z U V") {
+		add("RBG101", "DECHEA/AddDeclarationType")
+	}
+	if val(r, "RecipientCode") != d.Office {
+		add("RBG095", "RecipientCode")
+	}
+	if sender := val(r, "SenderCode"); sender != d.Declarant.EORI && sender != val(r, "REPRESENTATIVE/TIN") {
+		add("RBG117", "SenderCode")
+	}
+	if h.SelectElement("TotalPackages") == nil {
+		add("C0620", "DECHEA/TotalPackages")
+	}
+	location := s.FindElement("CONSIGNMENT/LocationOfGoods")
+	if (d.AdditionalType == "D") == (location != nil) {
+		add("RBG037", "GOODSSHIPMENT/CONSIGNMENT/LocationOfGoods")
+	}
+	if dt := s.SelectElement("DeliveryTerms"); dt != nil {
+		hasCode := val(dt, "UNLOCODE") != ""
+		country := val(dt, "country") != ""
+		place := val(dt, "location") != ""
+		if hasCode && (country || place) || !hasCode && (!country || !place) {
+			add("CBG001", "GOODSSHIPMENT/DeliveryTerms")
+		}
+	}
+	mass, invoice := new(big.Rat), new(big.Rat)
+	special := false
+	items := s.SelectElements("GOODITEM")
+	for index, i := range d.Items {
+		n := items[index]
+		p := fmt.Sprintf("GOODSSHIPMENT/GOODITEM[%d]/", index+1)
+		if !in(i.Requested, "01 07 40 42 43 44 45 46 48 61 63 68") {
+			add("RBG001", p+"Procedure/requestedProcedure")
+		}
+		if i.Requested != d.Items[0].Requested {
+			add("RBG042", p+"Procedure/requestedProcedure")
+		}
+		if val(n, "GoodsItemNo") != strconv.Itoa(index+1) {
+			add("R0007", p+"GoodsItemNo")
+		}
+		if i.Gross != "" && number(i.Gross).Sign() <= 0 {
+			add("RBG198", p+"Commodity/GOODSMEASURE/GrossMassKg")
+		}
+		if i.Net != "" && number(i.Net).Sign() <= 0 {
+			add("RBG198", p+"Commodity/GOODSMEASURE/NetMassKg")
+		}
+		if number(i.Net).Cmp(number(i.Gross)) > 0 {
+			add("RBG196", p+"Commodity/GOODSMEASURE/NetMassKg")
+		}
+		if n.SelectElement("ORIGIN") == nil {
+			add("C0710", p+"ORIGIN")
+		}
+		if i.Value == "" {
+			add("C0710", p+"Commodity/INVOICELINE")
+		}
+		if i.Valuation == "" && !slices.Contains(i.Additional, "F15") {
+			add("RBG084", p+"CUSTOMSVALUATION")
+		}
+		if i.Valuation == "1" && n.FindElement("SupportingDocument[type='N380']") == nil && s.FindElement("SupportingDocument[type='N380']") == nil {
+			add("RBG009", p+"SupportingDocument")
+		}
+		dest := n.SelectElement("DESTINATION") != nil
+		global := s.SelectElement("DESTINATION") != nil
+		if !dest && !global {
+			add("RBG108", p+"DESTINATION")
+		}
+		if dest && global {
+			add("CBG017", p+"DESTINATION")
+		}
+		if slices.Contains(i.Additional, "F44") || slices.Contains(i.Additional, "F07") {
+			special = true
+		}
+		mass.Add(mass, number(i.Gross))
+		invoice.Add(invoice, number(i.Value))
+	}
+	if special {
+		mass = number(d.Items[0].Gross)
+		invoice = number(d.Items[0].Value)
+	}
+	if mass.Cmp(number(val(h, "TotalGrossMassKg"))) != 0 {
+		add("RBG022", "DECHEA/TotalGrossMassKg")
+	}
+	if v := val(h, "TotalAmountInvoiced"); v != "" {
+		if number(v).Sign() == 0 {
+			add("RBG057", "DECHEA/TotalAmountInvoiced")
+		}
+		if invoice.Cmp(number(v)) != 0 {
+			add("RBG021", "DECHEA/TotalAmountInvoiced")
+		}
+	}
+	if !(special && val(h, "CompensatingProduct") == "1") && val(h, "TotalNumberOfItems") != strconv.Itoa(len(items)) {
+		add("RBG024", "DECHEA/TotalNumberOfItems")
+	}
+	return issues
+}

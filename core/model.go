@@ -15,15 +15,18 @@ type Party struct {
 }
 type Document struct{ Type, Reference, AttachmentID string }
 type Item struct {
+	InvoiceDestination, Valuation                                           string
+	References                                                              []string
 	Description, Commodity, Origin, Gross, Net, Value, Quantity, Preference string
 	Requested, Previous, PackageType, Packages, Marks                       string
 	Additional, EUCodes, NationalCodes                                      []string
 	Documents                                                               []Document
 }
 type Declaration struct {
-	Dataset, Type, AdditionalType, LRN, Office, Currency string
-	Declarant, Importer                                  Party
-	Items                                                []Item
+	Dataset, Type, AdditionalType, LRN, Office, Currency                   string
+	Dispatch, Destination, LocationOffice, PreviousType, PreviousReference string
+	Declarant, Importer, Exporter                                          Party
+	Items                                                                  []Item
 }
 type Draft struct {
 	ID, Name, Adapter, OperatorID, Date string
@@ -41,6 +44,7 @@ type Response struct {
 	Errors         []Issue
 }
 type TariffInput struct {
+	InvoiceDestination                                                                    string
 	Date, Commodity, Origin, Procedure, Preference, Gross, Net, Value, Currency, Quantity string
 	Additional, EUCodes, NationalCodes, Certificates                                      []string
 }
