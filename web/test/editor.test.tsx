@@ -5,10 +5,10 @@ import {
   screen,
   waitFor,
 } from "@testing-library/react";
-import { useState } from "react";
+import { useState, type ComponentProps } from "react";
 import { afterEach, expect, it, vi } from "vitest";
 import Editor from "../src/Editor";
-import { Review } from "../src/Review";
+import { Review, type TariffChecks } from "../src/Review";
 import { Tags, type Draft, type Edit } from "../src/shared";
 import { app, core } from "../wailsjs/go/models";
 import * as api from "../wailsjs/go/app/Service";
@@ -19,6 +19,7 @@ vi.mock("../wailsjs/go/app/Service", () => ({
   NewDraft: vi.fn(),
   Preview: vi.fn(),
   Project: vi.fn(),
+  TariffItem: vi.fn(),
   Number: vi.fn(),
 }));
 
@@ -26,6 +27,23 @@ afterEach(() => {
   cleanup();
   vi.clearAllMocks();
 });
+
+function ReviewWithState(
+  props: Omit<
+    ComponentProps<typeof Review>,
+    "checks" | "setChecks" | "numberDraft"
+  >,
+) {
+  const [checks, setChecks] = useState<TariffChecks>();
+  return (
+    <Review
+      {...props}
+      checks={checks}
+      setChecks={setChecks}
+      numberDraft={api.Number}
+    />
+  );
+}
 
 function fixture() {
   const party = { EORI: "BG999999999", Address: {} };
@@ -88,7 +106,7 @@ it("keeps local validation available for an imported H1 with no goods", async ()
       Documents: [],
     }),
   );
-  render(<Review {...p} draft={draft} onField={vi.fn()} />);
+  render(<ReviewWithState {...p} draft={draft} onField={vi.fn()} />);
   expect(
     (screen.getByRole("button", { name: "liveCheck" }) as HTMLButtonElement)
       .disabled,
@@ -226,4 +244,195 @@ it("regenerates the read-only preview after an operator change and blocks edits 
   resolve("<BG415A><DECHEA><Lrn></Lrn></DECHEA></BG415A>");
   await waitFor(() => expect(xmlArea.value).not.toContain("old"));
   expect(xmlArea.readOnly).toBe(false);
+});
+
+it("retains a known blocker if a later all-item recheck is interrupted", async () => {
+  const p = fixture();
+  p.draft.Declaration.Items = [new core.Item(), new core.Item()];
+  vi.mocked(api.Check).mockResolvedValue(
+    new app.Report({ XML: "<BG415A/>", Issues: [], Documents: [] }),
+  );
+  const clear = new core.TariffResult({ Warnings: [], Errors: [], Levies: [] });
+  const blocked = new core.TariffResult({
+    Warnings: [],
+    Errors: ["109-VR9"],
+    Levies: [],
+  });
+  const tariff = vi.mocked(api.TariffItem);
+  tariff
+    .mockResolvedValueOnce(clear)
+    .mockResolvedValueOnce(blocked)
+    .mockResolvedValueOnce(clear)
+    .mockRejectedValueOnce(Error("offline"))
+    .mockResolvedValueOnce(clear);
+  const failure = vi.fn();
+  render(
+    <ReviewWithState
+      {...p}
+      run={(fn) => {
+        void fn().catch(failure);
+      }}
+      onField={vi.fn()}
+    />,
+  );
+  fireEvent.click(screen.getByRole("button", { name: "checkAll" }));
+  await screen.findByText("109-VR9");
+  const download = screen.getByRole("button", {
+    name: "export",
+  }) as HTMLButtonElement;
+  expect(download.disabled).toBe(true);
+  fireEvent.click(screen.getByRole("button", { name: "checkAll" }));
+  await waitFor(() => expect(failure).toHaveBeenCalled());
+  expect(download.disabled).toBe(true);
+  expect(screen.getByText("109-VR9")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "liveCheck" }));
+  await waitFor(() => expect(download.disabled).toBe(false));
+});
+
+it("reports a failed refresh instead of leaving the previous XML on screen", async () => {
+  const p = fixture();
+  vi.mocked(api.Preview)
+    .mockResolvedValueOnce("<BG415A>OLD</BG415A>")
+    .mockRejectedValueOnce(Error("preview unavailable"))
+    .mockResolvedValueOnce("<BG415A>NEW</BG415A>");
+  render(<Harness {...p} />);
+  fireEvent.click(screen.getByRole("button", { name: "expert" }));
+  const area = (await screen.findByLabelText(
+    "BG415A XML",
+  )) as HTMLTextAreaElement;
+  fireEvent.change(screen.getByLabelText(/^operator/), {
+    target: { value: "777" },
+  });
+  expect(await screen.findByRole("alert")).toHaveProperty(
+    "textContent",
+    expect.stringContaining("preview unavailable"),
+  );
+  expect(area.value).toBe("");
+  expect(area.readOnly).toBe(true);
+  fireEvent.click(screen.getByRole("button", { name: "expert" }));
+  await waitFor(() => expect(area.value).toContain("NEW"));
+  expect(screen.queryByRole("alert")).toBeNull();
+});
+
+it("removes the success indicator when a selected-item recheck fails", async () => {
+  const p = fixture();
+  p.draft.Declaration.Items = [new core.Item()];
+  vi.mocked(api.TariffItem)
+    .mockResolvedValueOnce(
+      new core.TariffResult({ Warnings: [], Errors: [], Levies: [] }),
+    )
+    .mockRejectedValueOnce(Error("offline"));
+  const failure = vi.fn();
+  render(
+    <ReviewWithState
+      {...p}
+      run={(fn) => {
+        void fn().catch(failure);
+      }}
+      onField={vi.fn()}
+    />,
+  );
+  const button = screen.getByRole("button", { name: "liveCheck" });
+  fireEvent.click(button);
+  await screen.findByRole("option", { name: /✓/ });
+  fireEvent.click(button);
+  await waitFor(() => expect(failure).toHaveBeenCalled());
+  expect(screen.queryByRole("option", { name: /✓/ })).toBeNull();
+});
+
+it("retains a tariff blocker when visiting another wizard step without editing", async () => {
+  const p = fixture();
+  p.draft.Declaration.Items = [new core.Item()];
+  vi.mocked(api.Check).mockResolvedValue(
+    new app.Report({ XML: "<BG415A/>", Issues: [], Documents: [] }),
+  );
+  vi.mocked(api.TariffItem).mockResolvedValueOnce(
+    new core.TariffResult({ Warnings: [], Errors: ["109-VR9"], Levies: [] }),
+  );
+  render(<Harness {...p} />);
+  fireEvent.click(screen.getAllByRole("button", { name: "review" })[0]);
+  fireEvent.click(screen.getByRole("button", { name: "checkAll" }));
+  await screen.findByText("109-VR9");
+  fireEvent.click(screen.getByRole("button", { name: "general" }));
+  fireEvent.click(screen.getAllByRole("button", { name: "review" })[0]);
+  fireEvent.click(screen.getByRole("button", { name: "validate" }));
+  await screen.findByText("passed");
+  expect(
+    (screen.getByRole("button", { name: "export" }) as HTMLButtonElement)
+      .disabled,
+  ).toBe(true);
+  expect(screen.getByText("109-VR9")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "general" }));
+  fireEvent.change(screen.getByLabelText("Currency"), {
+    target: { value: "BGN" },
+  });
+  fireEvent.click(screen.getAllByRole("button", { name: "review" })[0]);
+  expect(screen.queryByText("109-VR9")).toBeNull();
+});
+
+it.each([false, true])(
+  "keeps a tariff rejection after automatic LRN allocation (expert=%s)",
+  async (expert) => {
+    const p = fixture();
+    p.draft.Expert = expert;
+    p.draft.XML = expert ? "<BG415A><DECHEA><Lrn/></DECHEA></BG415A>" : "";
+    p.draft.Declaration.LRN = "";
+    p.draft.Declaration.Items = [new core.Item()];
+    const numbered = new core.Draft({
+      ...p.draft,
+      Declaration: { ...p.draft.Declaration, LRN: "260000000000999H000001" },
+      XML: expert
+        ? p.draft.XML.replace("<Lrn/>", "<Lrn>260000000000999H000001</Lrn>")
+        : "",
+    });
+    vi.mocked(api.Project).mockResolvedValue(p.draft.Declaration);
+    vi.mocked(api.Number).mockResolvedValue(numbered);
+    vi.mocked(api.Check).mockResolvedValue(
+      new app.Report({ XML: "<BG415A/>", Issues: [], Documents: [] }),
+    );
+    vi.mocked(api.TariffItem).mockResolvedValueOnce(
+      new core.TariffResult({ Warnings: [], Errors: ["109-VR9"], Levies: [] }),
+    );
+    render(<Harness {...p} />);
+    fireEvent.click(screen.getAllByRole("button", { name: "review" })[0]);
+    fireEvent.click(await screen.findByRole("button", { name: "liveCheck" }));
+    await screen.findByText("109-VR9");
+    fireEvent.click(screen.getByRole("button", { name: "validate" }));
+    await screen.findByText("passed");
+    expect(
+      (screen.getByRole("button", { name: "export" }) as HTMLButtonElement)
+        .disabled,
+    ).toBe(true);
+  },
+);
+
+it("shows local XML issues when an incomplete expert envelope cannot receive an LRN", async () => {
+  const p = fixture();
+  p.draft.Expert = true;
+  p.draft.Declaration.LRN = "";
+  p.draft.Declaration.Items = [new core.Item()];
+  p.draft.XML =
+    "<BG415A><DECHEA><DeclarationCode>H1</DeclarationCode></DECHEA><GOODSSHIPMENT><GOODITEM/></GOODSSHIPMENT></BG415A>";
+  vi.mocked(api.Number).mockRejectedValueOnce(Error("missing MessageId"));
+  vi.mocked(api.Check).mockResolvedValue(
+    new app.Report({
+      XML: p.draft.XML,
+      Issues: [{ Code: "XSD", Field: "/BG415A/Sender", Detail: "required" }],
+      Documents: [],
+    }),
+  );
+  const failure = vi.fn();
+  render(
+    <ReviewWithState
+      {...p}
+      run={(fn) => {
+        void fn().catch(failure);
+      }}
+      onField={vi.fn()}
+    />,
+  );
+  fireEvent.click(screen.getByRole("button", { name: "validate" }));
+  await waitFor(() => expect(failure).toHaveBeenCalled());
+  expect(screen.getByText("/BG415A/Sender")).toBeTruthy();
+  expect(p.replace).not.toHaveBeenCalled();
 });

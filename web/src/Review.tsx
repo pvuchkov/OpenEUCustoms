@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import {
   Download,
   FileCheck2,
@@ -12,32 +12,83 @@ import { app, core } from "../wailsjs/go/models";
 import * as api from "../wailsjs/go/app/Service";
 import { Export } from "../wailsjs/go/main/Desktop";
 import { Panel, useText, type Draft } from "./shared";
+export type TariffChecks = {
+  input: string;
+  results: Record<number, core.TariffResult>;
+};
+
+export function tariffInput(d: Draft) {
+  return JSON.stringify(
+    d.Expert || d.XML
+      ? [d.Date, d.XML]
+      : [d.Date, d.Declaration.Currency, d.Declaration.Items],
+  );
+}
+
 export function Review({
   draft,
-  replace,
+  numberDraft,
   run,
   onField,
+  checks,
+  setChecks,
 }: {
+  checks: TariffChecks | undefined;
+  setChecks: Dispatch<SetStateAction<TariffChecks | undefined>>;
   draft: Draft;
-  replace: (d: Draft) => void;
+  numberDraft: (d: Draft) => Promise<Draft>;
   run: (f: () => Promise<void>) => void;
   onField: (p: string) => void;
 }) {
   const t = useText(),
     [review, setReview] = useState<{ input: string; report: app.Report }>(),
     [active, index] = useState(0),
-    [assessments, setAssessments] = useState<Record<number, core.TariffResult>>(
-      {},
-    ),
     [exported, done] = useState(false);
   const items = draft.Declaration.Items ?? [];
+  const assessments =
+    checks?.input === tariffInput(draft) ? checks.results : {};
   const tariff = assessments[active];
   const key = JSON.stringify(draft);
   const report = key === review?.input ? review.report : null;
   useEffect(() => {
-    setAssessments({});
     done(false);
   }, [key]);
+  async function checkItem(d: Draft, n: number) {
+    const input = tariffInput(d);
+    let result: core.TariffResult;
+    try {
+      result = await api.TariffItem(d, n);
+    } catch (error) {
+      // A transport failure cannot clear an outstanding rejection for these inputs.
+      setChecks((previous) => {
+        if (
+          previous?.input !== input ||
+          !previous.results[n] ||
+          previous.results[n].Errors.length
+        )
+          return previous;
+        const results = { ...previous.results };
+        delete results[n];
+        return { input, results };
+      });
+      throw error;
+    }
+    setChecks((previous) => ({
+      input,
+      results: {
+        ...(previous?.input === input ? previous.results : {}),
+        [n]: result,
+      },
+    }));
+    return result;
+  }
+
+  async function checkLocal(d: Draft) {
+    const local = await api.Check(d);
+    setReview({ input: JSON.stringify(d), report: local });
+    return local;
+  }
+
   async function validate(all = false) {
     let d = draft;
     if (
@@ -45,21 +96,22 @@ export function Review({
       d.OperatorID &&
       (!d.Expert || (d.XML.trim() && items.length > 0))
     ) {
-      d = await api.Number(d);
-      replace(d);
+      try {
+        d = await numberDraft(d);
+      } catch (error) {
+        if (d.Expert || d.XML) await checkLocal(d);
+        throw error;
+      }
     }
-    const local = await api.Check(d);
-    setReview({ input: JSON.stringify(d), report: local });
+    const local = await checkLocal(d);
     if (all && !local.Issues.length) {
-      const results: Record<number, core.TariffResult> = {};
-      setAssessments({});
+      let firstBlocked: number | undefined;
       for (let n = 0; n < (d.Declaration.Items ?? []).length; n++) {
         index(n);
-        results[n] = await api.TariffItem(d, n);
-        setAssessments({ ...results });
+        const result = await checkItem(d, n);
+        if (result.Errors.length) firstBlocked ??= n;
       }
-      const blocked = Object.entries(results).find(([, r]) => r.Errors.length);
-      index(blocked ? Number(blocked[0]) : 0);
+      index(firstBlocked ?? 0);
     }
   }
   return (
@@ -121,8 +173,7 @@ export function Review({
               disabled={!items[active]}
               onClick={() =>
                 run(async () => {
-                  const r = await api.TariffItem(draft, active);
-                  setAssessments({ ...assessments, [active]: r });
+                  await checkItem(draft, active);
                 })
               }
             >

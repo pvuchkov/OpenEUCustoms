@@ -24,7 +24,7 @@ import {
   type Draft,
   type Edit,
 } from "./shared";
-import { Review } from "./Review";
+import { Review, tariffInput, type TariffChecks } from "./Review";
 
 type Props = {
   draft: Draft;
@@ -51,17 +51,26 @@ function Editor({
     [index, setIndex] = useState(0),
     [query, search] = useState(""),
     [view, setView] = useState(d.Expert || d.XML ? "expert" : "wizard");
+  const [checks, setChecks] = useState<TariffChecks>();
   const [projection, setProjection] = useState<{
     xml: string;
     declaration: core.Declaration;
   }>();
   // A read-only preview belongs to the exact draft it was generated from.
-  const [preview, setPreview] = useState<{ draft: Draft; xml: string }>();
+  const [preview, setPreview] = useState<
+    { draft: Draft; xml: string } | { draft: Draft; error: string }
+  >();
   const area = useRef<HTMLTextAreaElement>(null),
     [pointer, setPointer] = useState(focusPath);
   const rawExpert = d.Expert || !!d.XML;
-  const stalePreview = !rawExpert && preview?.draft !== d;
-  const activeXML = rawExpert ? d.XML : (preview?.xml ?? "");
+  const currentPreview = preview?.draft === d ? preview : undefined;
+  const stalePreview =
+    !rawExpert && !(currentPreview && "xml" in currentPreview);
+  const activeXML = rawExpert
+    ? d.XML
+    : currentPreview && "xml" in currentPreview
+      ? currentPreview.xml
+      : "";
   const model = d.Declaration,
     items = model.Items ?? [],
     item = items[index];
@@ -85,12 +94,26 @@ function Editor({
       .then((xml) => {
         if (current) setPreview({ draft: d, xml });
       })
-      // Keep the stale preview read-only; expert() reports preview failures.
-      .catch(() => undefined);
+      .catch((error) => {
+        if (current) setPreview({ draft: d, error: String(error) });
+      });
     return () => {
       current = false;
     };
   }, [d, view, stalePreview]);
+  async function numberDraft(input: Draft) {
+    const numbered = await api.Number(input);
+    // Reissuing only changes the LRN and message envelope, including in expert XML.
+    const before = tariffInput(input);
+    const after = tariffInput(numbered);
+    if (before !== after) {
+      setChecks((previous) =>
+        previous?.input === before ? { ...previous, input: after } : previous,
+      );
+    }
+    replace(numbered);
+    return numbered;
+  }
   async function expert(path = "") {
     if (!rawExpert && stalePreview) {
       setPreview({ draft: d, xml: await api.Preview(d) });
@@ -144,7 +167,13 @@ function Editor({
         <span>LRN</span>
         <div className="lrn">
           <code>{model.LRN || t("auto")}</code>
-          <button onClick={() => run(async () => replace(await api.Number(d)))}>
+          <button
+            onClick={() =>
+              run(async () => {
+                await numberDraft(d);
+              })
+            }
+          >
             {t("lrnNew")}
           </button>
         </div>
@@ -219,6 +248,11 @@ function Editor({
                 {xmlRange(activeXML, pointer) ? null : t("fieldMissing")}
               </p>
             )}
+            {!rawExpert && currentPreview && "error" in currentPreview && (
+              <p className="error" role="alert">
+                {currentPreview.error}
+              </p>
+            )}
             <textarea
               aria-label="BG415A XML"
               className="xml"
@@ -290,12 +324,16 @@ function Editor({
           )}
           {step === 3 || view === "review" ? (
             <Review
+              checks={checks}
+              setChecks={setChecks}
               draft={
                 (d.Expert || d.XML) && projection?.xml === d.XML
-                  ? Object.assign({}, d, { Declaration: projection.declaration })
+                  ? Object.assign({}, d, {
+                      Declaration: projection.declaration,
+                    })
                   : d
               }
-              replace={replace}
+              numberDraft={numberDraft}
               run={run}
               onField={(p) => run(() => expert(p))}
             />
