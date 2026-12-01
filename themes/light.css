@@ -1,0 +1,8 @@
+:root {
+  color-scheme: light;
+  --canvas:#f4f6f5; --surface:#fff; --subtle:#eef3f1; --ink:#192f2a; --muted:#52665e;
+  --line:#d5dfd9; --accent:#17694e; --on-accent:#fff; --tint:#dceee4;
+  --nav:#16382e; --nav-ink:#eff9f3; --nav-muted:#b2c9bc; --nav-active:#315648;
+  --notice:#765017; --danger:#97382f; --radius:10px; --gap:20px; --pad:24px;
+  --font:"Inter",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}

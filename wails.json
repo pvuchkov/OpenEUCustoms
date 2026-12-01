@@ -1,0 +1,6 @@
+{
+  "name":"OpenEUCustoms","outputfilename":"OpenEUCustoms","frontend:dir":"web",
+  "frontend:install":"npm ci --no-audit --no-fund","frontend:build":"npm run build",
+  "frontend:dev:watcher":"npm run dev","frontend:dev:serverUrl":"auto",
+  "info":{"companyName":"OpenEUCustoms","productName":"OpenEUCustoms","productVersion":"0.1.0"}
+}

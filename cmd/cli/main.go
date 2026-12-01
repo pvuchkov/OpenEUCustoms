@@ -1,0 +1,120 @@
+package main
+
+import (
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	misv "openeucustoms/adapters/bg-misv"
+	"openeucustoms/app"
+	"openeucustoms/core"
+	"os"
+	"strings"
+	"time"
+)
+
+const usage = "openeucustoms validate FILE.xml | generate H1.json [OPERATOR_ID] | taric-check PARAMS.json | decode RESPONSE.xml | template commercial|relocation|blank"
+
+func run(args []string, out io.Writer) error {
+	if len(args) == 1 && (args[0] == "--help" || args[0] == "-h") {
+		fmt.Fprintln(out, usage)
+		return nil
+	}
+	if len(args) < 2 || len(args) > 3 || len(args) == 3 && args[0] != "generate" {
+		return errors.New(usage)
+	}
+	enc := json.NewEncoder(out)
+	enc.SetIndent("", "  ")
+	if args[0] == "template" {
+		d, e := core.Scenario(args[1])
+		if e != nil {
+			return e
+		}
+		return enc.Encode(d)
+	}
+	f, e := os.Open(args[1])
+	if e != nil {
+		return e
+	}
+	defer f.Close()
+	b, e := io.ReadAll(io.LimitReader(f, (16<<20)+1))
+	if e != nil {
+		return e
+	}
+	if len(b) > 16<<20 {
+		return errors.New("file too large")
+	}
+	a := misv.New()
+	switch args[0] {
+	case "validate":
+		issues := a.Validate(string(b))
+		if e := enc.Encode(issues); e != nil {
+			return e
+		}
+		if len(issues) > 0 {
+			return errors.New("validation failed")
+		}
+		return nil
+	case "decode":
+		r, e := a.Decode(string(b))
+		if e != nil {
+			return e
+		}
+		return enc.Encode(r)
+	case "generate":
+		var d core.Declaration
+		if e := json.Unmarshal(b, &d); e != nil {
+			return e
+		}
+		if len(args) == 3 {
+			s, e := app.New()
+			if e != nil {
+				return e
+			}
+			d.LRN, e = misv.ReserveLRN(s.Store, args[2], time.Now())
+			if e != nil {
+				return e
+			}
+		}
+		raw, e := a.Generate(d, time.Now())
+		if e != nil {
+			return e
+		}
+		if issues := a.Validate(raw); len(issues) > 0 {
+			b, _ := json.Marshal(issues)
+			return fmt.Errorf("validation: %s", b)
+		}
+		_, e = io.WriteString(out, raw)
+		return e
+	case "taric-check":
+		var i core.TariffInput
+		dec := json.NewDecoder(strings.NewReader(string(b)))
+		dec.DisallowUnknownFields()
+		if e := dec.Decode(&i); e != nil {
+			return e
+		}
+		s, e := app.New()
+		if e != nil {
+			return e
+		}
+		r, e := s.Tariff(i)
+		if e != nil {
+			return e
+		}
+		if e = enc.Encode(r); e != nil {
+			return e
+		}
+		if len(r.Errors) > 0 {
+			return errors.New("tariff assessment blocked")
+		}
+		return nil
+	default:
+		return errors.New(usage)
+	}
+}
+func main() {
+	if e := run(os.Args[1:], os.Stdout); e != nil {
+		fmt.Fprintln(os.Stderr, e)
+		os.Exit(1)
+	}
+}
