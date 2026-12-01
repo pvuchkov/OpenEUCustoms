@@ -5,12 +5,13 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
-	"openeucustoms/core"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 	"time"
+
+	"openeucustoms/core"
 )
 
 func example(t *testing.T, name string) string {
@@ -46,7 +47,14 @@ func TestH1(t *testing.T) {
 	if e != nil || len(d.Items) != 1 || d.Items[0].Commodity != "6109100010" || d.Items[0].Documents[0].Reference != "EXAMPLE-INV-1" {
 		t.Fatal(d, e)
 	}
-	for _, c := range []struct{ old, new, rule string }{{"<NetMassKg>1", "<NetMassKg>3", "RBG196"}, {"<Lrn>26", "<Lrn>A6", "RBG007"}, {"<requestedProcedure>40", "<requestedProcedure>71", "RBG001"}, {"<TotalPackages>1</TotalPackages>", "", "C0620"}, {"<GoodsItemNo>1", "<GoodsItemNo>2", "R0007"}, {"<InvoiceCurrency>EUR", "<InvoiceCurrency>EURO", "XSD"}} {
+	for _, c := range []struct{ old, new, rule string }{
+		{"<NetMassKg>1", "<NetMassKg>3", "RBG196"},
+		{"<Lrn>26", "<Lrn>A6", "RBG007"},
+		{"<requestedProcedure>40", "<requestedProcedure>71", "RBG001"},
+		{"<TotalPackages>1</TotalPackages>", "", "C0620"},
+		{"<GoodsItemNo>1", "<GoodsItemNo>2", "R0007"},
+		{"<InvoiceCurrency>EUR", "<InvoiceCurrency>EURO", "XSD"},
+	} {
 		ok := false
 		for _, i := range a.Validate(strings.Replace(raw, c.old, c.new, 1)) {
 			if i.Code == c.rule && i.Field != "" {
@@ -145,7 +153,14 @@ func TestTariffProjection(t *testing.T) {
 }
 func TestDeclarativeChecks(t *testing.T) {
 	raw := sampleXML(t)
-	for _, c := range []struct{ old, new, rule string }{{"<ContainerInd>0</ContainerInd>", "", "CBG011"}, {"<StatisticalValue>100", "<StatisticalValue>0", "RBG093"}, {"<CountryOfOrigin>US</CountryOfOrigin>", "", "C0919"}, {"<type>N380</type>", "<type>L100</type>", "SWV003"}, {"<InvDest>2", "<InvDest>1", "RBG111"}, {"<ModeOfTransAtBorder>3", "<ModeOfTransAtBorder>2", "C0931"}} {
+	for _, c := range []struct{ old, new, rule string }{
+		{"<ContainerInd>0</ContainerInd>", "", "CBG011"},
+		{"<StatisticalValue>100", "<StatisticalValue>0", "RBG093"},
+		{"<CountryOfOrigin>US</CountryOfOrigin>", "", "C0919"},
+		{"<type>N380</type>", "<type>L100</type>", "SWV003"},
+		{"<InvDest>2", "<InvDest>1", "RBG111"},
+		{"<ModeOfTransAtBorder>3", "<ModeOfTransAtBorder>2", "C0931"},
+	} {
 		found := false
 		for _, i := range New().Validate(strings.Replace(raw, c.old, c.new, 1)) {
 			if i.Code == c.rule && i.Field != "" {

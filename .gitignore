@@ -7,5 +7,5 @@
 *.tsbuildinfo
 /build/windows/
 /build/darwin/
-/build/appicon.png
 /*-res.syso
+/web/package.json.md5

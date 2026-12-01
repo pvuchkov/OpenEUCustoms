@@ -1,1 +1,5 @@
-:root {--radius:4px;--gap:10px;--pad:12px}
+:root {
+  --radius: 4px;
+  --gap: 10px;
+  --pad: 12px;
+}

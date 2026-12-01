@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/beevik/etree"
+
 	"openeucustoms/core"
 )
 
@@ -25,7 +26,16 @@ func party(e *etree.Element, k string, p core.Party) {
 }
 func readParty(r *etree.Element, k string) core.Party {
 	n := r.FindElement(k)
-	return core.Party{EORI: val(n, "TIN"), Name: val(n, "Name"), Address: core.Address{City: val(n, "ADDRESS/City"), Country: val(n, "ADDRESS/Country"), Street: val(n, "ADDRESS/StreetAndNumber"), Postcode: val(n, "ADDRESS/Postcode")}}
+	return core.Party{
+		EORI: val(n, "TIN"),
+		Name: val(n, "Name"),
+		Address: core.Address{
+			City:     val(n, "ADDRESS/City"),
+			Country:  val(n, "ADDRESS/Country"),
+			Street:   val(n, "ADDRESS/StreetAndNumber"),
+			Postcode: val(n, "ADDRESS/Postcode"),
+		},
+	}
 }
 func total(values []string, scale int) (string, error) {
 	sum := new(big.Rat)
@@ -208,7 +218,22 @@ func (*Adapter) Import(raw string) (core.Declaration, error) {
 	if s == nil {
 		return core.Declaration{}, fmt.Errorf("missing GOODSSHIPMENT")
 	}
-	d := core.Declaration{Dataset: "H1", Type: val(h, "DeclarationType"), AdditionalType: val(h, "AddDeclarationType"), LRN: val(h, "Lrn"), Office: val(r, "LODGINGOFFICE/CustOfficeCode"), Currency: val(h, "InvoiceCurrency"), Declarant: readParty(r, "DECLARANT"), Exporter: readParty(r, "EXPORTER"), Importer: readParty(s, "IMPORTER"), Dispatch: val(s, "EXPORTCOUNTRY/CountryOfDispatch"), Destination: val(s, "DESTINATION/DestinationCountryCode"), LocationOffice: val(s, "CONSIGNMENT/LocationOfGoods/customsOffice"), PreviousType: val(s, "PreviousDocument/type"), PreviousReference: val(s, "PreviousDocument/referenceNumber")}
+	d := core.Declaration{
+		Dataset:           "H1",
+		Type:              val(h, "DeclarationType"),
+		AdditionalType:    val(h, "AddDeclarationType"),
+		LRN:               val(h, "Lrn"),
+		Office:            val(r, "LODGINGOFFICE/CustOfficeCode"),
+		Currency:          val(h, "InvoiceCurrency"),
+		Declarant:         readParty(r, "DECLARANT"),
+		Exporter:          readParty(r, "EXPORTER"),
+		Importer:          readParty(s, "IMPORTER"),
+		Dispatch:          val(s, "EXPORTCOUNTRY/CountryOfDispatch"),
+		Destination:       val(s, "DESTINATION/DestinationCountryCode"),
+		LocationOffice:    val(s, "CONSIGNMENT/LocationOfGoods/customsOffice"),
+		PreviousType:      val(s, "PreviousDocument/type"),
+		PreviousReference: val(s, "PreviousDocument/referenceNumber"),
+	}
 	d.TransportMode = val(r, "BORTRANSMEANS/ModeOfTransAtBorder")
 	d.TransportCountry = val(r, "BORTRANSMEANS/NatOfMeansOfTransCrosBorder")
 	d.Container = val(s, "CONSIGNMENT/ContainerInd")
@@ -220,7 +245,27 @@ func (*Adapter) Import(raw string) (core.Declaration, error) {
 		c := n.SelectElement("Commodity")
 		m := n.FindElement("Commodity/GOODSMEASURE")
 		cc := n.FindElement("Commodity/CommodityCode")
-		i := core.Item{Description: val(c, "descriptionOfGoods"), Commodity: val(cc, "harmonizedSystemSubheadingCode") + val(cc, "combinedNomenclatureCode") + val(cc, "taricCode"), Preference: val(c, "DUTYTAXFEE/Preference"), Gross: val(m, "GrossMassKg"), Net: val(m, "NetMassKg"), Quantity: val(m, "SupplementaryUnits"), Value: val(c, "INVOICELINE/ItemPrice"), InvoiceDestination: val(c, "INVOICELINE/InvDest"), Valuation: val(n, "CUSTOMSVALUATION/ValuationMethod"), Requested: val(n, "Procedure/requestedProcedure"), Previous: val(n, "Procedure/previousProcedure"), Additional: list(n, "Procedure/AdditionalProcedure/additionalProcedure"), Origin: val(n, "ORIGIN/CountryOfOrigin"), PackageType: val(n, "PACKAGING/TypeOfPackages"), Packages: val(n, "PACKAGING/NumberOfPackages"), Marks: val(n, "PACKAGING/ShippingMarks"), EUCodes: list(n, "Commodity/CommodityCode/ADDTARICCODE/TaricAddCode"), NationalCodes: list(n, "Commodity/CommodityCode/ADDCOMMODITYCODE/NationalCode"), References: list(n, "AdditionalReference/type")}
+		i := core.Item{
+			Description:        val(c, "descriptionOfGoods"),
+			Commodity:          val(cc, "harmonizedSystemSubheadingCode") + val(cc, "combinedNomenclatureCode") + val(cc, "taricCode"),
+			Preference:         val(c, "DUTYTAXFEE/Preference"),
+			Gross:              val(m, "GrossMassKg"),
+			Net:                val(m, "NetMassKg"),
+			Quantity:           val(m, "SupplementaryUnits"),
+			Value:              val(c, "INVOICELINE/ItemPrice"),
+			InvoiceDestination: val(c, "INVOICELINE/InvDest"),
+			Valuation:          val(n, "CUSTOMSVALUATION/ValuationMethod"),
+			Requested:          val(n, "Procedure/requestedProcedure"),
+			Previous:           val(n, "Procedure/previousProcedure"),
+			Additional:         list(n, "Procedure/AdditionalProcedure/additionalProcedure"),
+			Origin:             val(n, "ORIGIN/CountryOfOrigin"),
+			PackageType:        val(n, "PACKAGING/TypeOfPackages"),
+			Packages:           val(n, "PACKAGING/NumberOfPackages"),
+			Marks:              val(n, "PACKAGING/ShippingMarks"),
+			EUCodes:            list(n, "Commodity/CommodityCode/ADDTARICCODE/TaricAddCode"),
+			NationalCodes:      list(n, "Commodity/CommodityCode/ADDCOMMODITYCODE/NationalCode"),
+			References:         list(n, "AdditionalReference/type"),
+		}
 		i.StatisticalValue = val(n, "StatisticalValue")
 		i.PreferentialOrigin = val(n, "ORIGIN/CountryOfPrefOrigin")
 		i.Quota = val(c, "DUTYTAXFEE/QuotaOrderNo")

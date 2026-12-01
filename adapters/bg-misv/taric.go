@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"golang.org/x/net/html"
+
 	"openeucustoms/core"
 )
 
@@ -45,7 +46,24 @@ func query(i core.TariffInput) (url.Values, error) {
 	if !in(i.InvoiceDestination, "1 2 3") {
 		return nil, fmt.Errorf("invalid invoice destination")
 	}
-	q := url.Values{"Year": {date.Format("2006")}, "Month": {date.Format("01")}, "Day": {date.Format("02")}, "declaration_date": {date.Format("02/01/2006")}, "commodity_code": {i.Commodity}, "country_region": {i.Origin}, "eu_proc_code": {i.Procedure}, "preference": {i.Preference}, "itmp_value": {i.Value}, "currency": {i.Currency}, "gross_mass": {i.Gross}, "net_mass": {i.Net}, "supplementary_unit_quantity": {i.Quantity}, "dstb_value": {i.InvoiceDestination}, "suplementary_units.size": {"0"}, "additional_costs.size": {"0"}}
+	q := url.Values{
+		"Year":                        {date.Format("2006")},
+		"Month":                       {date.Format("01")},
+		"Day":                         {date.Format("02")},
+		"declaration_date":            {date.Format("02/01/2006")},
+		"commodity_code":              {i.Commodity},
+		"country_region":              {i.Origin},
+		"eu_proc_code":                {i.Procedure},
+		"preference":                  {i.Preference},
+		"itmp_value":                  {i.Value},
+		"currency":                    {i.Currency},
+		"gross_mass":                  {i.Gross},
+		"net_mass":                    {i.Net},
+		"supplementary_unit_quantity": {i.Quantity},
+		"dstb_value":                  {i.InvoiceDestination},
+		"suplementary_units.size":     {"0"},
+		"additional_costs.size":       {"0"},
+	}
 	if i.PreferentialOrigin != "" && !(code2.MatchString(i.PreferentialOrigin) || procedure.MatchString(i.PreferentialOrigin)) {
 		return nil, fmt.Errorf("invalid preferential origin")
 	}
@@ -80,7 +98,12 @@ func query(i core.TariffInput) (url.Values, error) {
 		name, key string
 		codes     []string
 		pattern   *regexp.Regexp
-	}{{"nat_proc_codes", "nat_proc_code", i.Additional, code3}, {"eu_codes", "code", i.EUCodes, code4}, {"nat_codes", "code", i.NationalCodes, code4}, {"certificates", "certificate_id", i.Certificates, code4}} {
+	}{
+		{"nat_proc_codes", "nat_proc_code", i.Additional, code3},
+		{"eu_codes", "code", i.EUCodes, code4},
+		{"nat_codes", "code", i.NationalCodes, code4},
+		{"certificates", "certificate_id", i.Certificates, code4},
+	} {
 		if len(g.codes) > 99 {
 			return nil, fmt.Errorf("too many tariff codes")
 		}
@@ -233,5 +256,25 @@ func ItemParameters(raw, date string, index int) (core.TariffInput, error) {
 	for _, v := range item.SelectElements("EXTRASUPPLEMENTARYCODES") {
 		supplements = append(supplements, core.Supplement{Unit: val(v, "SupplementaryCodeType"), Quantity: val(v, "SupplementaryQuantity")})
 	}
-	return core.TariffInput{Date: date, Commodity: i.Commodity, Origin: i.Origin, Procedure: i.Requested + i.Previous, Preference: i.Preference, Value: i.Value, Currency: model.Currency, Gross: i.Gross, Net: i.Net, Quantity: i.Quantity, InvoiceDestination: i.InvoiceDestination, PreferentialOrigin: i.PreferentialOrigin, Quota: i.Quota, Adjustments: i.Adjustments, Additional: i.Additional, EUCodes: i.EUCodes, NationalCodes: i.NationalCodes, Certificates: codes, Supplements: supplements}, nil
+	return core.TariffInput{
+		Date:               date,
+		Commodity:          i.Commodity,
+		Origin:             i.Origin,
+		Procedure:          i.Requested + i.Previous,
+		Preference:         i.Preference,
+		Value:              i.Value,
+		Currency:           model.Currency,
+		Gross:              i.Gross,
+		Net:                i.Net,
+		Quantity:           i.Quantity,
+		InvoiceDestination: i.InvoiceDestination,
+		PreferentialOrigin: i.PreferentialOrigin,
+		Quota:              i.Quota,
+		Adjustments:        i.Adjustments,
+		Additional:         i.Additional,
+		EUCodes:            i.EUCodes,
+		NationalCodes:      i.NationalCodes,
+		Certificates:       codes,
+		Supplements:        supplements,
+	}, nil
 }

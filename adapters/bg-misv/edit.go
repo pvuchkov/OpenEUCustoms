@@ -2,10 +2,12 @@ package misv
 
 import (
 	"fmt"
-	"github.com/beevik/etree"
-	"openeucustoms/core"
 	"strings"
 	"time"
+
+	"github.com/beevik/etree"
+
+	"openeucustoms/core"
 )
 
 // Reissue preserves all national sections. A signature on the old message cannot be reused.
@@ -18,7 +20,12 @@ func Reissue(raw, lrn string, t time.Time) (string, error) {
 		return "", fmt.Errorf("expected BG415A")
 	}
 	id := strings.ToUpper(core.NewID()[:14])
-	for k, v := range map[string]string{"DECHEA/Lrn": lrn, "MessageId": id, "IntConRef": id, "preparationDateAndTime": t.Format("2006-01-02T15:04:05")} {
+	for k, v := range map[string]string{
+		"DECHEA/Lrn":             lrn,
+		"MessageId":              id,
+		"IntConRef":              id,
+		"preparationDateAndTime": t.Format("2006-01-02T15:04:05"),
+	} {
 		n := r.FindElement(k)
 		if n == nil {
 			return "", fmt.Errorf("missing %s", k)

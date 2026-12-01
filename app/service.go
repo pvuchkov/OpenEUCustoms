@@ -34,7 +34,11 @@ func New() (*Service, error) {
 	} else {
 		root = filepath.Join(root, "OpenEUCustoms")
 	}
-	return &Service{Store: core.Store{Path: filepath.Join(root, "workspace.db")}, Adapter: misv.New(), assetDir: filepath.Dir(bin)}, nil
+	return &Service{
+		Store:    core.Store{Path: filepath.Join(root, "workspace.db")},
+		Adapter:  misv.New(),
+		assetDir: filepath.Dir(bin),
+	}, nil
 }
 
 type Workspace struct {
@@ -94,7 +98,15 @@ func (s *Service) Import(raw string) (core.Draft, error) {
 	if e = misv.ObserveLRN(s.Store, d.LRN); e != nil {
 		return core.Draft{}, e
 	}
-	return core.Draft{ID: core.NewID(), Adapter: s.Adapter.ID(), Expert: true, Name: d.LRN, Date: time.Now().Format(time.DateOnly), Declaration: d, XML: raw}, nil
+	return core.Draft{
+		ID:          core.NewID(),
+		Adapter:     s.Adapter.ID(),
+		Expert:      true,
+		Name:        d.LRN,
+		Date:        time.Now().Format(time.DateOnly),
+		Declaration: d,
+		XML:         raw,
+	}, nil
 }
 func (s *Service) Number(d core.Draft) (core.Draft, error) {
 	if e := misv.ObserveLRN(s.Store, d.Declaration.LRN); e != nil {

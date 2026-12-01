@@ -2,8 +2,9 @@ package themes
 
 import (
 	"embed"
-	"openeucustoms/internal/assets"
 	"path/filepath"
+
+	"openeucustoms/internal/assets"
 )
 
 //go:embed *.css

@@ -5,12 +5,13 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	misv "openeucustoms/adapters/bg-misv"
-	"openeucustoms/app"
-	"openeucustoms/core"
 	"os"
 	"strings"
 	"time"
+
+	misv "openeucustoms/adapters/bg-misv"
+	"openeucustoms/app"
+	"openeucustoms/core"
 )
 
 const usage = "openeucustoms validate FILE.xml | generate H1.json [OPERATOR_ID] | taric-check PARAMS.json | decode RESPONSE.xml | template commercial|relocation|blank"

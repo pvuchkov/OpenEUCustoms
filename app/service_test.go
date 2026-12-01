@@ -2,13 +2,14 @@ package app
 
 import (
 	"encoding/json"
-	misv "openeucustoms/adapters/bg-misv"
-	"openeucustoms/core"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 	"time"
+
+	misv "openeucustoms/adapters/bg-misv"
+	"openeucustoms/core"
 )
 
 func TestImportCorrectExport(t *testing.T) {

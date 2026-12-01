@@ -3,13 +3,15 @@ package misv
 import (
 	"errors"
 	"fmt"
-	"github.com/jacoelho/xsd/xsderrors"
 	"math/big"
-	"openeucustoms/core"
 	"regexp"
 	"slices"
 	"strconv"
 	"strings"
+
+	"github.com/jacoelho/xsd/xsderrors"
+
+	"openeucustoms/core"
 )
 
 var portalLRN = regexp.MustCompile(`^[0-9]{15}H[09][0-9]{5}$`)

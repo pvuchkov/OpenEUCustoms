@@ -4,17 +4,17 @@ import (
 	"context"
 	"embed"
 	"fmt"
+	"log"
+	"os"
+	"path/filepath"
+
 	"github.com/wailsapp/wails/v2"
 	"github.com/wailsapp/wails/v2/pkg/options"
 	"github.com/wailsapp/wails/v2/pkg/options/assetserver"
 	"github.com/wailsapp/wails/v2/pkg/runtime"
-	"io"
-	"log"
+
 	"openeucustoms/app"
 	"openeucustoms/core"
-	"os"
-	"path/filepath"
-	"strings"
 )
 
 //go:embed all:web/dist
@@ -27,23 +27,7 @@ type Desktop struct {
 
 func (d *Desktop) ready(ctx context.Context) {
 	d.ctx = ctx
-	runtime.OnFileDrop(ctx, func(_, _ int, paths []string) {
-		if len(paths) != 1 || !strings.EqualFold(filepath.Ext(paths[0]), ".xml") {
-			return
-		}
-		f, e := os.Open(paths[0])
-		if e != nil {
-			runtime.EventsEmit(ctx, "file-error", e.Error())
-			return
-		}
-		defer f.Close()
-		b, e := io.ReadAll(io.LimitReader(f, (16<<20)+1))
-		if e != nil || len(b) > 16<<20 {
-			runtime.EventsEmit(ctx, "file-error", "XML > 16 MiB")
-			return
-		}
-		runtime.EventsEmit(ctx, "dropped-xml", string(b))
-	})
+
 }
 func (d *Desktop) Export(draft core.Draft) (bool, error) {
 	r, e := d.service.Check(draft)
@@ -79,7 +63,17 @@ func main() {
 		log.Fatal(e)
 	}
 	d := &Desktop{service: s}
-	e = wails.Run(&options.App{Title: "OpenEUCustoms", Width: 1280, Height: 840, MinWidth: 780, MinHeight: 540, AssetServer: &assetserver.Options{Assets: frontend}, OnDomReady: d.ready, DragAndDrop: &options.DragAndDrop{EnableFileDrop: true, DisableWebViewDrop: true}, Bind: []interface{}{s, d}})
+	e = wails.Run(&options.App{
+		Title:       "OpenEUCustoms",
+		Width:       1280,
+		Height:      840,
+		MinWidth:    780,
+		MinHeight:   540,
+		AssetServer: &assetserver.Options{Assets: frontend},
+		OnDomReady:  d.ready,
+		DragAndDrop: &options.DragAndDrop{DisableWebViewDrop: false},
+		Bind:        []interface{}{s, d},
+	})
 	if e != nil {
 		log.Fatal(e)
 	}

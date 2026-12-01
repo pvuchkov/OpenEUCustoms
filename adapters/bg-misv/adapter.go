@@ -15,6 +15,7 @@ import (
 
 	"github.com/beevik/etree"
 	"github.com/jacoelho/xsd"
+
 	"openeucustoms/core"
 )
 
@@ -47,7 +48,13 @@ type Adapter struct {
 }
 
 func New() *Adapter {
-	return &Adapter{client: &http.Client{Timeout: 12 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}, endpoint: "https://taric.customs.bg/tariccm/tariccm/calcc_BG"}
+	return &Adapter{
+		client: &http.Client{
+			Timeout:       12 * time.Second,
+			CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+		},
+		endpoint: "https://taric.customs.bg/tariccm/tariccm/calcc_BG",
+	}
 }
 func (*Adapter) ID() string { return "bg-misv" }
 func (*Adapter) Codes(list, language string) map[string]string {
@@ -166,7 +173,11 @@ func (*Adapter) Decode(raw string) (core.Response, error) {
 	}
 	res := core.Response{Type: r.Tag, MRN: val(h, "Mrn"), LRN: val(h, "Lrn"), Errors: []core.Issue{}}
 	for _, f := range r.SelectElements("FUNCTIONALERROR") {
-		res.Errors = append(res.Errors, core.Issue{Code: val(f, "ErrorType"), Field: val(f, "ErrorPointer"), Detail: strings.TrimSpace(val(f, "ErrorReason") + " " + val(f, "ErrorDescription"))})
+		res.Errors = append(res.Errors, core.Issue{
+			Code:   val(f, "ErrorType"),
+			Field:  val(f, "ErrorPointer"),
+			Detail: strings.TrimSpace(val(f, "ErrorReason") + " " + val(f, "ErrorDescription")),
+		})
 	}
 	return res, nil
 }
