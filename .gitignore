@@ -1,0 +1,7 @@
+/build/bin/
+/web/node_modules/
+/web/dist/*
+!/web/dist/.gitkeep
+/web/wailsjs/
+/.research/
+*.tsbuildinfo
