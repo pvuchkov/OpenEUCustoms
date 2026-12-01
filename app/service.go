@@ -94,7 +94,7 @@ func (s *Service) Import(raw string) (core.Draft, error) {
 	if e = misv.ObserveLRN(s.Store, d.LRN); e != nil {
 		return core.Draft{}, e
 	}
-	return core.Draft{ID: core.NewID(), Adapter: s.Adapter.ID(), Name: d.LRN, Date: time.Now().Format(time.DateOnly), Declaration: d, XML: raw}, nil
+	return core.Draft{ID: core.NewID(), Adapter: s.Adapter.ID(), Expert: true, Name: d.LRN, Date: time.Now().Format(time.DateOnly), Declaration: d, XML: raw}, nil
 }
 func (s *Service) Number(d core.Draft) (core.Draft, error) {
 	if e := misv.ObserveLRN(s.Store, d.Declaration.LRN); e != nil {
@@ -105,7 +105,7 @@ func (s *Service) Number(d core.Draft) (core.Draft, error) {
 	if e != nil {
 		return d, e
 	}
-	if d.XML != "" {
+	if d.Expert || d.XML != "" {
 		d.XML, e = misv.Reissue(d.XML, lrn, now)
 		if e != nil {
 			return d, e
@@ -121,7 +121,7 @@ func (s *Service) Clone(d core.Draft) (core.Draft, error) {
 	d.ID = core.NewID()
 	d.Name = ""
 	d.Declaration.LRN = ""
-	if d.XML != "" {
+	if d.Expert || d.XML != "" {
 		var e error
 		d.XML, e = misv.Reissue(d.XML, "", time.Now())
 		if e != nil {
@@ -131,7 +131,7 @@ func (s *Service) Clone(d core.Draft) (core.Draft, error) {
 	return d, nil
 }
 func (s *Service) Preview(d core.Draft) (string, error) {
-	if d.XML != "" {
+	if d.Expert || d.XML != "" {
 		return d.XML, nil
 	}
 	return s.Adapter.Generate(d.Declaration, time.Now())

@@ -21,6 +21,7 @@ export function PartyFields({party,update,short=false}:{party:core.Party;update:
  {(["Country","City","Street","Postcode"] as const).map(k=><Field key={k} label={t(k)} value={party.Address?.[k]} onChange={v=>{const p=structuredClone(party);p.Address={...p.Address,[k]:v};update(p)}}/>)}</>}</div>
 }
 export function Lists({w,lang}:{w:app.Workspace;lang:string}){
+ const t=useText();let region:Intl.DisplayNames|undefined;try{region=new Intl.DisplayNames([lang],{type:"region"})}catch{/* External locale may use a private identifier. */}
  return <><datalist id="offices">{Object.entries(w.Offices).map(([v,n])=><option key={v} value={v}>{n[lang]??n.en??n.bg}</option>)}</datalist>
- {["CL008","CL017","NL0005","NL0093","NL6013","NL9214","NL0013"].map(k=><datalist key={k} id={k}>{Object.entries(w.Codes[k]??{}).map(([v,n])=><option key={v} value={v}>{String(n)}</option>)}</datalist>)}</>
+ {["CL008","CL017","NL0005","NL0093","NL6013","NL9214","NL0013"].map(k=><datalist key={k} id={k}>{Object.entries(w.Codes[k]??{}).map(([v,n])=><option key={v} value={v}>{k==="CL008"&&/^[A-Z]{2}$/.test(v)&&region?region.of(v):t(k+"."+v)!==k+"."+v?t(k+"."+v):String(n)}</option>)}</datalist>)}</>
 }

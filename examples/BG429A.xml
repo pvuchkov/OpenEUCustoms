@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BG429A>
+  <Sender>MISV.BG</Sender>
+  <SenderCode>BG999999</SenderCode>
+  <Recipient>TRA.APP</Recipient>
+  <RecipientCode>BG999999999</RecipientCode>
+  <preparationDateAndTime>2026-12-01T10:00:00</preparationDateAndTime>
+  <IntConRef>EXAMPLE1</IntConRef>
+  <MessageId>EXAMPLE2</MessageId>
+  <MessageType>BG429A</MessageType>
+  <HEADER>
+    <Mrn>26BGEXAMPLE0000001</Mrn>
+    <TotalGrossMassKg>2</TotalGrossMassKg>
+    <AcceptanceDate>2026-12-01</AcceptanceDate>
+    <IssuingDate>2026-12-01</IssuingDate>
+  </HEADER>
+  <DECLARANT>
+    <TIN>BG999999999</TIN>
+  </DECLARANT>
+  <GOODSSHIPMENT>
+    <GOODITEM>
+      <GoodsItemNo>1</GoodsItemNo>
+      <Commodity>
+        <descriptionOfGoods>Example goods</descriptionOfGoods>
+        <CommodityCode>
+          <harmonizedSystemSubheadingCode>610910</harmonizedSystemSubheadingCode>
+          <combinedNomenclatureCode>00</combinedNomenclatureCode>
+          <taricCode>10</taricCode>
+        </CommodityCode>
+        <GOODSMEASURE/>
+      </Commodity>
+      <Procedure>
+        <requestedProcedure>40</requestedProcedure>
+        <previousProcedure>00</previousProcedure>
+        <AdditionalProcedure>
+          <additionalProcedure>000</additionalProcedure>
+        </AdditionalProcedure>
+      </Procedure>
+    </GOODITEM>
+  </GOODSSHIPMENT>
+  <ControlResult>
+    <code>A1</code>
+    <date>2026-12-01</date>
+    <pendingSamplingResults>0</pendingSamplingResults>
+  </ControlResult>
+  <LODGINGOFFICE>
+    <CustOfficeCode>BG999999</CustOfficeCode>
+  </LODGINGOFFICE>
+</BG429A>

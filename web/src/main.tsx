@@ -32,7 +32,7 @@ function Main(){
  async function correct(path:string,newNumber:boolean){
  if(!response?.LRN)return;const match=[d,...(w?.Drafts??[])].find(x=>x?.Declaration.LRN===response.LRN);if(!match){fail(t("noMatch"));return}
  let next=structuredClone(match);if(newNumber){next=await api.Clone(next);if(!next.OperatorID && /^[0-9]{15}H[09][0-9]{5}$/.test(response.LRN))next.OperatorID=response.LRN.slice(2,15);next=await api.Number(next)}
- if(!next.XML)next.XML=await api.Preview(next);start(next,path);mark(newNumber)
+ if(!next.XML)next.XML=await api.Preview(next);next.Expert=true;start(next,path);mark(newNumber)
  }
  if(!w)return <main className="startup">{error||"OpenEUCustoms …"}</main>;
  const current=page==="editor"?"declarations":page;
@@ -54,7 +54,7 @@ function Main(){
  {page==="profiles"&&<Profiles w={w} run={run} saved={async()=>{setW(await api.Workspace());notify(t("profileSaved"))}}/>}
  {page==="decoder"&&<><header className="page-heading"><div><div className="eyebrow">МИСВ / XML</div><h1>{t("decoder")}</h1><p>{t("decoderIntro")}</p></div></header>
  <section className="drop"><div className="big-icon"><ArrowDownToLine/></div><h2>{t("drop")}</h2><p>BG906A · BG426A · BG428A · BG429A · BG460A</p><button className="primary" onClick={()=>choose("decode")}><FolderOpen/>{t("openResponse")}</button></section>
- {response&&<Panel title={t(response.Type)} icon={<Inbox/>}><div className="actions"><code>{response.Type}</code>{response.LRN&&<code>LRN {response.LRN}</code>}{response.MRN&&<code>MRN {response.MRN}</code>}</div>{response.Errors.map((issue,n)=><div className="response-issue" key={n}><strong>{issue.Code} · {t(issue.Detail)}</strong><p>{issue.Field}</p><button onClick={()=>run(()=>correct(issue.Field,false))}>{t("editField")}<ArrowUpRight/></button></div>)}{response.Type==="BG906A"&&<button className="primary" onClick={()=>run(()=>correct(response.Errors[0]?.Field??"",true))}>{t("correct")}</button>}</Panel>}</>}
+ {response&&<Panel title={t(response.Type)} icon={<Inbox/>}><div className="actions"><code>{response.Type}</code>{response.LRN&&<code>LRN {response.LRN}</code>}{response.MRN&&<code>MRN {response.MRN}</code>}</div>{response.Errors.map((issue,n)=><div className="response-issue" key={n}><strong>{issue.Code} · {t("CL049."+issue.Code)}</strong><p>{t(issue.Detail)}</p><p>{issue.Field}</p><button onClick={()=>run(()=>correct(issue.Field,false))}>{t("editField")}<ArrowUpRight/></button></div>)}{response.Type==="BG906A"&&<button className="primary" onClick={()=>run(()=>correct(response.Errors[0]?.Field??"",true))}>{t("correct")}</button>}</Panel>}</>}
  {page==="settings"&&<><header className="page-heading"><h1>{t("settings")}</h1></header><Panel title={t("appearance")} icon={<SlidersHorizontal/>}><div className="fields"><label className="field">{t("languageLabel")}<select value={lang} onChange={e=>language(e.target.value)}>{Object.entries(w.Locales).map(([k,m])=><option key={k} value={k}>{m.language??k}</option>)}</select></label><label className="field">{t("theme")}<select value={theme} onChange={e=>setTheme(e.target.value)}>{Object.keys(w.Themes).map(k=><option key={k} value={k}>{t(k)}</option>)}</select></label></div></Panel></>}
  </fieldset><Lists w={w} lang={lang}/></main></div></div></Locale.Provider>
 }

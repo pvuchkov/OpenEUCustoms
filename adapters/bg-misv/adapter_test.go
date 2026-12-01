@@ -113,3 +113,47 @@ func TestTariff(t *testing.T) {
 		t.Fatal(r, e)
 	}
 }
+func TestStatusFiles(t *testing.T) {
+	for _, kind := range []string{"BG426A", "BG429A", "BG460A"} {
+		t.Run(kind, func(t *testing.T) {
+			response, e := New().Decode(example(t, kind+".xml"))
+			if e != nil || response.Type != kind || response.MRN != "26BGEXAMPLE0000001" {
+				t.Fatal(response, e)
+			}
+		})
+	}
+}
+func TestTariffProjection(t *testing.T) {
+	raw := sampleXML(t)
+	raw = strings.Replace(raw, "</GOODSSHIPMENT>", "<SupportingDocument><referenceNumber>PRIVATE-REF</referenceNumber><type>Y123</type><attachmentUID>PRIVATE-UID</attachmentUID></SupportingDocument></GOODSSHIPMENT>", 1)
+	i, e := ItemParameters(raw, "2026-12-01", 0)
+	if e != nil {
+		t.Fatal(e)
+	}
+	q, e := query(i)
+	if e != nil {
+		t.Fatal(e)
+	}
+	for _, secret := range []string{"PRIVATE", "999999999", "EXAMPLE", "Example", "Street", "H000001"} {
+		if strings.Contains(q.Encode(), secret) {
+			t.Errorf("unexpected field in query: %s", secret)
+		}
+	}
+	if q.Get("certificates.size") != "2" || q.Get("certificates.0.certificate_id") != "Y123" {
+		t.Fatal(q)
+	}
+}
+func TestDeclarativeChecks(t *testing.T) {
+	raw := sampleXML(t)
+	for _, c := range []struct{ old, new, rule string }{{"<ContainerInd>0</ContainerInd>", "", "CBG011"}, {"<StatisticalValue>100", "<StatisticalValue>0", "RBG093"}, {"<CountryOfOrigin>US</CountryOfOrigin>", "", "C0919"}, {"<type>N380</type>", "<type>L100</type>", "SWV003"}, {"<InvDest>2", "<InvDest>1", "RBG111"}, {"<ModeOfTransAtBorder>3", "<ModeOfTransAtBorder>2", "C0931"}} {
+		found := false
+		for _, i := range New().Validate(strings.Replace(raw, c.old, c.new, 1)) {
+			if i.Code == c.rule && i.Field != "" {
+				found = true
+			}
+		}
+		if !found {
+			t.Error(c.rule)
+		}
+	}
+}

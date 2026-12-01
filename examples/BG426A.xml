@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BG426A>
+  <Sender>MISV.BG</Sender>
+  <SenderCode>BG999999</SenderCode>
+  <Recipient>TRA.APP</Recipient>
+  <RecipientCode>BG999999999</RecipientCode>
+  <preparationDateAndTime>2026-12-01T10:00:00</preparationDateAndTime>
+  <IntConRef>EXAMPLE1</IntConRef>
+  <MessageId>EXAMPLE2</MessageId>
+  <MessageType>BG426A</MessageType>
+  <HEADER>
+    <Lrn>260000999999999H000001</Lrn>
+    <Mrn>26BGEXAMPLE0000001</Mrn>
+    <CustomsDeclarationRegistrationDate>2026-12-01T10:00:00</CustomsDeclarationRegistrationDate>
+  </HEADER>
+  <DECLARANT>
+    <TIN>BG999999999</TIN>
+  </DECLARANT>
+</BG426A>

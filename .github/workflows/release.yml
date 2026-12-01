@@ -1,0 +1,96 @@
+name: Test and package
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            platform: linux/amd64
+            flags: '-tags webkit2_41'
+            artifact: linux-amd64
+          - runner: windows-2022
+            platform: windows/amd64
+            flags: '-webview2 error'
+            artifact: windows-amd64
+          - runner: macos-15
+            platform: darwin/universal
+            flags: ''
+            artifact: macos-universal
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev libxml2-utils python3-openpyxl
+      - if: runner.os == 'Linux'
+        run: /usr/bin/python3 tools/test_sync.py
+      - run: go test ./...
+      - run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.1
+      - run: wails build -clean -trimpath -platform "${{ matrix.platform }}" ${{ matrix.flags }}
+      - name: Package native app and headless CLI
+        env:
+          TARGET: ${{ matrix.artifact }}
+        run: |
+          set -eu
+          mkdir -p release
+          case "$RUNNER_OS" in
+            Linux)
+              go build -trimpath -ldflags="-s -w" -o "release/openeucustoms-cli-$TARGET" ./cmd/cli
+              "release/openeucustoms-cli-$TARGET" generate examples/commercial.json > "$RUNNER_TEMP/BG415A.xml"
+              xmllint --noout --schema adapters/bg-misv/data/schemas/BG415A.xsd "$RUNNER_TEMP/BG415A.xml"
+              cp build/bin/OpenEUCustoms "release/OpenEUCustoms-$TARGET"
+              ;;
+            Windows)
+              go build -trimpath -ldflags="-s -w" -o "release/openeucustoms-cli-$TARGET.exe" ./cmd/cli
+              cp build/bin/OpenEUCustoms.exe "release/OpenEUCustoms-$TARGET.exe"
+              ;;
+            macOS)
+              for arch in amd64 arm64; do
+                GOARCH="$arch" CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o "$RUNNER_TEMP/cli-$arch" ./cmd/cli
+              done
+              lipo -create "$RUNNER_TEMP/cli-amd64" "$RUNNER_TEMP/cli-arm64" -output "release/openeucustoms-cli-$TARGET"
+              ditto -c -k --keepParent build/bin/OpenEUCustoms.app "release/OpenEUCustoms-$TARGET.zip"
+              ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenEUCustoms-${{ matrix.artifact }}
+          path: release/*
+          if-no-files-found: error
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release
+          merge-multiple: true
+      - name: Publish tagged binaries
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" release/* --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes

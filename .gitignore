@@ -5,3 +5,7 @@
 /web/wailsjs/
 /.research/
 *.tsbuildinfo
+/build/windows/
+/build/darwin/
+/build/appicon.png
+/*-res.syso

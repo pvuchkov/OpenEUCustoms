@@ -154,5 +154,7 @@
   "DeliveryLocation": "Delivery location",
   "StatisticalValue": "Statistical value",
   "PreferentialOrigin": "Preferential origin",
-  "Quota": "Quota order number"
+  "Quota": "Quota order number",
+  "checkAll": "Check declaration and all items",
+  "allHelp": "Runs local validation and sends one anonymous tariff request per item."
 }

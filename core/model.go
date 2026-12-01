@@ -33,6 +33,7 @@ type Declaration struct {
 	Items                                                                                           []Item
 }
 type Draft struct {
+	Expert                              bool
 	ID, Name, Adapter, OperatorID, Date string
 	Declaration                         Declaration
 	// Original XML is authoritative in expert mode, including unmodelled national sections.
