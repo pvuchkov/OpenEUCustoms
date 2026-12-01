@@ -1,0 +1,12 @@
+Source: openeucustoms
+Section: office
+Priority: optional
+Maintainer: OpenEUCustoms contributors <noreply@github.com>
+Homepage: https://github.com/pvuchkov/OpenEUCustoms
+
+Package: openeucustoms
+Architecture: amd64
+Depends: ${shlibs:Depends}
+Description: Local desktop editor for EU customs declarations
+ Prepare, validate and export Bulgarian MISV H1 declarations. Drafts and
+ trader profiles are stored on the user's computer.

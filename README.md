@@ -22,6 +22,11 @@ OpenEUCustoms е свободно локално десктоп приложен
 
 Десктоп версията отваря собствен нативен прозорец. Не са нужни Go, Node, Python или локален сървър. Windows използва системния Edge WebView2, macOS използва WKWebView, а Linux — GTK 3 и WebKitGTK 4.1. Програмата няма телеметрия. Единствено изрично стартирана онлайн проверка изпраща тарифа, дата, произход, режим, стойност, мерни единици, корекции и кодове на документи към официалния български калкулатор. EORI, LRN, адреси, номера и съдържание на документи остават на компютъра.
 
+За **Linux x86-64** изберете един от двата формата:
+
+- **AppImage** — запазете `OpenEUCustoms-linux-amd64.AppImage`, разрешете изпълнението му в свойствата на файла и го отворете с двоен клик. Използва системните GTK 3 и WebKitGTK 4.1. При недостъпен FUSE стартирайте с `./OpenEUCustoms-linux-amd64.AppImage --appimage-extract-and-run`. Външните папки `themes/` и `locales/` могат да стоят до AppImage файла.
+- **Debian/Ubuntu** — от папката с файла изпълнете `sudo apt install ./OpenEUCustoms-linux-amd64.deb`. APT проверява зависимостите и инсталира нужните библиотеки, когато са налични за вашата версия. След това отворете **OpenEUCustoms** от менюто с приложения.
+
 Черновите, профилите и броячите за LRN се пазят в `OpenEUCustoms/workspace.db` в потребителската конфигурационна директория. `OPENEU_CUSTOMS_DATA` избира друга директория. Броячът е локален за оператора и годината. При работа на няколко машини координирайте номерацията. Използвайте изцяло синтетични данни във всички примери, шаблони, тестове и доклади за грешки.
 
 Основният език е български. Изберете английски и тема от **Настройки**. Добавяйте JSON файлове в `locales/` и CSS файлове в `themes/` до изпълнимия файл. Инструкциите за компилация, CLI и обновяване на спецификациите са по-долу.
@@ -36,7 +41,9 @@ The first slice embeds MISV 5.09, original schemas and official reference data. 
 
 ### Run and build
 
-A release tag `v*` runs native packaging on GitHub Actions. Windows gets an executable, macOS a zipped universal app bundle and Linux an executable. A separate headless CLI is provided for each platform. Start the desktop executable directly. The OS supplies WebView2 on Windows, WKWebView on macOS, or GTK 3 and WebKitGTK 4.1 on Linux. On Linux, grant execute permission to the downloaded binary if needed. No development runtime is required on an end-user machine.
+A release tag `v*` runs native packaging on GitHub Actions. Windows gets an executable, macOS a zipped universal app bundle and Linux x86-64 an AppImage, a Debian package and the native executable. A separate headless CLI is provided for each platform. Start the desktop executable directly. The OS supplies WebView2 on Windows, WKWebView on macOS, or GTK 3 and WebKitGTK 4.1 on Linux. On Linux, grant execute permission to the downloaded binary if needed. No development runtime is required on an end-user machine.
+
+For the portable AppImage, allow execution in the file properties and double-click it. It uses system GTK 3 and WebKitGTK 4.1. If FUSE is unavailable, run `./OpenEUCustoms-linux-amd64.AppImage --appimage-extract-and-run`. Place optional `themes/` and `locales/` beside the AppImage. On Debian or Ubuntu, `sudo apt install ./OpenEUCustoms-linux-amd64.deb` resolves dependencies and installs the launcher in the applications menu.
 
 For development, use Go 1.27, Node 24, npm and Wails 2.17.1. On Ubuntu 24.04 install `build-essential pkg-config libgtk-3-dev libwebkit2gtk-4.1-dev`. Builds embed React, fonts, translations, themes and schemas in the executable.
 
@@ -49,6 +56,8 @@ wails build -tags webkit2_41          # Linux
 go build -trimpath -o build/bin/openeucustoms ./cmd/cli
 go test ./...
 ```
+
+After the Linux desktop build, run `tools/package-linux` on an amd64 Debian or Ubuntu host with `dpkg-dev`, `squashfs-tools`, `curl` and Python 3. Both packages are written to `build/bin/`. The script downloads the pinned AppImage runtime and verifies its SHA-256. For offline packaging, point `APPIMAGE_RUNTIME_FILE` at a local copy of that runtime.
 
 Wails generates the TypeScript bindings before running npm. To build just the frontend, run `wails generate module` (add `-tags webkit2_41` for Linux), then `npm --prefix web ci` and `npm --prefix web run build`. Run the editor and workspace regression tests with `npm --prefix web test`.
 

@@ -37,8 +37,19 @@ func New() (*Service, error) {
 	return &Service{
 		Store:    core.Store{Path: filepath.Join(root, "workspace.db")},
 		Adapter:  misv.New(),
-		assetDir: filepath.Dir(bin),
+		assetDir: desktopAssetDir(bin),
 	}, nil
+}
+
+// The AppImage runtime executes the desktop binary inside a temporary mount.
+func desktopAssetDir(bin string) string {
+	dir, image := os.Getenv("APPDIR"), os.Getenv("APPIMAGE")
+	if filepath.IsAbs(dir) && filepath.IsAbs(image) {
+		if rel, err := filepath.Rel(dir, bin); err == nil && filepath.IsLocal(rel) {
+			return filepath.Dir(image)
+		}
+	}
+	return filepath.Dir(bin)
 }
 
 type Workspace struct {

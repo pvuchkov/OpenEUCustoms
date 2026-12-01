@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=OpenEUCustoms
+Comment=Prepare and validate EU customs declarations
+Comment[bg]=Подготовка и проверка на митнически декларации в ЕС
+Exec=OpenEUCustoms
+Icon=openeucustoms
+Terminal=false
+Categories=Office;Finance;

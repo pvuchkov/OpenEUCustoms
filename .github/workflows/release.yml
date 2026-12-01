@@ -42,12 +42,12 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev libxml2-utils python3-openpyxl
+        run: sudo apt-get update && sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev libxml2-utils python3-openpyxl squashfs-tools dpkg-dev
       - if: runner.os == 'Linux'
         run: /usr/bin/python3 tools/test_sync.py
-      - run: go test ./...
       - run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.1
       - run: wails build -clean -trimpath -platform "${{ matrix.platform }}" ${{ matrix.flags }}
+      - run: go test ./...
       - run: npm --prefix web test
       - name: Package native app and headless CLI
         env:
@@ -61,6 +61,11 @@ jobs:
               "release/openeucustoms-cli-$TARGET" generate examples/commercial.json > "$RUNNER_TEMP/BG415A.xml"
               xmllint --noout --schema adapters/bg-misv/data/schemas/BG415A.xsd "$RUNNER_TEMP/BG415A.xml"
               cp build/bin/OpenEUCustoms "release/OpenEUCustoms-$TARGET"
+              if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+                tools/package-linux release "$GITHUB_REF_NAME"
+              else
+                tools/package-linux release
+              fi
               ;;
             Windows)
               go build -trimpath -ldflags="-s -w" -o "release/openeucustoms-cli-$TARGET.exe" ./cmd/cli

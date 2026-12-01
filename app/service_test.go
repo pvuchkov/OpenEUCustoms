@@ -131,3 +131,19 @@ func TestNumberDoesNotBurnSequenceOnIncompleteExpertXML(t *testing.T) {
 		t.Fatalf("expected first sequence 00001 after failed reissue, got %q, err=%v", numbered.Declaration.LRN, err)
 	}
 }
+
+func TestAppImageExternalAssetLocation(t *testing.T) {
+	base := t.TempDir()
+	mount := filepath.Join(base, "mounted")
+	portable := filepath.Join(base, "portable files")
+	t.Setenv("APPDIR", mount)
+	t.Setenv("APPIMAGE", filepath.Join(portable, "OpenEUCustoms.AppImage"))
+	bin := filepath.Join(mount, "usr", "lib", "openeucustoms", "OpenEUCustoms")
+	if got := desktopAssetDir(bin); got != portable {
+		t.Fatalf("expected adjacent AppImage assets, got %q", got)
+	}
+	other := filepath.Join(base, "mounted-other", "OpenEUCustoms")
+	if got := desktopAssetDir(other); got != filepath.Dir(other) {
+		t.Fatalf("unexpected inherited AppImage directory %q", got)
+	}
+}
